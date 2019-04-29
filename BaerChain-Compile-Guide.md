@@ -7,40 +7,51 @@
 
 ### Dependence
 *   Rocksdb 5.8 and above
-    apt-get install librocksdb-dev
+
+`    apt-get install librocksdb-dev `
     
 *   Boost 1.65.1 
-    apt-get install libboost-all-dev
+
+`    apt-get install libboost-all-dev `
  
 *   Jsoncpp 1.7.4
-apt-get install	libjsoncpp-dev
+
+`    apt-get install	libjsoncpp-dev `
 
 *   Jsonrpccpp 1.1 and above
-	1)、git clone git://github.com/cinemast/libjson-rpc-cpp.git
-	2)、cd libjson-rpc-cpp
-	3)、mkdir build
-	4)、cd build
-	5)、cmake .. && make
-	6)、sudo make install
-	7)、sudo ldconfig
+```
+git clone git://github.com/cinemast/libjson-rpc-cpp.git
+cd libjson-rpc-cpp
+mkdir build
+cd build
+cmake .. && make
+sudo make install
+sudo ldconfig
+```
 
 *   Microhttpd
-    apt-get install libmicrohttpd-dev
+
+`    apt-get install libmicrohttpd-dev `
 
 *   Openssl 1.0.2
-    apt-get install libcurl4-openssl-dev
+
+`    apt-get install libcurl4-openssl-dev `
 
 *   LevelDB
-    apt-get install libleveldb-dev
+
+`    apt-get install libleveldb-dev `
 
 *   Libscrypt
-    apt-get install libscrypt-dev
+
+`    apt-get install libscrypt-dev `
 
 *   Snappy
-    apt-get install libsnappy-dev
+
+`    apt-get install libsnappy-dev `
 
 *   GMP
-    apt-get install libgmp-dev
+
+`    apt-get install libgmp-dev `
 
 *   When installing the dependent library, you need to install the library that the dependent library depends on, and install it according to the prompt of apt-get install.
 
