@@ -1,10 +1,11 @@
-#BaerChain Compile Guide
-###Environmental requirements
+# BaerChain Compile Guide
+
+### Environmental requirements
 *   BaerChain requires C++14 support, requires g++5.0 or higher
 *   BaerChain requires CMake support and requires cmake3.10 and above
 *   BaerChain requires environment version OS ubuntu18.04, linux version 3.10 or higher
 
-###Dependence
+### Dependence
 *   Rocksdb 5.8 and above
     apt-get install librocksdb-dev
     
@@ -43,7 +44,7 @@ apt-get install	libjsoncpp-dev
 
 *   When installing the dependent library, you need to install the library that the dependent library depends on, and install it according to the prompt of apt-get install.
 
-###Compile command
+### Compile command
 *   cd cpp-lsac
 *   mkdir build
 *   cd build
