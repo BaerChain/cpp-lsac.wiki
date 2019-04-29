@@ -1,8 +1,8 @@
-# BearChain编译流程
+# BaerChain编译流程
 
 ### 环境要求
-*   BearChain需要C++14支持，需要g++5.0以上版本。
-*   BeadChain需要CMake支持，需要cmake3.10及以上版本。
+*   BaerChain需要C++14支持，需要g++5.0以上版本。
+*   BaerChain需要CMake支持，需要cmake3.10及以上版本。
 *   运行环境版本 ubuntu18.04，linux版本3.10以上。
 
 ### 依赖库
