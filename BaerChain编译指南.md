@@ -1,10 +1,11 @@
-#BaerChain编译流程
-###环境要求
-*   BaerChain需要C++14支持，需要g++5.0以上版本。
-*   BaerChain需要CMake支持，需要cmake3.10及以上版本。
+# BearChain编译流程
+
+### 环境要求
+*   BearChain需要C++14支持，需要g++5.0以上版本。
+*   BeadChain需要CMake支持，需要cmake3.10及以上版本。
 *   运行环境版本 ubuntu18.04，linux版本3.10以上。
 
-###依赖库
+### 依赖库
 *   Rocksdb 5.8及以上
     apt-get install librocksdb-dev
     
@@ -43,7 +44,7 @@ apt-get install	libjsoncpp-dev
 
 *   安装依赖库时需要安装依赖库所依赖的库，根据apt-get install 的提示安装。
 
-###编译命令
+### 编译命令
 *   cd cpp-lsac
 *   mkdir build
 *   cd build
