@@ -25,15 +25,9 @@ config.json
     "tieBreakingGas": false,
     "minGasLimit": "0x1388",
     "maxGasLimit": "7fffffffffffffffffffff",
-    "gasLimitBoundDivisor": "0x0400",
-    "minimumDifficulty": "0x0200",
-    "difficultyBoundDivisor": "0x080",
-    "durationLimit": "0x0d",
-    "blockReward": "0x4563918244F40000",
     "dposEpochInterval": 0,
     "dposVarlitorInterval":1000,
-    "dposBlockInterval": 1000,
-    "dposMaxvarlitorNum": 21
+    "dposBlockInterval": 1000
   },
   "genesis": {
     "nonce": "0x0000000000000042",
@@ -68,3 +62,26 @@ accountJson.json
 }
 
 ```
+
+附:关于config.json字段的说明
+"sealEngine"：共识算法
+"accountStartNonce"：账户起始nonce值
+"networkID"：网络id
+"chainID"：链id
+"maximumExtraDataSize"：附加数据的最大字节数
+"minGasLimit"：区块中交易最小消耗
+"maxGasLimit"：区块中交易最大消耗
+"dposEpochInterval"：出块周期持续事件 0:表示永久
+"dposVarlitorInterval"：一个出块节点出块时间
+"dposBlockInterval"：出一个块最长时间
+"genesis"：表示里面为创世区块的信息
+"nonce"：随机数，对应创世区块 Nonce 字段
+"difficulty"：难度系数，对应创世区块 Difficulty 字段。搭建私有链时，需要根据情况选择合适的难度值，以便调整出块
+"mixHash"：一个哈希值，对应创世区块的MixDigest字段。和 nonce 值一起证明在区块上已经进行了足够的计算。
+"author"：一个地址，创世区块的生成者的地址
+"timestamp"：UTC时间戳，对应创世区块 Time字段
+"parentHash"：一个hash，创世区块父节点的hash
+"extraData"：额外数据，对应创世区块 Extra 字段
+"gasLimit"：燃料上限，对应创世区块 GasLimit 字段
+"sign"：签名，创世区块为130位的0
+"accounts"：000000000067656e657369735661726c69746f72这个地址下的genesisVarlitor里存的是出块用的地址，0000000067656e6573697343616e646964617465这个地址下的genesisVarlitor里存的是备用出块用的地址
