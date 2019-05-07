@@ -1,7 +1,7 @@
 # Brcd网络连接
 #### 1、	需要的配置文件：
-1)	config.json
-2)	accountJson.json
+1)config.json
+2)accountJson.json
 说明：config.json主要是链的一些配置，accountJson.json配置的是自己出块账户的私钥
 #### 2、	一般启动命令：
 `./brcd --config config.json --accountJson accountJson.json -d ../data/data --db-path ../data/db -v 2 --listen 30040 --http_port 8081 --mining 1 --address 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec`
