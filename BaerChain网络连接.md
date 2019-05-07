@@ -12,3 +12,58 @@
 #### 4、连接其它的节点
 `curl -d '{"jsonrpc":"2.0","id":9,"method":"admin_addPeer","params":["enode://715ac48afc2f2d30bb33608425e6e40473a2e2eb750fcdd75836367e6c2dba497268a59b91bb8e326e70187c7e4539fe6cbe715e72bebf471c9d828e6d9a200d@10.0.0.41:30031"]}' http://10.0.0.41:18122`
 说明：需要把params里改成需要连接的节点id，然后把http后面的ip地址和端口改成自己节点的ip和自己rpc的端口。
+config.json
+```json
+{
+  "sealEngine":"SHDpos",
+  "params": {
+    "accountStartNonce": "0x00",
+    "networkID": "0x0",
+    "chainID": "0x0",
+    "maximumExtraDataSize": "0x20",
+    "tieBreakingGas": false,
+    "minGasLimit": "0x1388",
+    "maxGasLimit": "7fffffffffffffffffffff",
+    "gasLimitBoundDivisor": "0x0400",
+    "minimumDifficulty": "0x0200",
+    "difficultyBoundDivisor": "0x080",
+    "durationLimit": "0x0d",
+    "blockReward": "0x4563918244F40000",
+    "dposEpochInterval": 0,
+    "dposVarlitorInterval":1000,
+    "dposBlockInterval": 1000,
+    "dposMaxvarlitorNum": 21
+  },
+  "genesis": {
+    "nonce": "0x0000000000000042",
+    "difficulty": "0x200",
+    "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "author": "0x0000000000000000000000000000000000000000",
+    "timestamp": "0x00",
+    "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "extraData": "0x11bbe8db4e347b4e8c937c1c8370e4b5ed33adb3db69cbdb7a38e1e50b1b82fa",
+    "gasLimit": "0x0xffffffffffffffffffffffffffffff",
+    "sign":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "accounts":{
+    "000000000067656e657369735661726c69746f72":{
+        "genesisVarlitor": [
+            "042610e447c94ff0824b7aa89fab123930edc805",
+            "e523e7c59a0725afd08bc9751c89eed6f8e16dec"
+            ]
+    },
+    "0000000067656e6573697343616e646964617465":{
+        "genesisVarlitor": []
+    }
+}
+}
+
+```
+accountJson.json
+```json
+{
+  "account":["3AkfCdQgj3cac7JfXfs16gTNGcUgz8HXFJxedjXdDnxM",
+	  "8EX26raBp7L4YbDpWKbkGMgWewwcDyVFr8UGHdjCzJoL"]
+}
+
+```
