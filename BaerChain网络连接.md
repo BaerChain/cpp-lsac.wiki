@@ -22,7 +22,6 @@ config.json
     "networkID": "0x0",
     "chainID": "0x0",
     "maximumExtraDataSize": "0x20",
-    "tieBreakingGas": false,
     "minGasLimit": "0x1388",
     "maxGasLimit": "7fffffffffffffffffffff",
     "dposEpochInterval": 0,
