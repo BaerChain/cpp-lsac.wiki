@@ -1,4 +1,4 @@
-# BearChain超级节点指南
+# BaerChain超级节点指南
 
 
 ### Super Node Hardware Configuration Requirements
