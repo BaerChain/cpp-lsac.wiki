@@ -10,7 +10,7 @@
 
 		3. Query server: Provides a server to externally query data using the RPC interface.
 *	CPU： Xeon E5-2650
-*	Disk：1048G（1T）
+*	Disk：1024G（1T）
 *	RAM：32G
 *	bandwidth：100MBps
 
