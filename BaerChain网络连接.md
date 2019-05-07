@@ -64,7 +64,9 @@ accountJson.json
 ```
 
 附:关于config.json字段的说明
+
 "sealEngine"：共识算法
+
 "accountStartNonce"：账户起始nonce值
 "networkID"：网络id
 "chainID"：链id
