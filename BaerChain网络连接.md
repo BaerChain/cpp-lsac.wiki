@@ -12,6 +12,7 @@
 #### 4、连接其它的节点
 `curl -d '{"jsonrpc":"2.0","id":9,"method":"admin_addPeer","params":["enode://715ac48afc2f2d30bb33608425e6e40473a2e2eb750fcdd75836367e6c2dba497268a59b91bb8e326e70187c7e4539fe6cbe715e72bebf471c9d828e6d9a200d@10.0.0.41:30031"]}' http://10.0.0.41:18122`  
 说明：需要把params里改成需要连接的节点id，然后把http后面的ip地址和端口改成自己节点的ip和自己rpc的端口。  
+
 config.json
 ```json
 {
