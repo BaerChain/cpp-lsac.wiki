@@ -48,6 +48,26 @@ config.json
     "0000000067656e6573697343616e646964617465":{
         "genesisVarlitor": []
     }
+ "00000000000000000000000000000000766f7465":{
+            "currency":{
+                "cookies": "0",
+                "fcookie": "29000000000000000000000000",
+                "brc": "29000000000000000000000000"
+            }
+    },
+    "042610e447c94ff0824b7aa89fab123930edc805":{
+           "currency":{
+                "cookies": "100000000000000000000",
+                "brc": "1000"
+           }
+    },
+    "482e491c48d6f6138b181318faa191f71054d0b5":{
+           "currency":{
+                "cookies": "100000000000000000000",
+                "brc": "1000"
+           }
+    }
+
 }
 }
 
@@ -83,3 +103,5 @@ Attachment: Description of the config.json field
 "gasLimit"：Fuel cap, corresponding to the creation zone block GasLimit field  
 "sign"：Signature, the creation block is 130-bit 0  
 "accounts"：000000000067656e657369735661726c69746f72 The genesisVarlitor under this address is the address for the block. The genesisVarlitor under the address 0000000067656e6573697343616e646964617465 is the address for the spare block.
+
+"currency":set currency.(brc:Chain currency，cookies：Fuel coin，fcookie：Frozen fuel coin)
