@@ -9,11 +9,10 @@
 		2. Alternate server: When an exception occurs in the public server, quickly switch to the standby server to communicate with other nodes.
 
 		3. Query server: Provides a server to externally query data using the RPC interface.
-*	CPU： Xeon E5-2650
-*	Disk：1024G（1T）
-*	RAM：32G
-*	bandwidth：100MBps
-
+*	CPU： 36 Core
+*	Disk： 1024G SSD
+*	RAM：72G
+*	bandwidth：10 Gigabit
 
 
 ### Super node security target
