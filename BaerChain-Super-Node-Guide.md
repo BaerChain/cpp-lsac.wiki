@@ -1,4 +1,4 @@
-# BaerChain超级节点指南
+# BaerChain Super Node Guide
 
 
 ### Super Node Hardware Configuration Requirements
