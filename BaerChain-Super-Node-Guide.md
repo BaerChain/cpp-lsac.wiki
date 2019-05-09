@@ -2,13 +2,13 @@
 
 
 ### Super Node Hardware Configuration Requirements
-*	In order to ensure the normal operation of the super node, at least one of the following three servers is required.
+*	In order to ensure the normal operation of the super node, Will use the following three servers.
 		
-        1. MainNode server: Ensure that transaction data communicates with other nodes.
+        1. MainNode server: Ensure that transaction data communicates with other nodes.（Must be configured）
 
-		2. BackupNode server: When an exception occurs in the public server, quickly switch to the standby server to communicate with other nodes.
+		2. BackupNode server: When an exception occurs in the public server, quickly switch to the standby server to communicate with other nodes. （Choose whether to configure）
 
-		3. QueryNode server: Provides a server to externally query data using the RPC interface.
+		3. QueryNode server: Provides a server to externally query data using the RPC interface.（Recommended configuration）
 
 MainNode require at least:
 *	CPU： 64 Core
@@ -16,6 +16,10 @@ MainNode require at least:
 *	RAM：1024GB
 *	bandwidth： 10 Gigabit
 
+QueryNode server at least:
+*	CPU： 8 Core
+*	RAM：16GB
+*	bandwidth： 10 Gigabit
 
 ### Super node security target
 *	Protect the outbound server from normal communication and operation
