@@ -1,4 +1,4 @@
-# BaerChain Super Node Guide
+# BaerChain Super node security architecture
 
 
 ### Super Node Hardware Configuration Requirements
