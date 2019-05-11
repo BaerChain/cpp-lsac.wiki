@@ -36,6 +36,15 @@
 ### 执行步骤：
 #### 部署合约
 
+* 编译命令：
+```
+cd cpp-lsac
+mkdir build
+cmake ..
+make cmdWallwt
+```
+* 启动链
+* 进入build/wallet/cmdWallet (上述deploy_data.json及下述exec_data.json需要放在此目录下)
 * 指令：
 `./cmdWallet -j ./deploy_data.json -s 106.15.224.246:8081`
 
