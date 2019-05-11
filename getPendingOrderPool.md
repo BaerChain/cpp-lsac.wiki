@@ -3,7 +3,7 @@
 `{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["1", "0", "10"],"id":1}`
 
 ## 示例
-`curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["1", "0", "10"],"id":1}' http://10.0.0.41:18545`
+`curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["buy", "BRC", "10"],"id":1}' http://10.0.0.41:18545`
 
 ## 提交参数
 | 参数名 |  是否必填 | 类型  | 示例  | 说明  |
@@ -14,8 +14,8 @@
 ## params参数说明
 |数组下标|是否必填|类型|示例|说明|
 | ------------ | ------------ | ------------ | ------------ | ------------ |
-|0|是|string|"1"|买卖类型 1卖 2买|
-|1|是|string|"0"|币种类型 0 brc 1 cookie|
+|0|是|string|"buy"|买卖类型 buy 或 sell|
+|1|是|string|"BRC"|币种类型 BRC 或 FUEL|
 |2|是|string|"10"|数据量|
 
 ## 返回参数
