@@ -10,3 +10,4 @@
 * [BaerChain网络连接](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain网络连接)
 * [BaerChain-Rpc接口文档](https://github.com/BaerChain/cpp-lsac/wiki/RPC%E6%8E%A5%E5%8F%A3%E6%96%87%E6%A1%A3)
 * [BaerChain合约部署流程](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain%E5%90%88%E7%BA%A6%E9%83%A8%E7%BD%B2%E6%B5%81%E7%A8%8B)
+* [BaerChain撮合系统RPC接口](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain%E6%92%AE%E5%90%88%E7%B3%BB%E7%BB%9FRPC%E6%8E%A5%E5%8F%A3)
