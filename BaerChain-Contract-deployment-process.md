@@ -35,7 +35,16 @@ Deploy contract Json file 'deploy_data.json'：
 
 ### Steps：
 #### Deployment contract
-
+* compile command：
+```
+cd cpp-lsac/build
+make cmdWallwt
+```
+* Start the chain
+```
+cd build/wallet/cmdWallet
+The above deploy_data.json and the following exec_data.json need to be placed in this directory 
+```
 * instruction：
 `./cmdWallet -j ./deploy_data.json -s 106.15.224.246:8081`
 
