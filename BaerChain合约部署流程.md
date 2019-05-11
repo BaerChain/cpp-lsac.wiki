@@ -49,7 +49,7 @@ make cmdWallwt
 * 结果：
 `{"id":1,"jsonrpc":"2.0","result":"0xd064aa688213a2a394e8141bb7bc498e1f88c5013de020d12c635e3d35d7875c"}`
 
-#### 用1中得到的交易hash:"0xd064aa688213a2a394e8141bb7bc498e1f88c5013de020d12c635e3d35d7875c" 查询result
+#### 用上述中得到的交易hash:"0xd064aa688213a2a394e8141bb7bc498e1f88c5013de020d12c635e3d35d7875c" 查询result
 * 指令：
 ```
 curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xd064aa688213a2a394e8141bb7bc498e1f88c5013de020d12c635e3d35d7875c"],"id":17}' http://106.15.224.246:8091
