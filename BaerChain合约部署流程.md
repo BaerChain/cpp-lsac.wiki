@@ -38,9 +38,7 @@
 
 * 编译命令：
 ```
-cd cpp-lsac
-mkdir build
-cmake ..
+cd cpp-lsac/build
 make cmdWallwt
 ```
 * 启动链
