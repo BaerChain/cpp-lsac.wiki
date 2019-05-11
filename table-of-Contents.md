@@ -9,3 +9,4 @@
 * [BaerChain network connection](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-network-connection)
 * [BaerChain RPC Interface document](https://github.com/BaerChain/cpp-lsac/wiki/RPC-Interface-document)
 * [BaerChain Contract deployment process](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-Contract-deployment-process)
+* [BaerChain coupling system RPC interface](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-coupling-system-RPC-interface)
