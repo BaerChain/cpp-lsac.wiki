@@ -31,6 +31,4 @@ address : 9e360667fa687df6e18ba458e8b1ea27e9e292c8
 
 * 以上流程生成地址与私钥方法仅供参考，可以自己另行生成，请务必保证私钥不外泄
 
-* [另行生成私钥方法1](https://baike.baidu.com/item/%E6%A4%AD%E5%9C%86%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95/10305582?fr=aladdin)
-
-* [另行生成私钥方法2](https://en.wikipedia.org/wiki/Elliptic-curve_cryptography)
+* [另行生成私钥方法](https://baike.baidu.com/item/%E6%A4%AD%E5%9C%86%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95/10305582?fr=aladdin)
