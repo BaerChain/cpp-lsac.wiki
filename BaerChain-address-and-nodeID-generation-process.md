@@ -21,7 +21,7 @@ among them fa9ac6d54f551fe390b457cf123f97fcaa179d78265f035af8e73dcdbd6f1860f78b5
 
 * run
 
-` cmdWallet -j 1`
+` ./wallet/cmdWallet/cmdWallet -g 1`
 
 * The program will randomly generate the private key and address
 ```
