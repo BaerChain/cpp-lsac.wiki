@@ -10,3 +10,4 @@
 * [BaerChain RPC Interface document](https://github.com/BaerChain/cpp-lsac/wiki/RPC-Interface-document)
 * [BaerChain Contract deployment process](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-Contract-deployment-process)
 * [BaerChain coupling system RPC interface](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-coupling-system-RPC-interface)
+* [BaerChain address and nodeID generation process](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-address-and-nodeID-generation-process)
