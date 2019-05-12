@@ -21,7 +21,7 @@ Node ID: enode://fa9ac6d54f551fe390b457cf123f97fcaa179d78265f035af8e73dcdbd6f186
 
 * 运行
 
-` cmdWallet -j 1`
+` ./wallet/cmdWallet/cmdWallet -g 1`
 
 * 程序会随机生成私钥和地址
 ```
