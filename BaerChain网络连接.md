@@ -22,8 +22,10 @@ config.json
     "networkID": "0x0",
     "chainID": "0x0",
     "maximumExtraDataSize": "0x20",
+    "tieBreakingGas": false,
     "minGasLimit": "0x1388",
     "maxGasLimit": "7fffffffffffffffffffff",
+    "minimumDifficulty":"0x14",
     "dposEpochInterval": 0,
     "dposVarlitorInterval":1000,
     "dposBlockInterval": 1000
@@ -36,7 +38,7 @@ config.json
     "timestamp": "0x00",
     "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
     "extraData": "0x11bbe8db4e347b4e8c937c1c8370e4b5ed33adb3db69cbdb7a38e1e50b1b82fa",
-    "gasLimit": "0x0xffffffffffffffffffffffffffffff",
+    "gasLimit": "0x7ffffffffffffffffffff",
     "sign":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
   },
   "accounts":{
