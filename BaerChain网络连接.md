@@ -78,7 +78,7 @@ config.json
 accountJson.json
 ```json
 {
-  "account":["3AkfCdQgj3cac7JfXfs16gTNGcUgz8HXFJxedjXdDnxM",
+  "private_key":["3AkfCdQgj3cac7JfXfs16gTNGcUgz8HXFJxedjXdDnxM",
 	  "8EX26raBp7L4YbDpWKbkGMgWewwcDyVFr8UGHdjCzJoL"]
 }
 
