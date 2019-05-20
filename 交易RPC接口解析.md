@@ -73,7 +73,7 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 |m_type|是|int|1|操作行为：1 投票; 2 brc转账; 3 挂单 ; 4 撤单|
 |m_from|是|string|"0xffe917db507e44e0a050227708f6af7ecf21790c"|投票账户|
 |m_to|是|string|"0xffff19f5ada6a28821ce0ed74c605c8c086ceb35"|转入账户|
-|m_vote_type|是|int|1|投票交易类型(1：买票 2:买票 3：申请成为竞选人 4：撤销成为竞选人 5：投票 6：取消投票)|
+|m_vote_type|是|int|1|投票交易类型(1：买票 2:卖票 3：申请成为竞选人 4：撤销成为竞选人 5：投票 6：取消投票)|
 |m_vote_numbers|是|string|"0x1a3d88"|票数|
 
 
@@ -122,7 +122,7 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 |m_type|是|int|1|操作行为：1 投票; 2 brc转账; 3 挂单 ; 4 撤单|
 |m_from|是|string|"0xffe917db507e44e0a050227708f6af7ecf21790c"|转出账户|
 |m_to|是|string|"0xffff19f5ada6a28821ce0ed74c605c8c086ceb35"|转入账户|
-|m_transcation_type|是|int|1|投票交易类型(1：转账)|
+|m_transcation_type|是|int|1|转账交易类型(1：转账)|
 |m_transcation_numbers|是|string|"0x1a3d88"|转账数量|
 
 ### 关于交易所
