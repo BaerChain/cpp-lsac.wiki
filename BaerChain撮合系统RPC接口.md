@@ -3,11 +3,11 @@
 ### 获取交易池中存在的订单
 *	请求
 
-`{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["1", "0", "10"],"id":1}`
+`{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["buy", "BRC", "10","-1"],"id":1}`
 
 *	示例
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["buy", "BRC", "10"],"id":1}' http://10.0.0.41:18545
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["buy", "BRC", "10","-1"],"id":1}' http://10.0.0.41:18545
 ```
 
 *	提交参数
