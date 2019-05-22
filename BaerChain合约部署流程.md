@@ -14,7 +14,7 @@ gasPrice ：用于每一个支付 gas 的 gasPrice 整数
 keys     ：交易签名的私钥，即部署合约时为部署合约者私钥，调用合约时为调用合约者私钥
 ```
 
-* 部署合约Json文件de_data.json：
+* 部署合约Json文件de_data.json
 ```json
 {
   "source": [
@@ -38,7 +38,7 @@ keys     ：交易签名的私钥，即部署合约时为部署合约者私钥�
   ]
 }
 ```
-* 调用合约Json文件ex_data.json：
+* 调用合约Json文件ex_data.json
 ```json
 {
   "source": [
