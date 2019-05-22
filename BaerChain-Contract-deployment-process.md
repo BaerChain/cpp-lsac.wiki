@@ -71,7 +71,7 @@ keys     : the private key of the transaction signature, that is, the private ke
 cd cpp-lsac/build
 make cmdWallwt
 ```
-#### Perform the wallet
+#### Execute the wallet
 * cd build/wallet/cmdWallet ('de_data.json' above and 'ex_data.json' below need to be in this directory)
 * Sample input instructions (address and port as actually entered)
 ```
