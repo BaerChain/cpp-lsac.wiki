@@ -37,38 +37,88 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 #### 请求Json文件(vote_data.json)
 ```json
 {
-	"from": "e523e7c59a0725afd08bc9751c89eed6f8e16dec",
-	"to": "0x00000000000000000000000000000000766f7465",
-	"value": "0x1388",
-	"data": [{
-		"m_type": 1,
-		"m_from": "0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
-		"m_to": "0x4eb60bfab454b5aaece4e8759e62ed36266fde39",
-		"m_vote_type": 1,
-		"m_vote_numbers": "0x1a3d88"
-	}],
-	"nonce": "0x1388",
-	"gas": "0x1388",
-	"gasPrice": "0x1388"
+	"source":[
+	{
+		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+		"to":"0x00000000000000000000000000000000766f7465",
+		"value":"0x1388",
+		"data":[
+			{
+				"type":1,
+				"m_from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+				"m_to":"0x4eb60bfab454b5aaece4e8759e62ed36266fde39",
+				"m_vote_type":5,
+				"m_vote_numbers":1
+			}
+		],
+		"nonce":"0x0",
+		"gas":"0x13880",
+		"gasPrice":"0x1388"
+	}
+	],
+	"keys":[
+		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
+	]
 }
+
 ```
 #### params参数说明
 ```
-from     : 转账账户地址
+from     : 投票账户地址
 to       : 固定地址，不能更改
 data     : 投票交易数据
-           > m_type         : 操作行为(1: 投票; 2: brc转账; 3: 挂单 ; 4: 撤单)
+           > m_type         : 操作行为 固定为1，表示投票
            > m_from         : 投票账户地址
            > m_to           : 被投票账户地址
-           > m_vote_type    : 投票交易类型(1：买票 2:卖票 3：申请成为竞选人 4：撤销成为竞选人 5：投票 6：取消投票)
-           > m_vote_numbers : m_from 给 m_to 投票的票数
-value    : 操作数量
-nonce    : nonce值
+           > m_vote_type    : (1)投票交易类型(1：买票 2:卖票 3：申请成为竞选人 4：撤销成为竞选人 5：投票 6：取消投票)
+                              (2)本例类型为5，如选择1、2、3、4、6则m_from和m_to地址为同一地址
+                              (3)注意：投票操作前需要进行(1:买票操作)；被投票的地址需要进行(3:申请成为竞选人)
+           > m_vote_numbers : 票数
+value    : 默认为0
+nonce    : nonce值,每次执行后+1
 gas      : 预估gas
 gasPrice : gas单价
+keys     : from地址的私钥     
 ```
 
-###
+### 关于转账交易
+#### 请求Json文件(transfer_data.json)
+```json
+{
+	"source":[
+	{
+		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+		"to":"0x00000000000000000000000000000000766f7465",
+		"value":"0",
+		"data":[
+			{
+				"type":2,
+				"m_from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+				"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
+				"m_transcation_type":1,
+				"m_transcation_numbers":1
+			}
+		],
+		"nonce":"0x00",
+		"gas":"0x13880",
+		"gasPrice":"0x1388"
+	}
+	],
+	"keys":[
+		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
+	]
+}
+```
 
+#### params参数说明
+```
+from     : string转出账户|
+to       : string调用必须填这个地址|
+data     : string投票交易数据|
+value    : string操作数量|
+nonce    : string  nonce值|
+gas      : string 预估gas|
+gasPrice : stringas单价|
+```
 
 
