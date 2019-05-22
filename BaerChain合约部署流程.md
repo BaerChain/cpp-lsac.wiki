@@ -45,12 +45,12 @@ keys     ：交易签名的私钥，即部署合约时为部署合约者私钥�
   "source": [
     {
       "from": "e523e7c59a0725afd0812345679eed6f8e16ded",
-      "to": "0x1b8004ef9a5dfb83b46b70b83eac577626f1d402",
+      "to": "0x2a2f859f2b7d9615e8d72430726310d88a7a07d4",
       "value": "0",
       "data": [
         {
           "type": 6,
-          "contract":"0xae28f1ed"
+          "contract":"0xefcfe81a"
         }
       ],
       "nonce": "0x1",
@@ -74,7 +74,7 @@ keys     ：交易签名的私钥，即部署合约时为部署合约者私钥�
 cd cpp-lsac/build
 make cmdWallwt
 ```
-* 启动链
+##### 启动链
 * 进入build/wallet/cmdWallet (上述deploy_data.json及下述exec_data.json需要放在此目录下)
 * 输入指令示例(地址和端口请按照实际输入)：
 `./cmdWallet -j ./de_data.json -s 10.0.6.122:33050`
@@ -82,16 +82,25 @@ make cmdWallwt
 * 结果：
 `{"id":1,"jsonrpc":"2.0","result":"0xe5924bb08cb77290feeae43d3f6d3a96914e387400063d199d218778e2156dbb"}`
 
-#### 用上述中得到的交易hash:"0xe5924bb08cb77290feeae43d3f6d3a96914e387400063d199d218778e2156dbb" 查询result
+##### 查询部署合约结果
+* 用上述中得到的交易hash:"0xe5924bb08cb77290feeae43d3f6d3a96914e387400063d199d218778e2156dbb" 查询result
 * 指令：
 ```
 curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xe5924bb08cb77290feeae43d3f6d3a96914e387400063d199d218778e2156dbb"],"id":17}' http://10.0.6.122:33050
 ```
-* 结果：
+* 结果
 ```
 {"id":17,"jsonrpc":"2.0","result":{"blockHash":"0x8004de8fe8b8921a40c09e56ba4920bcaa8a32723ae99cfdcc0833e8b095ce72","blockNumber":244,"contractAddress":"0x2a2f859f2b7d9615e8d72430726310d88a7a07d4","cumulativeGasUsed":"0x37897","from":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","gasUsed":"0x37897","logs":[],"logsBloom":"0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","status":"1","to":"0x0000000000000000000000000000000000000000","transactionHash":"0xe5924bb08cb77290feeae43d3f6d3a96914e387400063d199d218778e2156dbb","transactionIndex":0}}
 ```
-#### 将得到的合约地址"0x1b8004ef9a5dfb83b46b70b83eac577626f1d402",用于设置执行合约的to字段。
-
-#### 发送执行合约指令：
-`./cmdWallet -j ./exec_data.json -s 106.15.224.246:8081`
+#### 执行合约
+##### 将得到的合约地址"contractAddress":"0x2a2f859f2b7d9615e8d72430726310d88a7a07d4",用于设置执行合约ex_data.json的to字段
+* 发送执行合约指令：
+`./cmdWallet -j ./exec_data.json -s 10.0.6.122:33050`
+* 结果
+{"id":1,"jsonrpc":"2.0","result":"0x684fa1cbad0138a5176bd1501a6faa983b05bb1d71f9a03e6425421610147d3d"}
+* 查询执行合约函数结果(发出事件函数查询指令)
+```
+curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x684fa1cbad0138a5176bd1501a6faa983b05bb1d71f9a03e6425421610147d3d"],"id":17}' http://10.0.6.122:33050
+```
+* 不含事件函数的查询指令，请参照
+[brc_call](https://github.com/BaerChain/cpp-lsac/wiki/BearChain:-brc_call接口使用文档)
