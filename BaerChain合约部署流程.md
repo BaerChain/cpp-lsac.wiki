@@ -84,7 +84,7 @@ make cmdWallwt
 {"id":1,"jsonrpc":"2.0","result":"0xe5924bb08cb77290feeae43d3f6d3a96914e387400063d199d218778e2156dbb"}
 ```
 #### 查询部署合约结果
-* 用上述中得到的交易hash:"0xe5924bb08cb77290feeae43d3f6d3a96914e387400063d199d218778e2156dbb" 查询result
+* 用上述中得到的交易hash查询result
 * 指令
 ```
 curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xe5924bb08cb77290feeae43d3f6d3a96914e387400063d199d218778e2156dbb"],"id":17}' http://10.0.6.122:33050
