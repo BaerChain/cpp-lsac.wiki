@@ -111,7 +111,8 @@ curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x684f
 ```
 * Query execution contract function result (normal function query command)
 
-`please refer to : `[brc_call](https://github.com/BaerChain/cpp-lsac/wiki/BearChain:-brc_call-interface-parsing)
+`please refer to`
+[brc_call](https://github.com/BaerChain/cpp-lsac/wiki/BearChain:-brc_call-interface-parsing)
 
 
 
