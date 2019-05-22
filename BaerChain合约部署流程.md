@@ -1,5 +1,5 @@
 ### 部署合约前准备
-#### 按照如下示例，完成部署合约和执行合约的Json文件：
+#### 按照如下示例，完成部署合约和执行合约的Json文件
 * 参数解析
 ```
 from     : [40个字节] 部署合约时为合约部署者地址，执行合约时为调用合约者的地址
@@ -66,16 +66,16 @@ keys     ：交易签名的私钥，即部署合约时为部署合约者私钥�
 
 ### 部署合约和执行合约方法
 #### 部署合约
-* [编辑合约](http://remix.ethereum.org)，在在线编辑器上编辑好合约；
-* 部署编译好的合约，复制input的内容并替换上述de_data.json文件中contract的内容；
-* 编译钱包命令：
+* [编辑合约](http://remix.ethereum.org)，在在线编辑器上编辑好合约
+* 部署编译好的合约，复制input的内容并替换上述de_data.json文件中contract的内容
+* 编译钱包命令
 ```
 cd cpp-lsac/build
 make cmdWallwt
 ```
 #### 执行钱包
 * 进入build/wallet/cmdWallet (上述deploy_data.json及下述exec_data.json需要放在此目录下)
-* 输入指令示例(地址和端口请按照实际输入)：
+* 输入指令示例(地址和端口请按照实际输入)
 ```
 ./cmdWallet -j ./de_data.json -s 10.0.6.122:33050
 ```
@@ -85,7 +85,7 @@ make cmdWallwt
 ```
 #### 查询部署合约结果
 * 用上述中得到的交易hash:"0xe5924bb08cb77290feeae43d3f6d3a96914e387400063d199d218778e2156dbb" 查询result
-* 指令：
+* 指令
 ```
 curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xe5924bb08cb77290feeae43d3f6d3a96914e387400063d199d218778e2156dbb"],"id":17}' http://10.0.6.122:33050
 ```
@@ -95,7 +95,7 @@ curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xe592
 ```
 #### 执行合约
 * 将得到的合约地址"contractAddress":"0x2a2f859f2b7d9615e8d72430726310d88a7a07d4",用于设置执行合约ex_data.json的to字段
-* 发送执行合约指令：
+* 发送执行合约指令
 ```
 ./cmdWallet -j ./exec_data.json -s 10.0.6.122:33050
 ```
