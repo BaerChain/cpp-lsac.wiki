@@ -66,8 +66,8 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 ```
 from     : 投票账户地址
 to       : 固定地址，不能更改
-data     : 投票交易数据
-           > m_type         : 操作行为 固定为1，表示投票
+data     : 投票交易数据，数组结构
+           > type           : 类型固定为1，表示投票
            > m_from         : 投票账户地址
            > m_to           : 被投票账户地址
            > m_vote_type    : (1)投票交易类型(1：买票 2:卖票 3：申请成为竞选人 4：撤销成为竞选人 5：投票 6：取消投票)
@@ -82,7 +82,7 @@ keys     : from地址的私钥
 ```
 
 ### 关于转账交易
-#### 请求Json文件(transfer_data.json)
+#### 方法1：请求Json文件(transfer_data.json)
 ```json
 {
 	"source":[
@@ -112,13 +112,18 @@ keys     : from地址的私钥
 
 #### params参数说明
 ```
-from     : string转出账户|
-to       : string调用必须填这个地址|
-data     : string投票交易数据|
-value    : string操作数量|
-nonce    : string  nonce值|
-gas      : string 预估gas|
-gasPrice : stringas单价|
+from     : 转出账户地址
+to       : 固定地址，不能更改
+value    : 默认为0
+data     : 转账交易数据，数组结构
+           > type                  : 类型固定2，表示转账交易
+           > m_from                : 转出地址
+           > m_to                  : 接受转账的地址
+           > m_transcation_type    : 默认为1，表示转账
+           > m_transcation_numbers : 转账的数量
+nonce    : nonce值
+gas      : 预估gas
+gasPrice : 单价
 ```
 
 
