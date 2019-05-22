@@ -74,7 +74,7 @@ cd cpp-lsac/build
 make cmdWallwt
 ```
 #### 执行钱包
-* 进入build/wallet/cmdWallet (上述deploy_data.json及下述exec_data.json需要放在此目录下)
+* 进入build/wallet/cmdWallet (上述de_data.json及下述ex_data.json需要放在此目录下)
 * 输入指令示例(地址和端口请按照实际输入)
 ```
 ./cmdWallet -j ./de_data.json -s 10.0.6.122:33050
