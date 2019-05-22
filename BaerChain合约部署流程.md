@@ -109,4 +109,4 @@ curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xe592
 curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x684fa1cbad0138a5176bd1501a6faa983b05bb1d71f9a03e6425421610147d3d"],"id":17}' http://10.0.6.122:33050
 ```
 #### 不含事件函数的查询指令，请参照
-[brc_call](https://github.com/BaerChain/cpp-lsac/wiki/BearChain:-brc_call接口使用文档)
+[brc_call](https://github.com/BaerChain/cpp-lsac/wiki/BearChain:-brc_call接口使用文档)`使用方法`
