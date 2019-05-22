@@ -3,7 +3,9 @@
 ### 获取交易池中存在的订单
 *	请求
 
-`{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["buy", "BRC", "10","-1"],"id":1}`
+```
+{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["buy", "BRC", "10","-1"],"id":1}
+```
 
 *	示例
 ```
