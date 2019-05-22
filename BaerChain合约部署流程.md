@@ -79,7 +79,7 @@ make cmdWallwt
 ```
 ./cmdWallet -j ./de_data.json -s 10.0.6.122:33050
 ```
-* 结果：
+* 结果
 ```
 {"id":1,"jsonrpc":"2.0","result":"0xe5924bb08cb77290feeae43d3f6d3a96914e387400063d199d218778e2156dbb"}
 ```
