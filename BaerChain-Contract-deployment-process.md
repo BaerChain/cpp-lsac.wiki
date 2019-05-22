@@ -1,5 +1,5 @@
 ### Prepare before deploying the contract
-#### Follow the example below to complete the deployment contract and the Json file to execute the contract:
+#### Follow the example below,the Json file that completes the deployment and executes the contract
 * Parameters explain
 ```
 from     : [40 bytes]  The contract deployer address, or the address of the caller when the contract is executed
