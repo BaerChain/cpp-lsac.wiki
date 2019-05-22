@@ -63,7 +63,7 @@ keys     : the private key of the transaction signature, that is, the private ke
 ```
 * Place the 'de_data.json' and 'ex_data.json' files in the same directory as the executable cmdWallet file
 ### Deploy the contract and execute the contract method
-### Deployment of contract
+#### Deployment of contract
 * [Edit contract](http://remix.ethereum.org), edit the contract in the online editor
 * Deploy the compiled contract, copy the input and replace the contract in the 'de_data.json' file above
 * Compile the wallet command
