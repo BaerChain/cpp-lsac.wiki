@@ -199,7 +199,8 @@ keys     : from地址的私钥
 ```
 
 ### 关于交易所
-#### 挂单交易
+#### 挂单交易，请求Json文件(pending_data.json)
+
 ```json
 {
 	"source":[
@@ -249,7 +250,8 @@ gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : 挂单地址私钥
 ```
 
-#### 撤单交易
+#### 撤单交易, 请求Json文件(cancel_data.json)
+
 ```json
 {
 	"source":[
@@ -287,8 +289,12 @@ gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : 撤单地址私钥
 ```
 
-
-
+## 投票交易、转账交易、挂单交易、撤单交易执行指令及查询
+### 投票交易
+* 执行指令示例：
+```
+./cmdWallet -j ./vote_data.json -s 10.0.6.122:33050
+```
 
 
 
