@@ -64,7 +64,7 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 ```
 #### params参数说明
 ```
-from     : 投票账户地址
+from     : 投票账户地址(随m_vote_type改变)
 to       : 固定地址，不能更改
 data     : 投票交易数据，数组结构
            > type           : 类型固定为1，表示投票
@@ -76,13 +76,13 @@ data     : 投票交易数据，数组结构
            > m_vote_numbers : 票数
 value    : 默认为0
 nonce    : nonce值,每次执行后+1
-gas      : 预估gas
-gasPrice : gas单价
+gas      : 为交易执行提供的 gas 整数
+gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : from地址的私钥     
 ```
 
 ### 关于转账交易
-#### 方法1：请求Json文件(transfer_data.json)
+#### 方法1：请求Json文件(transfer1_data.json)
 ```json
 {
 	"source":[
@@ -116,14 +116,47 @@ from     : 转出账户地址
 to       : 固定地址，不能更改
 value    : 默认为0
 data     : 转账交易数据，数组结构
-           > type                  : 类型固定2，表示转账交易
+           > type                  : 类型固定为2，表示转账交易
            > m_from                : 转出地址
            > m_to                  : 接受转账的地址
            > m_transcation_type    : 默认为1，表示转账
            > m_transcation_numbers : 转账的数量
-nonce    : nonce值
-gas      : 预估gas
-gasPrice : 单价
+nonce    : nonce值,每次执行后+1
+gas      : 为交易执行提供的 gas 整数
+gasPrice : 用于每一个支付 gas 的 gasPrice 整数
+keys     : from地址的私钥 
+```
+
+#### 方法2：请求Json文件(transfer2_data.json)
+```json
+{
+	"source":[
+	{
+		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+		"to":"042610e447c94ff0824b7aa89fab123930edc805",
+		"value":"0x8",
+		"data":[{}],
+		"nonce":"0x00",
+		"gas":"0x13880",
+		"gasPrice":"0x1388"
+	}
+	],
+	"keys":[
+		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
+	]
+}
+```
+
+#### params参数说明
+```
+from     : 转出账户地址
+to       : 接受转账的地址
+value    : 转账金额，为16进制
+data     : 转账交易数据，此方法为空
+nonce    : nonce值,每次执行后+1
+gas      : 为交易执行提供的 gas 整数
+gasPrice : 用于每一个支付 gas 的 gasPrice 整数
+keys     : from地址的私钥 
 ```
 
 
