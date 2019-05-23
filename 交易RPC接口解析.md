@@ -60,7 +60,6 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
 	]
 }
-
 ```
 #### params参数说明
 ```
@@ -81,8 +80,8 @@ gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : from地址的私钥     
 ```
 
-### 关于转账交易3种方法
-#### 方法1：请求Json文件(transfer1_data.json)
+### 关于转账交易3种json文件
+#### 方式1：请求Json文件(transfer1_data.json)
 ```json
 {
 	"source":[
@@ -195,7 +194,7 @@ keys     : from地址的私钥
 ```
 #### params参数说明
 ```
-同方法1参数说明，只是data中可包含多笔交易数据
+同方式1参数说明，只是data中可包含多笔交易数据
 ```
 
 ### 关于交易所
@@ -234,15 +233,15 @@ keys     : from地址的私钥
 ```
 from     ：挂单地址
 to       ：固定地址，不能更改
-data     : jon-object array 挂单详细数据 
+data     : 挂单详细数据 
            > type         : 类型固定为3，表示挂单交易
            > m_from       : 挂单地址
            > m_type       : 买卖类型(1 : 卖，2 : 买)
                             注：当m_type为1时，m_price必须为0
            > m_token_type : 币种类型(0 : BRC, 1 : cookie)
-           > m_buy_type   ：价格类型(0 : 市价, 1 : 限价) 
+           > m_buy_type   : 价格类型(0 : 市价, 1 : 限价) 
                             注:当m_buy_type为1时，m_num和m_price不能为0；
-                               当为0时，m_num不为0，m_pirce为0
+                               当m_buy_type为0时，m_num不为0，m_pirce为0
            > m_num        : 买、卖的数量(即BRC或cookie) 
            > m_price      : 当m_buy_type为1时，为买、卖每个BRC或cookie的单价
                             当m_buy_type为0时，为买、卖BRC或者cookie的总价
@@ -282,7 +281,7 @@ keys     : 挂单地址私钥
 ```
 from     ：撤单地址
 to       ：固定地址，不能更改
-data     : jon-object array 撤单数据 
+data     : 撤单数据 
            > type   : 类型固定为4，表示撤单交易
            > m_hash : 被撤销单的hash值，通过hash值找到所挂的单，然后撤销挂单
 value    : 默认为0
@@ -327,8 +326,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["-1"]}' 10.
 ```
 {"id":9,"jsonrpc":"2.0","result":{"electors":[{"address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","vote_num":"0x0"}]}}
 ```
-> electors为数组结构，显示成为候选人的地址，本例0xe523e7c59a0725afd08bc9751c89eed6f8e16dec申请成功成为候选人，
-> 则在此处显示，如果有其它地址申请成功成为候选人，则会一一再次显示
+> electors为数组结构，显示成为候选人的地址，本例0xe523e7c59a0725afd08bc9751c89eed6f8e16dec申请成功成为候选人，则在此处显示，如果有其它地址申请成功成为候选人，则会一一再次显示
 
 #### 若执行5：投票5票
 * 查询指令示例
