@@ -227,16 +227,19 @@ keys     : from地址的私钥
 		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
 	]
 }
+
 ```
 from     ：挂单地址
 to       ：固定地址，不能更改
 data     : jon-object array 挂单详细数据 
-           > type : 类型固定为3，表示挂单交易
-           > m_from : 挂单地址
-           > m_type : 买卖类型(1 : 买，2 : 卖)
+           > type         : 类型固定为3，表示挂单交易
+           > m_from       : 挂单地址
+           > m_type       : 买卖类型(1 : 买，2 : 卖)
            > m_token_type : 币种类型(0 : BRC, 1 : cookie)
-           > m_buy_type ：价格类型(0 : 市价, 1 : 限价) 
-             注：当m_buy_type为1时，m_num和m_price不能为0；当为0时，m_num为0，m_pirce不为0
+           > m_buy_type   ：价格类型(0 : 市价, 1 : 限价) 
+                            注：当m_buy_type为1时，m_num和m_price不能为0；当为0时，m_num为0，m_pirce不为0
+           > m_num        : 买、卖的数量(即BRC或cookie) 
+           > m_price      : 买、卖每个BRC或cookie的单价
 value    : 默认为0
 nonce    : nonce值,每次执行后+1
 gas      : 为交易执行提供的 gas 整数
