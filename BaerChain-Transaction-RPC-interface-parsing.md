@@ -272,5 +272,19 @@ keys     : private key of pending single address
 		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
 	]
 }
+```
+#### Parameter specification
 
+```
+from     : Address for cancellation of pending order transaction
+to       : fixed address that cannot be changed
+data     : order cancellation data
+           > type : the type is fixed to 4, indicating the cancellation transaction
+           > m_hash : the hash value of the cancellation order, which is used to find the pending order and then cancellation the pending order
+value    : defaults to 0
+nonce    : nonce value, +1 after each execution
+gas      : gas integer for transaction execution
+gasPrice : the gasPrice integer used for each gas payment
+keys     : cancels the private key of the pending order address
+```
 
