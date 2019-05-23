@@ -291,11 +291,20 @@ keys     : 撤单地址私钥
 
 ## 投票交易、转账交易、挂单交易、撤单交易执行指令及查询
 ### 投票交易
-* 执行指令示例：
+#### 执行指令示例：
 ```
 ./cmdWallet -j ./vote_data.json -s 10.0.6.122:33050
 ```
-
+#### 查询指令
+* 查询指令
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d142894db1e06a026497f6b506c49069908","-1"]}' 10.0.6.122:33050
+```
+* 查询结果
+```
+{"id":9,"jsonrpc":"2.0","result":{"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908","BRC":"0x1dfc3c700884a60c3ffffce","BlockReward":[{"blockNum":"0x8","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb35c4cdc0","ballot":"0xa","nonce":"0x1","poll":"0x0","vote":null}}
+```
+> "ballot":"0xa",表示票数为10；如果没有进行买票操作，则为0
 
 
 
