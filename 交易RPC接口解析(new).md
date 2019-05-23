@@ -278,8 +278,8 @@ keys     : 挂单地址私钥
 from     ：撤单地址
 to       ：固定地址，不能更改
 data     : jon-object array 撤单数据 
-           > type         : 类型固定为3，表示挂单交易
-           > m_hash       : 被撤销单的hash值，通过hash值找到所挂的单，然后撤销挂单
+           > type   : 类型固定为3，表示挂单交易
+           > m_hash : 被撤销单的hash值，通过hash值找到所挂的单，然后撤销挂单
 value    : 默认为0
 nonce    : nonce值,每次执行后+1
 gas      : 为交易执行提供的 gas 整数
