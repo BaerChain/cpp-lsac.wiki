@@ -136,7 +136,7 @@ keys     : from地址的私钥
 		"to":"042610e447c94ff0824b7aa89fab123930edc805",
 		"value":"0x8",
 		"data":[],
-		"nonce":"0x00",
+		"nonce":"0x1",
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
 	}
@@ -173,17 +173,17 @@ keys     : from地址的私钥
 				"m_from":"",
 				"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
 				"m_transcation_type":1,
-				"m_transcation_numbers":1
+				"m_transcation_numbers":"0x1"
 			},
 			{
 				"type":2,
 				"m_from":"",
 				"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
 				"m_transcation_type":1,
-				"m_transcation_numbers":5
+				"m_transcation_numbers":"0x1"
 			}
 		],
-		"nonce":"0x00",
+		"nonce":"0x2",
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
 	}
@@ -391,7 +391,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
 > 0x042610e447c94ff0824b7aa89fab123930edc805的BRC数量为"BRC":"0x1f711def073e900000"
 
 #### 测试转账1BRC
-* 执行指令示例
+* 执行指令示例(3种方法指令相同)
 ```
 ../cmdWallet -j ./1_transfer_data.json -s 10.0.0.41:36100
 ```
