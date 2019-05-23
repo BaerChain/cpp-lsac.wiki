@@ -237,7 +237,7 @@ to       ：固定地址，不能更改
 data     : jon-object array 挂单详细数据 
            > type         : 类型固定为3，表示挂单交易
            > m_from       : 挂单地址
-           > m_type       : 买卖类型(1 : 买，2 : 卖)
+           > m_type       : 买卖类型(1 : 卖，2 : 买)
            > m_token_type : 币种类型(0 : BRC, 1 : cookie)
            > m_buy_type   ：价格类型(0 : 市价, 1 : 限价) 
                             注：当m_buy_type为1时，m_num和m_price不能为0；当为0时，m_num为0，m_pirce不为0
