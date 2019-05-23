@@ -81,7 +81,7 @@ gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : from地址的私钥     
 ```
 
-### 关于转账交易
+### 关于转账交易3种方法
 #### 方法1：请求Json文件(transfer1_data.json)
 ```json
 {
@@ -93,7 +93,7 @@ keys     : from地址的私钥
 		"data":[
 			{
 				"type":2,
-				"m_from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+				"m_from":"",
 				"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
 				"m_transcation_type":1,
 				"m_transcation_numbers":1
@@ -117,7 +117,7 @@ to       : 固定地址，不能更改
 value    : 默认为0
 data     : 转账交易数据，数组结构
            > type                  : 类型固定为2，表示转账交易
-           > m_from                : 转出地址
+           > m_from                : 默认为空
            > m_to                  : 接受转账的地址
            > m_transcation_type    : 默认为1，表示转账
            > m_transcation_numbers : 转账的数量
@@ -135,7 +135,7 @@ keys     : from地址的私钥
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 		"to":"042610e447c94ff0824b7aa89fab123930edc805",
 		"value":"0x8",
-		"data":[{}],
+		"data":[],
 		"nonce":"0x00",
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
@@ -159,6 +159,45 @@ gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : from地址的私钥 
 ```
 
+#### 方法3：批量交易，请求Json文件(transfer3_data.json)
+```json
+{
+	"source":[
+	{
+		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+		"to":"0x00000000000000000000000000000000766f7465",
+		"value":"0",
+		"data":[
+			{
+				"type":2,
+				"m_from":"",
+				"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
+				"m_transcation_type":1,
+				"m_transcation_numbers":1
+			},
+			{
+				"type":2,
+				"m_from":"",
+				"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
+				"m_transcation_type":1,
+				"m_transcation_numbers":5
+			}
+		],
+		"nonce":"0x00",
+		"gas":"0x13880",
+		"gasPrice":"0x1388"
+	}
+	],
+	"keys":[
+		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
+	]
+}
+```
+#### params参数说明
+```
+同方法1参数说明，知识data中包含多笔交易
+```
+
 ### 关于交易所
 #### 挂单交易
 ```json
@@ -167,7 +206,7 @@ keys     : from地址的私钥
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 		"to":"0x00000000000000000000000000000000766f7465",
-		"value":"0x1388",
+		"value":"0",
 		"data":[
 			{
 				"type":3,
@@ -189,13 +228,21 @@ keys     : from地址的私钥
 	]
 }
 ```
-from
-to调用必须填这个地址
-data jon-object array|见以下示例|投票交易数据 
-value操作数量
+from     ：挂单地址
+to       ：固定地址，不能更改
+data     : jon-object array 挂单详细数据 
+           > type : 类型固定为3，表示挂单交易
+           > m_from : 挂单地址
+           > m_type : 买卖类型(1 : 买，2 : 卖)
+           > m_token_type : 币种类型(0 : BRC, 1 : cookie)
+           > m_buy_type ：价格类型(0 : 市价, 1 : 限价) 
+             注：当m_buy_type为1时，m_num和m_price不能为0；当为0时，m_num为0，m_pirce不为0
+value    : 默认为0
 nonce    : nonce值,每次执行后+1
 gas      : 为交易执行提供的 gas 整数
 gasPrice : 用于每一个支付 gas 的 gasPrice 整数
+keys     : 挂单地址私钥
+```
 
 
 
