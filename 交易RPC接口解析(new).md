@@ -249,8 +249,43 @@ gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : 挂单地址私钥
 ```
 
-
-
+#### 撤单交易
+```json
+{
+	"source":[
+	{
+		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+		"to":"0x00000000000000000000000000000000766f7465",
+		"value":"0",
+		"data":[
+			{
+				"type":4,
+		                "m_hash":"0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238"
+			}
+		],
+		"nonce":"0x00",
+		"gas":"0x13880",
+		"gasPrice":"0x1388"
+	}
+	],
+	"keys":[
+		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
+	]
+}
+```
+#### params参数说明
+```
+from     ：撤单地址
+to       ：固定地址，不能更改
+data     : jon-object array 撤单数据 
+           > type         : 类型固定为3，表示挂单交易
+           > m_hash       : 被撤销单的hash值，通过hash值找到所挂的单，然后撤销挂单
+value    : 默认为0
+nonce    : nonce值,每次执行后+1
+gas      : 为交易执行提供的 gas 整数
+gasPrice : 用于每一个支付 gas 的 gasPrice 整数
+keys     : 撤单地址私钥
+```
 
 
 
