@@ -96,10 +96,10 @@ keys     : from地址的私钥
 				"m_from":"",
 				"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
 				"m_transcation_type":1,
-				"m_transcation_numbers":1
+				"m_transcation_numbers":"0x1"
 			}
 		],
-		"nonce":"0x00",
+		"nonce":"0x0",
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
 	}
@@ -120,7 +120,7 @@ data     : 转账交易数据，数组结构
            > m_from                : 默认为空
            > m_to                  : 接受转账的地址
            > m_transcation_type    : 默认为1，表示转账
-           > m_transcation_numbers : 转账的数量
+           > m_transcation_numbers : 转账的数量,默认为16进制
 nonce    : nonce值,每次执行后+1
 gas      : 为交易执行提供的 gas 整数
 gasPrice : 用于每一个支付 gas 的 gasPrice 整数
@@ -293,11 +293,11 @@ keys     : 撤单地址私钥
 ### 投票交易
 #### 执行指令示例：
 > 根据实际情况分别执行：(1：买票 2:卖票 3：申请成为竞选人 4：撤销成为竞选人 5：投票 6：取消投票)
-> 指令：
+> 指令示例：
 ```
 ./cmdWallet -j ./vote_data.json -s 10.0.6.122:33050
 ```
-#### 查询指令
+#### 若执行1：买10票
 * 查询指令
 ```
 curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d142894db1e06a026497f6b506c49069908","-1"]}' 10.0.6.122:33050
@@ -306,9 +306,12 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d1428
 ```
 {"id":9,"jsonrpc":"2.0","result":{"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908","BRC":"0x1dfc3c700884a60c3ffffce","BlockReward":[{"blockNum":"0x8","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb35c4cdc0","ballot":"0xa","nonce":"0x1","poll":"0x0","vote":null}}
 ```
-> "ballot":"0xa",表示票数为10；如果没有进行买票操作，则为0
+> "ballot":"0xa",表示票数为10，买票成功；如果没有进行买票操作，则为0
 
-
-
-
+#### 若执行2：卖出1票
+* 查询结果
+```
+{"id":9,"jsonrpc":"2.0","result":{"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908","BRC":"0x1dfc3c700884a60c3ffffd3","BlockReward":[{"blockNum":"0x48","rewardNum":"0x73b3240"},{"blockNum":"0x8","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb2e899b80","ballot":"0x9","nonce":"0x2","poll":"0x0","vote":null}}
+```
+> "ballot":"0x9",表示票数为9，卖出1票
 
