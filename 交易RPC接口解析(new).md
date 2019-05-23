@@ -369,3 +369,43 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["0xe523e7c5
 curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["-1"]}' 10.0.6.122:33050
 ```
 > 可得electors中不存在地址0xe523e7c59a0725afd08bc9751c89eed6f8e16dec
+
+
+### 转账交易
+#### 转账示例
+* 转账前查询
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["e523e7c59a0725afd08bc9751c89eed6f8e16dec","-1"]}' 10.0.0.41:36100
+```
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447c94ff0824b7aa89fab123930edc805","-1"]}' 10.0.0.41:36100
+```
+* 查询结果
+```
+{"id":9,"jsonrpc":"2.0","result":{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","BRC":"0x1f711def073e900000","FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88ddd94000","ballot":"0x0","nonce":"0x0","poll":"0x0","vote":null}}
+```
+```
+{"id":9,"jsonrpc":"2.0","result":{"Address":"0x042610e447c94ff0824b7aa89fab123930edc805","BRC":"0x1f711def073e900000","FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88ddd94000","ballot":"0x0","nonce":"0x0","poll":"0x0","vote":null}}
+```
+> 可知：0xe523e7c59a0725afd08bc9751c89eed6f8e16dec的BRC数量为 "BRC":"0x1f711def073e900000"
+> 0x042610e447c94ff0824b7aa89fab123930edc805的BRC数量为"BRC":"0x1f711def073e900000"
+
+#### 测试转账1BRC
+* 执行指令示例
+```
+../cmdWallet -j ./1_transfer_data.json -s 10.0.0.41:36100
+```
+* 查询结果
+```
+{"id":1,"jsonrpc":"2.0","result":"0x3d55b1004e779b7533aaa6c06835538ff1ad9b0701f5531a322f9903acea1b08"}
+```
+> 表示转账成功
+
+#### 查询转账结果
+```
+{"id":9,"jsonrpc":"2.0","result":{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","BRC":"0x1f711def073e8fffff","BlockReward":[{"blockNum":"0x134","rewardNum":"0x6d98a40"},{"blockNum":"0x114","rewardNum":"0x6d98a40"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88d6ffb5c0","ballot":"0x0","nonce":"0x1","poll":"0x0","vote":null}}
+```
+```
+{"id":9,"jsonrpc":"2.0","result":{"Address":"0x042610e447c94ff0824b7aa89fab123930edc805","BRC":"0x1f711def073e900001","FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88ddd94000","ballot":"0x0","nonce":"0x0","poll":"0x0","vote":null}}
+```
+
