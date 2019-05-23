@@ -242,7 +242,8 @@ data     : jon-object array 挂单详细数据
            > m_buy_type   ：价格类型(0 : 市价, 1 : 限价) 
                             注：当m_buy_type为1时，m_num和m_price不能为0；当为0时，m_num为0，m_pirce不为0
            > m_num        : 买、卖的数量(即BRC或cookie) 
-           > m_price      : 买、卖每个BRC或cookie的单价
+           > m_price      : 当m_buy_type为1时，为买、卖每个BRC或cookie的单价
+                            当m_buy_type为0时，为买、卖BRC或者cookie的总价
 value    : 默认为0
 nonce    : nonce值,每次执行后+1
 gas      : 为交易执行提供的 gas 整数
