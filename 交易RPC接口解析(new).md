@@ -159,4 +159,52 @@ gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : from地址的私钥 
 ```
 
+### 关于交易所
+#### 挂单交易
+```json
+{
+	"source":[
+	{
+		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+		"to":"0x00000000000000000000000000000000766f7465",
+		"value":"0x1388",
+		"data":[
+			{
+				"type":3,
+				"m_from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+				"m_type":1,
+				"m_token_type":1,
+				"m_buy_type":1,
+				"m_num":"0x1",
+				"m_price":"0x2"
+			}
+		],
+		"nonce":"0x00",
+		"gas":"0x13880",
+		"gasPrice":"0x1388"
+	}
+	],
+	"keys":[
+		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
+	]
+}
+```
+from
+to调用必须填这个地址
+data jon-object array|见以下示例|投票交易数据 
+value操作数量
+nonce    : nonce值,每次执行后+1
+gas      : 为交易执行提供的 gas 整数
+gasPrice : 用于每一个支付 gas 的 gasPrice 整数
+
+
+
+
+
+
+
+
+
+
+
 
