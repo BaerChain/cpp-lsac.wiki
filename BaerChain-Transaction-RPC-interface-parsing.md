@@ -80,13 +80,82 @@ gas      : gas integer for transaction execution
 gasPrice : the gasPrice integer used for each gas payment
 keys     : the private key of the from address
 ```
+### 3 json files about transfer transactions
+#### 1. request Json file (transfer1 data.json)
+```json
+{
+	"source":[
+	{
+		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+		"to":"0x00000000000000000000000000000000766f7465",
+		"value":"0",
+		"data":[
+			{
+				"type":2,
+				"m_from":"",
+				"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
+				"m_transcation_type":1,
+				"m_transcation_numbers":"0x1"
+			}
+		],
+		"nonce":"0x0",
+		"gas":"0x13880",
+		"gasPrice":"0x1388"
+	}
+	],
+	"keys":[
+		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
+	]
+}
+```
 
+#### Parameter specification
+```
+from     : transfer out account address
+to       : fixed address that cannot be changed
+value    : defaults to 0
+data     : transfer transaction data, array structure
+           > type                  : fixed at 2, indicating transfer transaction
+           > m_from                : null by default
+           > m_to                  : the address to which the transfer is made
+           > m_transcation_type    : the default value is 1, representing transfer
+           > m_transcation_numbers : the amount of transfer, the default is hexadecimal system
+nonce    : nonce value, +1 after each execution
+gas      : gas integer for transaction execution
+gasPrice : the gasPrice integer used for each gas payment
+keys     : the private key of the from address
+```
 
-
-
-
-
-
+#### 2. request the Json file (transfer2 data.json)
+```json
+{
+	"source":[
+	{
+		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+		"to":"042610e447c94ff0824b7aa89fab123930edc805",
+		"value":"0x8",
+		"data":[],
+		"nonce":"0x1",
+		"gas":"0x13880",
+		"gasPrice":"0x1388"
+	}
+	],
+	"keys":[
+		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
+	]
+}
+```
+#### Parameter specification
+```
+from     : transfer out account address
+to       : the address where the transfer is accepted
+value    : transfer amount, in hexadecimal
+data     : transfer transaction data, this method is empty
+nonce    : nonce value, +1 after each execution
+gas      : gas integer for transaction execution
+gasPrice : the gasPrice integer used for each gas payment
+keys     : the private key of the from address
+```
 
 
 
