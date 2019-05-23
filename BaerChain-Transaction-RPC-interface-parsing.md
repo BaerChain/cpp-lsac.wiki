@@ -279,7 +279,7 @@ keys     : private key of pending single address
 from     : Address for cancellation of pending order transaction
 to       : fixed address that cannot be changed
 data     : order cancellation data
-           > type : the type is fixed to 4, indicating the cancellation transaction
+           > type   : the type is fixed to 4, indicating the cancellation transaction
            > m_hash : the hash value of the cancellation order, which is used to find the pending order and then cancellation the pending order
 value    : defaults to 0
 nonce    : nonce value, +1 after each execution
@@ -287,4 +287,53 @@ gas      : gas integer for transaction execution
 gasPrice : the gasPrice integer used for each gas payment
 keys     : cancels the private key of the pending order address
 ```
+## Voting transaction, transfer transaction, pending transaction and cancellation transaction execution instruction and query
+### voting transaction
+#### Example
+
+> is implemented according to the actual situation: (1) buy tickets; (2) sell tickets; (3) apply to become a candidate; (4) cancel the candidacy; (5) vote; (6) cancel the vote.
+> instruction example:
+```
+./cmdWallet -j ./vote_data.json -s 10.0.6.122:33050
+```
+
+#### If execution 1: buy 10 tickets
+* query instruction
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d142894db1e06a026497f6b506c49069908","-1"]}' 10.0.6.122:33050
+```
+* query results
+```
+{"id":9,"jsonrpc":"2.0","result":{"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908","BRC":"0x1dfc3c700884a60c3ffffce","BlockReward":[{"blockNum":"0x8","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb35c4cdc0","ballot":"0xa","nonce":"0x1","poll":"0x0","vote":null}}
+```
+> "ballot":"0xa" means a ballot of 10. If there is no ticket buying operation, it is 0
+#### If execution 2: sell 1 ticket
+* query results
+```
+{"id":9,"jsonrpc":"2.0","result":{"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908","BRC":"0x1dfc3c700884a60c3ffffd3","BlockReward":[{"blockNum":"0x48","rewardNum":"0x73b3240"},{"blockNum":"0x8","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb2e899b80","ballot":"0x9","nonce":"0x2","poll":"0x0","vote":null}}
+```
+> "ballot":"0x9" signifies that a ballot is 9 and one ballot is sold
+
+#### If execution 3: apply to be a candidate (application address is: 0 xe523e7c59a0725afd08bc9751c89eed6f8e16dec)
+* query instruction
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["-1"]}' 10.0.6.122:33050
+```
+* query results
+```
+{"id":9,"jsonrpc":"2.0","result":{"electors":[{"address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","vote_num":"0x0"}]}}
+```
+> Electors for array structure, shown as the address of the candidate, this example 0 xe523e7c59a0725afd08bc9751c89eed6f8e16dec the nominee application is successful, are shown here, if you have other address the nominee application is successful, will be displayed again one by one
+
+#### If execute 5: vote 5 votes
+* query instruction
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d142894db1e06a026497f6b506c49069908","-1"]}' 10.0.6.122:33050
+```
+* query results
+```
+{"id":9,"jsonrpc":"2.0","result":{"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908","BRC":"0x1dfc3c700884a60c3ffffd3","BlockReward":[{"blockNum":"0x5e","rewardNum":"0x73b3240"},{"blockNum":"0x48","rewardNum":"0x73b3240"},{"blockNum":"0x8","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb274e6940","ballot":"0x4","nonce":"0x3","poll":"0x0","vote":[{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","vote_num":"0x5"}]}}
+```
+
+
 
