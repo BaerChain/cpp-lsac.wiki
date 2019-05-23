@@ -238,9 +238,11 @@ data     : jon-object array 挂单详细数据
            > type         : 类型固定为3，表示挂单交易
            > m_from       : 挂单地址
            > m_type       : 买卖类型(1 : 卖，2 : 买)
+                            注：当m_type为1时，m_price必须为0
            > m_token_type : 币种类型(0 : BRC, 1 : cookie)
            > m_buy_type   ：价格类型(0 : 市价, 1 : 限价) 
-                            注：当m_buy_type为1时，m_num和m_price不能为0；当为0时，m_num为0，m_pirce不为0
+                            注:当m_buy_type为1时，m_num和m_price不能为0；
+                               当为0时，m_num为0，m_pirce不为0
            > m_num        : 买、卖的数量(即BRC或cookie) 
            > m_price      : 当m_buy_type为1时，为买、卖每个BRC或cookie的单价
                             当m_buy_type为0时，为买、卖BRC或者cookie的总价
@@ -339,5 +341,31 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d1428
 ```
 > 表示地址"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908" 给地址
 > "Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec" 投票5票:"vote_num":"0x5"
+* 查询0xe523e7c59a0725afd08bc9751c89eed6f8e16dec得票情况
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","-1"]}' 10.0.6.122:33050
+```
+* 查询结果
+```
+{"id":9,"jsonrpc":"2.0","result":{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","BRC":"0x1dfc3c700884a60c4000000","BlockReward":[{"blockNum":"0x1a4","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb35c4cdc0","ballot":"0x0","nonce":"0x1","poll":"0x5","vote":null}}
+```
+> 可以看到地址0xe523e7c59a0725afd08bc9751c89eed6f8e16dec已得到5票投票："poll":"0x5"
+
+#### 若执行6：取消投票1票
+* 查询指令示例
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","-1"]}' 10.0.6.122:33050
+```
+* 查询结果
+```
+{"id":9,"jsonrpc":"2.0","result":{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","BRC":"0x1dfc3c700884a60c4000000","BlockReward":[{"blockNum":"0x237","rewardNum":"0x73b3240"},{"blockNum":"0x1a4","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb35c4cdc0","ballot":"0x0","nonce":"0x1","poll":"0x4","vote":null}}
+```
+> 此时地址：0xe523e7c59a0725afd08bc9751c89eed6f8e16dec的得票数为4票："poll":"0x4"，表明投票人撤销了1张投票
 
 
+#### 若执行4：撤销成为候选人(0xe523e7c59a0725afd08bc9751c89eed6f8e16dec)
+* 查询指令示例
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["-1"]}' 10.0.6.122:33050
+```
+> 可得electors中不存在地址0xe523e7c59a0725afd08bc9751c89eed6f8e16dec
