@@ -33,7 +33,7 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 
 ## Json description of the transaction being signed
 ### About vote
-#### Request Json file (vote data.json)
+#### Request Json file (vote_data.json)
 ```json
 {
 	"source":[
@@ -81,7 +81,7 @@ gasPrice : the gasPrice integer used for each gas payment
 keys     : the private key of the from address
 ```
 ### 3 json files about transfer transactions
-#### 1. request Json file (transfer1 data.json)
+#### 1. request Json file (transfer1_data.json)
 ```json
 {
 	"source":[
@@ -126,7 +126,7 @@ gasPrice : the gasPrice integer used for each gas payment
 keys     : the private key of the from address
 ```
 
-#### 2. request the Json file (transfer2 data.json)
+#### 2. request the Json file (transfer2_data.json)
 ```json
 {
 	"source":[
@@ -157,7 +157,96 @@ gasPrice : the gasPrice integer used for each gas payment
 keys     : the private key of the from address
 ```
 
+#### 3. batch transaction, request Json file (transfer3_data.json)
+```json
+{
+	"source":[
+	{
+		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+		"to":"0x00000000000000000000000000000000766f7465",
+		"value":"0",
+		"data":[
+			{
+				"type":2,
+				"m_from":"",
+				"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
+				"m_transcation_type":1,
+				"m_transcation_numbers":"0x1"
+			},
+			{
+				"type":2,
+				"m_from":"",
+				"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
+				"m_transcation_type":1,
+				"m_transcation_numbers":"0x1"
+			}
+		],
+		"nonce":"0x2",
+		"gas":"0x13880",
+		"gasPrice":"0x1388"
+	}
+	],
+	"keys":[
+		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
+	]
+}
+```
+#### Parameter specification
+```
+Parameter description of the same mode 1, except that data can contain multiple transaction data
+```
+### About the exchange
+#### Pending transaction, request Json file (pending_data.json)
+```json
+{
+	"source":[
+	{
+		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+		"to":"0x00000000000000000000000000000000766f7465",
+		"value":"0",
+		"data":[
+			{
+				"type":3,
+				"m_from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+				"m_type":1,
+				"m_token_type":1,
+				"m_buy_type":1,
+				"m_num":"0x1",
+				"m_price":"0x2"
+			}
+		],
+		"nonce":"0x00",
+		"gas":"0x13880",
+		"gasPrice":"0x1388"
+	}
+	],
+	"keys":[
+		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
+	]
+}
+```
 
-
+#### Parameter specification 
+```
+from     : the address of pending order transaction 
+to       : fixed address that cannot be changed
+data     : Detailed data of pending orders
+           > type         : fixed at 3, indicating pending order transaction
+           > m_from       : the address of pending order transaction
+           > m_type       : buy and sell type (1: sell, 2: buy)
+                            note : when m_type is 1, m_price must be 0
+           > m_token_type : currency type (0: BRC, 1: cookie)
+           > m_buy_type   : price type (0: market price, 1: limited price)
+                            note : when m_buy_type is 1,m_num and m_price cannot be 0
+                            when m_buy_type is 0,m_num is not 0,m_pirce is 0
+           > m_num        : the number of items to buy or sell (BRC or cookie)
+           > m_price      : when m_buy_type is 1, the unit price for each BRC or cookie purchased or sold
+                            when m_buy_type is 0, is the total price of the buy and sell BRC or cookie
+value    : defaults to 0
+nonce    : nonce value, +1 after each execution
+gas      : gas integer for transaction execution
+gasPrice : the gasPrice integer used for each gas payment
+keys     : private key of pending single address
+```
 
 
