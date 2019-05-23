@@ -315,3 +315,19 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d1428
 ```
 > "ballot":"0x9",表示票数为9，卖出1票
 
+#### 若执行3：申请成为候选人(申请地址为：0xe523e7c59a0725afd08bc9751c89eed6f8e16dec)
+* 查询示例
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["-1"]}' 10.0.6.122:33050
+```
+* 查询结果
+```
+{"id":9,"jsonrpc":"2.0","result":{"electors":[{"address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","vote_num":"0x0"}]}}
+```
+> electors为数组结构，显示成为候选人的地址，本例0xe523e7c59a0725afd08bc9751c89eed6f8e16dec申请成功成为候选人，
+> 则在此处显示，如果有其它地址申请成功成为候选人，则会一一再次显示
+
+
+
+
+
