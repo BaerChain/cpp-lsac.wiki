@@ -334,6 +334,71 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d1428
 ```
 {"id":9,"jsonrpc":"2.0","result":{"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908","BRC":"0x1dfc3c700884a60c3ffffd3","BlockReward":[{"blockNum":"0x5e","rewardNum":"0x73b3240"},{"blockNum":"0x48","rewardNum":"0x73b3240"},{"blockNum":"0x8","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb274e6940","ballot":"0x4","nonce":"0x3","poll":"0x0","vote":[{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","vote_num":"0x5"}]}}
 ```
+> Represents the address: "Address":"0x6e8c3d142894db1e06a026497f6b506c49069908"  and votes for the address: "Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec" by 5 votes:"vote_num":"0x5"
 
+* query 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec votes
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","-1"]}' 10.0.6.122:33050
+```
 
+* query results
+```
+{"id":9,"jsonrpc":"2.0","result":{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","BRC":"0x1dfc3c700884a60c4000000","BlockReward":[{"blockNum":"0x1a4","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb35c4cdc0","ballot":"0x0","nonce":"0x1","poll":"0x5","vote":null}}
+```
+> you can see the address 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec has received five votes to vote: "poll" : "0x5"
 
+#### If execute 6: cancel the vote by 1 vote
+* query instruction
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","-1"]}' 10.0.6.122:33050
+```
+
+* query results
+```
+{"id":9,"jsonrpc":"2.0","result":{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","BRC":"0x1dfc3c700884a60c4000000","BlockReward":[{"blockNum":"0x237","rewardNum":"0x73b3240"},{"blockNum":"0x1a4","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb35c4cdc0","ballot":"0x0","nonce":"0x1","poll":"0x4","vote":null}}
+```
+> the address: 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec votes to 4:"poll":"0x4",indicates that the voter has revoked 1 ballot
+#### if executed 4: cancel the candidacy (0xe523e7c59a0725afd08bc9751c89eed6f8e16dec)
+* query instructions
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["-1"]}' 10.0.6.122:33050
+```
+> available there is no address: 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec electors
+
+### Transfer transaction
+#### Example of transfe
+* check before transfer
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["e523e7c59a0725afd08bc9751c89eed6f8e16dec","-1"]}' 10.0.0.41:36100
+```
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447c94ff0824b7aa89fab123930edc805","-1"]}' 10.0.0.41:36100
+```
+* query results
+```
+{"id":9,"jsonrpc":"2.0","result":{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","BRC":"0x1f711def073e900000","FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88ddd94000","ballot":"0x0","nonce":"0x0","poll":"0x0","vote":null}}
+```
+```
+{"id":9,"jsonrpc":"2.0","result":{"Address":"0x042610e447c94ff0824b7aa89fab123930edc805","BRC":"0x1f711def073e900000","FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88ddd94000","ballot":"0x0","nonce":"0x0","poll":"0x0","vote":null}}
+```
+> Can know: 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec BRC number for "the BRC" : "0x1f711def073e900000"
+> 0x042610e447c94ff0824b7aa89fab123930edc805 BRC number for "the BRC" : "0x1f711def073e900000"
+
+#### Test transfer 1BRC
+* sample execution instructions (same as the three method instructions)
+```
+../cmdWallet -j ./1_transfer_data.json -s 10.0.0.41:36100
+```
+* query results
+```
+{"id":1,"jsonrpc":"2.0","result":"0x3d55b1004e779b7533aaa6c06835538ff1ad9b0701f5531a322f9903acea1b08"}
+```
+> means the transfer was successful
+
+#### Query the transfer result
+```
+{"id":9,"jsonrpc":"2.0","result":{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","BRC":"0x1f711def073e8fffff","BlockReward":[{"blockNum":"0x134","rewardNum":"0x6d98a40"},{"blockNum":"0x114","rewardNum":"0x6d98a40"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88d6ffb5c0","ballot":"0x0","nonce":"0x1","poll":"0x0","vote":null}}
+```
+```
+{"id":9,"jsonrpc":"2.0","result":{"Address":"0x042610e447c94ff0824b7aa89fab123930edc805","BRC":"0x1f711def073e900001","FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88ddd94000","ballot":"0x0","nonce":"0x0","poll":"0x0","vote":null}}
+```
