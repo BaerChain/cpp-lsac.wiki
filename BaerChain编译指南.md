@@ -15,10 +15,14 @@
 *   Jsoncpp 1.7.4
 apt-get install	libjsoncpp-dev
 
+*   其它依赖
+    apt install libjsonrpccpp-dev libjsonrpccpp-tools libcurl4-openssl-dev doxygen libargtable2-dev libhiredis-dev catch libssl-dev
+
 *   Jsonrpccpp 1.1及以上
 
  1. git clone git://github.com/cinemast/libjson-rpc-cpp.git
  2. cd libjson-rpc-cpp
+ 2. git checkout v1.1.1
  3. mkdir build
  4. cd build
  5. cmake .. && make
