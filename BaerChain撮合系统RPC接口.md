@@ -176,24 +176,16 @@ params : 数组结构，参数列表
 ```
 
 * 参数说明
-*	返回参数
-
-|  参数名 |  是否必填 | 类型  | 示例  | 说明  |
-|------------|------------|------------|------------|------------|
-|result|是|json-object array|见以下实例|交易数组|
-
-*	params参数说明
-
-|数组下标|是否必填|类型|示例|说明|
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|Address|是|string|"0xffe917db507e44e0a050227708f6af7ecf21790c"|等待撮合的地址|
-|Acceptor|是|string|"0x06053014f6970d23048d1a5766e5927f680dc3a2"|新上撮合交易的地址|
-|Hash|是|string|"0xefe9b8dfb1fab6608243b14c38458ae5d35eaa1bebc7419c0411b98e704e4ac1"|等待撮合的交易hash|
-|AcceptorHash|是|string|"0xb00383ab66d909027c512a6a4b34e7681cc95d37b2e9576861c4b1332f876993"|新上撮合交易的hash|
-|price|是|string|"2"|单价|
-|amount|是|string|"2"|数量|
-|create_time|是|string|"0x16a3a263a71"|等待撮合交易发起的时间戳|
-|order_type|是|string|"buy"|买卖类型 buy sell|
-|order_token_type|是|string|"FUEL"|币种 FUEL BRC|
-|order_buy_type|是|string|"only_price"|限价only_price 市价all_price|
-
+```
+result           : json-object array,交易数组
+Address          : 等待撮合的地址,如："0xffe917db507e44e0a050227708f6af7ecf21790c"
+Acceptor         : 新上撮合交易的地址，如："0x06053014f6970d23048d1a5766e5927f680dc3a2"
+Hash             : 等待撮合的交易hash，如："0xefe9b8dfb1fab6608243b14c38458ae5d35eaa1bebc7419c0411b98e704e4ac1" 
+AcceptorHash     : 新上撮合交易的hash，如："0xb00383ab66d909027c512a6a4b34e7681cc95d37b2e9576861c4b1332f876993"
+price            : 单价
+amount           : 数量
+create_time      : 等待撮合交易发起的时间戳，如："0x16a3a263a71"
+order_type       : 买卖类型 buy表示买，sell表示卖
+order_token_type : 币种类型，FUEL和BRC两种
+order_buy_type   : 限价only_price、市价all_price
+```
