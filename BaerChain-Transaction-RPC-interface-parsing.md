@@ -69,7 +69,8 @@ data     : poll transaction data, array structure
            > type           : fixed to 1 for voting
            > m_from         : voting account address
            > m_to           : the address of the account being voted on
-           > m_vote_type    : (1) type of voting transaction (1: buy tickets  2: sell tickets  3: apply to be a candidate  4: revoke to be a candidate  5: vote  6: cancel to vote)
+           > m_vote_type    : (1) type of voting transaction: 
+                                  (1: buy tickets  2: sell tickets  3: apply to be a candidate  4: revoke to be a candidate  5: vote  6: cancel to vote)
                               (2) this example is of type 5. If 1, 2, 3, 4, and 6 are selected, the address m_from and m_to are the same address
                               (3) note : you need to buy tickets before voting => (1: buy tickets);
                                          the voting address needs to be a candidate before it can be voted on => (3: apply to be a candidate)
@@ -291,8 +292,11 @@ keys     : cancels the private key of the pending order address
 ### voting transaction
 #### Example
 
-> is implemented according to the actual situation: (1) buy tickets; (2) sell tickets; (3) apply to become a candidate; (4) cancel the candidacy; (5) vote; (6) cancel the vote.
-> instruction example:
+> is implemented according to the actual situation: 
+
+> (1) buy tickets; (2) sell tickets; (3) apply to become a candidate; (4) cancel the candidacy; (5) vote; (6) cancel the vote.
+
+* instruction example:
 ```
 ./cmdWallet -j ./vote_data.json -s 10.0.6.122:33050
 ```
@@ -314,7 +318,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d1428
 ```
 > "ballot":"0x9" signifies that a ballot is 9 and one ballot is sold
 
-#### If execution 3: apply to be a candidate (application address is: 0 xe523e7c59a0725afd08bc9751c89eed6f8e16dec)
+#### If execution 3: apply to be a candidate (application address is: 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec)
 * query instruction
 ```
 curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["-1"]}' 10.0.6.122:33050
@@ -323,7 +327,11 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["-1"]}' 10.
 ```
 {"id":9,"jsonrpc":"2.0","result":{"electors":[{"address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","vote_num":"0x0"}]}}
 ```
-> Electors for array structure, shown as the address of the candidate, this example 0 xe523e7c59a0725afd08bc9751c89eed6f8e16dec the nominee application is successful, are shown here, if you have other address the nominee application is successful, will be displayed again one by one
+> Electors for array structure, shown as the address of the candidate, 
+
+> this example 0 xe523e7c59a0725afd08bc9751c89eed6f8e16dec the nominee application is successful, are shown here, 
+
+> if you have other address the nominee application is successful, will be displayed again one by one
 
 #### If execute 5: vote 5 votes
 * query instruction
@@ -334,7 +342,9 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d1428
 ```
 {"id":9,"jsonrpc":"2.0","result":{"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908","BRC":"0x1dfc3c700884a60c3ffffd3","BlockReward":[{"blockNum":"0x5e","rewardNum":"0x73b3240"},{"blockNum":"0x48","rewardNum":"0x73b3240"},{"blockNum":"0x8","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb274e6940","ballot":"0x4","nonce":"0x3","poll":"0x0","vote":[{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","vote_num":"0x5"}]}}
 ```
-> Represents the address: "Address":"0x6e8c3d142894db1e06a026497f6b506c49069908"  and votes for the address: "Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec" by 5 votes:"vote_num":"0x5"
+> address: "Address":"0x6e8c3d142894db1e06a026497f6b506c49069908"  and votes for the 
+
+> address: "Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec" by 5 votes:"vote_num":"0x5"
 
 * query 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec votes
 ```
@@ -382,6 +392,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
 {"id":9,"jsonrpc":"2.0","result":{"Address":"0x042610e447c94ff0824b7aa89fab123930edc805","BRC":"0x1f711def073e900000","FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88ddd94000","ballot":"0x0","nonce":"0x0","poll":"0x0","vote":null}}
 ```
 > address: 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec BRC number for "the BRC" : "0x1f711def073e900000"
+
 > address: 0x042610e447c94ff0824b7aa89fab123930edc805 BRC number for "the BRC" : "0x1f711def073e900000"
 
 #### Test transfer 1BRC
@@ -403,5 +414,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
 {"id":9,"jsonrpc":"2.0","result":{"Address":"0x042610e447c94ff0824b7aa89fab123930edc805","BRC":"0x1f711def073e900001","FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88ddd94000","ballot":"0x0","nonce":"0x0","poll":"0x0","vote":null}}
 ```
 > Address: 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec BRC number for "BRC" : "0x1f711def073e8fffff", reduce 1 BRC,
+
 > Address: 0x042610e447c94ff0824b7aa89fab123930edc805 BRC number for "BRC" : "0x1f711def073e900001", increase 1 BRC,
+
 > indicates successful transfer
