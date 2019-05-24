@@ -240,7 +240,9 @@ data     : Detailed data of pending orders
            > m_buy_type   : price type (0: market price, 1: limited price)
                             note : (1)when m_buy_type is 1,m_num and m_price cannot be 0
                                    (2)when m_buy_type is 0,m_num is not 0,m_pirce is 0
-                                   (3)When placing orders at the market price(that is, when m_buy_type is 0), there should be corresponding orders in the trading pool that can be stamped and succeed. Otherwise, the check cannot be passed and the order cannot be placed
+                                   (3)When placing orders at the market price(that is, when m_buy_type is 0), 
+                                      there should be corresponding orders in the trading pool that can be stamped and succeed.
+                                      Otherwise, the check cannot be passed and the order cannot be placed
            > m_num        : the number of items to buy or sell (BRC or cookie)
            > m_price      : when m_buy_type is 1, the unit price for each BRC or cookie purchased or sold
                             when m_buy_type is 0, is the total price of the buy and sell BRC or cookie
@@ -424,4 +426,5 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
 ### Instructions on the exchange
 
 * please refer to the relevant instructions and instructions
+
 [BaerChain coupling system RPC interface](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-coupling-system-RPC-interface)
