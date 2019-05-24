@@ -337,8 +337,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d1428
 ```
 {"id":9,"jsonrpc":"2.0","result":{"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908","BRC":"0x1dfc3c700884a60c3ffffd3","BlockReward":[{"blockNum":"0x5e","rewardNum":"0x73b3240"},{"blockNum":"0x48","rewardNum":"0x73b3240"},{"blockNum":"0x8","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb274e6940","ballot":"0x4","nonce":"0x3","poll":"0x0","vote":[{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","vote_num":"0x5"}]}}
 ```
-> 表示地址"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908" 给地址
-> "Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec" 投票5票:"vote_num":"0x5"
+> 表示地址"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908" 给地址 "Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec" 投票5票:"vote_num":"0x5"
 * 查询0xe523e7c59a0725afd08bc9751c89eed6f8e16dec得票情况
 ```
 curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","-1"]}' 10.0.6.122:33050
