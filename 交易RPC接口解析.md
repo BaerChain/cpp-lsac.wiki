@@ -326,7 +326,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["-1"]}' 10.
 ```
 {"id":9,"jsonrpc":"2.0","result":{"electors":[{"address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","vote_num":"0x0"}]}}
 ```
-> electors为数组结构，显示成为候选人的地址，本例0xe523e7c59a0725afd08bc9751c89eed6f8e16dec申请成功成为候选人，则在此处显示，如果有其它地址申请成功成为候选人，则会一一再次显示
+> electors为数组结构，显示成为候选人的地址，本例0xe523e7c59a0725afd08bc9751c89eed6f8e16dec申请成功成为候选人，如果有其它地址申请成功成为候选人，则都会包含在electors中
 
 #### 若执行5：投票5票
 * 查询指令示例
@@ -337,7 +337,11 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d1428
 ```
 {"id":9,"jsonrpc":"2.0","result":{"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908","BRC":"0x1dfc3c700884a60c3ffffd3","BlockReward":[{"blockNum":"0x5e","rewardNum":"0x73b3240"},{"blockNum":"0x48","rewardNum":"0x73b3240"},{"blockNum":"0x8","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb274e6940","ballot":"0x4","nonce":"0x3","poll":"0x0","vote":[{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","vote_num":"0x5"}]}}
 ```
-> 表示地址"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908" 给地址 "Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec" 投票5票:"vote_num":"0x5"
+> 地址"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908" 给
+
+> 地址 "Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec" 
+
+> 投票5票:"vote_num":"0x5"
 * 查询0xe523e7c59a0725afd08bc9751c89eed6f8e16dec得票情况
 ```
 curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","-1"]}' 10.0.6.122:33050
@@ -385,6 +389,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
 {"id":9,"jsonrpc":"2.0","result":{"Address":"0x042610e447c94ff0824b7aa89fab123930edc805","BRC":"0x1f711def073e900000","FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88ddd94000","ballot":"0x0","nonce":"0x0","poll":"0x0","vote":null}}
 ```
 > 地址：0xe523e7c59a0725afd08bc9751c89eed6f8e16dec的BRC数量为"BRC":"0x1f711def073e900000"
+
 > 地址：0x042610e447c94ff0824b7aa89fab123930edc805的BRC数量为"BRC":"0x1f711def073e900000"
 
 #### 测试转账1BRC
@@ -406,6 +411,8 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
 {"id":9,"jsonrpc":"2.0","result":{"Address":"0x042610e447c94ff0824b7aa89fab123930edc805","BRC":"0x1f711def073e900001","FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88ddd94000","ballot":"0x0","nonce":"0x0","poll":"0x0","vote":null}}
 ```
 > 地址：0xe523e7c59a0725afd08bc9751c89eed6f8e16dec的BRC数量为"BRC":"0x1f711def073e8fffff",减少1BRC,
+
 > 地址：0x042610e447c94ff0824b7aa89fab123930edc805的BRC数量为"BRC":"0x1f711def073e900001",增加1BRC,
+
 > 表明转账成功
 
