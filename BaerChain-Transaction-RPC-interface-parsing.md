@@ -366,8 +366,8 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["-1"]}' 10.
 > available there is no address: 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec electors
 
 ### Transfer transaction
-#### Example of transfe
-* check before transfer
+#### Example of transfe(the three methods have the same instruction)
+* query before transfer
 ```
 curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["e523e7c59a0725afd08bc9751c89eed6f8e16dec","-1"]}' 10.0.0.41:36100
 ```
@@ -381,8 +381,8 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
 ```
 {"id":9,"jsonrpc":"2.0","result":{"Address":"0x042610e447c94ff0824b7aa89fab123930edc805","BRC":"0x1f711def073e900000","FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88ddd94000","ballot":"0x0","nonce":"0x0","poll":"0x0","vote":null}}
 ```
-> Can know: 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec BRC number for "the BRC" : "0x1f711def073e900000"
-> 0x042610e447c94ff0824b7aa89fab123930edc805 BRC number for "the BRC" : "0x1f711def073e900000"
+> address: 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec BRC number for "the BRC" : "0x1f711def073e900000"
+> address: 0x042610e447c94ff0824b7aa89fab123930edc805 BRC number for "the BRC" : "0x1f711def073e900000"
 
 #### Test transfer 1BRC
 * sample execution instructions (same as the three method instructions)
@@ -402,3 +402,6 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
 ```
 {"id":9,"jsonrpc":"2.0","result":{"Address":"0x042610e447c94ff0824b7aa89fab123930edc805","BRC":"0x1f711def073e900001","FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88ddd94000","ballot":"0x0","nonce":"0x0","poll":"0x0","vote":null}}
 ```
+> Address: 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec BRC number for "BRC" : "0x1f711def073e8fffff", reduce 1 BRC,
+> Address: 0x042610e447c94ff0824b7aa89fab123930edc805 BRC number for "BRC" : "0x1f711def073e900001", increase 1 BRC,
+> indicates successful transfer
