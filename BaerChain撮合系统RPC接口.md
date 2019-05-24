@@ -17,9 +17,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params
 ```
 method : [必填] 方法名，如：brc_getPendingOrderPool
 params : [必填] 参数列表，数组结构
-         > 数组下标0 ： 买、卖类型，buy表示买、sell表示卖
-         > 数组下标1 ： 币种类型，分BEC和FUEL两种
+         > 数组下标0 ： 买、卖类型，buy表示买、sell表示卖(本例为"buy")
+         > 数组下标1 ： 币种类型，分BRC和FUEL两种(本例为"BRC")
          > 数组下标2 ： 数据量，默认为10
+         > 数组下标3 ： 区块高度,-1表示最新
+
 ```
 
 * 返回结果
@@ -35,7 +37,7 @@ params : [必填] 参数列表，数组结构
 		"source_amount": "1",
 		"create_time": "0x16a3a263a71",
 		"order_type": "buy",
-		"order_token_type": "FUEL",
+		"order_token_type": "BRC",
 		"order_buy_type": "only_price"
 	}, {
 		"Address": "0xffe917db507e44e0a050227708f6af7ecf21790c",
@@ -45,7 +47,7 @@ params : [必填] 参数列表，数组结构
 		"source_amount": "1",
 		"create_time": "0x16a3a263a71",
 		"order_type": "buy",
-		"order_token_type": "FUEL",
+		"order_token_type": "BRC",
 		"order_buy_type": "only_price"
 	}]
 }
@@ -61,6 +63,7 @@ source_amount    : 已成交数量
 create_time      : 等待撮合交易发起的时间戳
 order_type       : 买卖类型，buy表示买，sell表示卖
 order_token_type : 币种类型，FUEL、BRC两种类型
+order_buy_type   : 限价only_price、市价all_price
 ```
 
 
@@ -123,13 +126,15 @@ source_amount    : 已成交数量
 create_time      : 等待撮合交易发起的时间戳,如："0x16a3a263a71"
 order_type       : 买卖类型，buy表示买，sell表示卖
 order_token_type : 币种类型，FUEL、BRC两种类型
+order_buy_type   : 限价only_price、市价all_price
 ```
 
 
 ### 获取已经成功的撮合交易
 *	请求：
-
-`{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "-1"],"id":1}`
+```
+{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "-1"],"id":1}
+```
 
 *	指令示例
 ```
