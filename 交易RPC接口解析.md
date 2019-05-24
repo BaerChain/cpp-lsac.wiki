@@ -417,3 +417,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
 
 > 表明转账成功
 
+### 关于交易所挂单说明
+* 相关说明和指令请参照
+
+[Editing BaerChain撮合系统RPC接口](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain撮合系统RPC接口/_edit)
