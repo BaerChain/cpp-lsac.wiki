@@ -18,10 +18,15 @@
 
 `    apt-get install	libjsoncpp-dev `
 
+*   depends others
+
+`    apt-get install libjsonrpccpp-dev libjsonrpccpp-tools libcurl4-openssl-dev doxygen libargtable2-dev libhiredis-dev catch libssl-dev `
+
 *   Jsonrpccpp 1.1 and above
 ```
 git clone git://github.com/cinemast/libjson-rpc-cpp.git
 cd libjson-rpc-cpp
+git checkout v1.1.1
 mkdir build
 cd build
 cmake .. && make
