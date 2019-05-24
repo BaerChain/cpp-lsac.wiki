@@ -18,7 +18,7 @@ Params: [required] parameter list, array structure
         > array index 1: currency type, BEC and FUEL(in this case, "buy")
         > array index 2: amount of data, default is 10(in this case, "BRC")
 ```
-* return results
+* results
 ```json
 {
 	"id": 1,
@@ -46,7 +46,7 @@ Params: [required] parameter list, array structure
 	}]
 }
 ```
-* return parameter description
+* parameter description
 ```
 result           : json-object array,transaction array
 Address          : The address to submit a trade order
@@ -75,7 +75,7 @@ params : [required], parameter list, array structure
          > array index 1 : data size, default is 10
          > array index 2 : block height -1 represents the latest
 ```
-* return results
+* results
 ```json
 {
 	"id": 1,
@@ -131,7 +131,7 @@ params : array structure, parameter list
          > Array index 0: volume, default is 100
          > array index 1: block height,-1 is the latest
 ```
-* return result
+* results
 
 ```json
 {
