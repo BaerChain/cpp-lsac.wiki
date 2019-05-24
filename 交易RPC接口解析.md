@@ -242,6 +242,7 @@ data     : 挂单详细数据
            > m_buy_type   : 价格类型(0 : 市价, 1 : 限价) 
                             注:当m_buy_type为1时，m_num和m_price不能为0；
                                当m_buy_type为0时，m_num不为0，m_pirce为0
+                               以市价(m_buy_type为0时)挂单时，交易池中需要有能戳和挂的市价单的对应单，且能保证戳和成功，否则校检不过，不能挂单
            > m_num        : 买、卖的数量(即BRC或cookie) 
            > m_price      : 当m_buy_type为1时，为买、卖每个BRC或cookie的单价
                             当m_buy_type为0时，为买、卖BRC或者cookie的总价
