@@ -1,41 +1,22 @@
-## 获取账户信息
-#### 请求：
+### 获取账户信息
+* 请求：
 ```
 {"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params：["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}
 ```
 
-#### 示例
+* 指令示例
 ```
 curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}' http://10.0.0.41:18545
 ```
 
-#### 提交参数
-| 参数名 |  是否必填 | 类型  | 示例  | 说明  |
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|  method |  是 | string  | "brc_getBalance"  | 方法名  |
-|  params | 是  |  array |  见以下示例 |  参数列表 |
-
-#### param参数说明
-|数组下标|是否必填|类型|示例|说明|
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|0|是|string|“0xffe917db507e44e0a050227708f6af7ecf21790c”|账户地址|
-|1|是|string|"latest"|获取最新的账户余额（默认都是这个值）|
-
-#### 返回参数
-|  参数名 |  是否必填 | 类型  | 示例  | 说明  |
-|------------|------------|------------|------------|------------|
-|Address|是|string|"0x042610e447c94ff0824b7aa89fab123930edc805"|查询账户地址|
-|BRC|是|string|"0x3e8"|查询账户地址拥有的链币数量（十六进制显示）|
-|FBRC|是|string|"0x0"|查询账户地址被冻结的链币数量（十六进制显示）|
-|FBalance|是|string|"0x0"|查询账户地址被冻结的燃料币数量（十六进制显示）|
-|balance|是|string|"0x56bc75e2d63100000"|查询账户地址拥有的燃料币数量（十六进制显示）|
-|ballot|是|string|"0x0"|查询账户地址可投出的票数（十六进制显示）|
-|poll|是|string|"0x0"|账户地址如果是竞选地址，则是其他账户投给该账户的票数（十六进制显示）|
-|nonce|是|string|"0x0"|记录交易发送者的次数（十六进制显示）|
-|vote|是|json'|null|记录交易发送者的次数（十六进制显示）|
-|BlockReward|否|json'|null|该账户为出块地址时，记录每次出块所收到的手续费|
-
-#### 返回实例
+* 参数说明
+```
+method : 方法名,如：brc_getBalance
+params : 数组结构，参数列表
+         > 数组下标0 : 账户地址，如：0xffe917db507e44e0a050227708f6af7ecf21790c
+         > 数组下标1 : 获取最新的账户余额（默认为：latest）
+```
+* 返回结果
 ```
 {
     "id": 17,
@@ -54,25 +35,37 @@ curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917d
 }
 ```
 
-## 获取区块高度
-#### 请求
-`{"jsonrpc":"2.0","method":"brc_blockNumber","params":[],"id":17}`
+* 参数说明
+```
+Address     : 账户地址，如：0x042610e447c94ff0824b7aa89fab123930edc805
+BRC         : 账户地址拥有的链币数量
+FBRC        : 账户地址被冻结的链币数量
+FBalance    : 账户地址被冻结的燃料币数量
+balance     : 账户地址拥有的燃料币数量
+ballot      : 账户地址可投出的票数
+poll        : 地址如果是竞选地址，则是其他账户投给该账户的票数
+nonce       : 记录交易发送者的次数
+vote        : 记录交易发送者的次数
+BlockReward : 该账户为出块地址时，记录每次出块所收到的手续费
+```
 
-#### 示例
-`curl -d '{"jsonrpc":"2.0","method":"brc_blockNumber","params":[],"id":17}' http://10.0.0.41:18545`
 
-#### 提交参数
-| 参数名 |  是否必填 | 类型  | 示例  | 说明  |
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|  method |  是 | string  | "brc_blockNumber"  | 方法名  |
-|  params | 否|  array |  null |  参数列表 |
+### 获取区块高度
+* 请求
+```
+{"jsonrpc":"2.0","method":"brc_blockNumber","params":[],"id":17}
+```
+* 指令示例
+```
+curl -d '{"jsonrpc":"2.0","method":"brc_blockNumber","params":[],"id":17}' http://10.0.0.41:18545
+```
 
-#### 返回参数
-|  参数名 |  是否必填 | 类型  | 示例  | 说明  |
-|------------|------------|------------|------------|------------|
-|result|是|string|"0x10e1"|当前区块高度（十六进制显示）|
-
-#### 返回实例
+* 参数说明
+```
+method : 方法名，如：brc_blockNumber
+params : 参数列表，默认为空
+```
+* 返回结果
 ```
 {
     "id": 17,
@@ -80,51 +73,31 @@ curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917d
     "result": "0x10e1"
 }
 ```
+* 参数说明
+```
+result : 当前区块高度
+```
 
-## 获取指定区块的信息
-#### 请求
-`{"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["0x10e1",true],"id":17}`
+### 获取指定区块的信息
+* 请求
+```
+{"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["0x10e1",true],"id":17}
+```
 
-#### 示例
-`curl -d '{"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["0x10e1",true],"id":17}' http://10.0.0.41:18545`
+* 指令示例
+```
+curl -d '{"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["0x10e1",true],"id":17}' http://10.0.0.41:18545
+```
 
-#### 提交参数
-| 参数名 |  是否必填 | 类型  | 示例  | 说明  |
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|  method |  是 | string  | "brc_getBlockByNumber"  | 方法名  |
-|  params | 是|  array |  见以下示例 |  参数列表 |
+* 参数说明
+```
+method : 方法名,如：brc_getBlockByNumber
+params : 数组结构，参数列表
+         > 数组下标0：区块高度，如：0x10e1
+         > 数组下标1：指定返回参数是否包含交易信息，默认为：true
+```
 
-#### param参数说明
-|数组下标|是否必填|类型|示例|说明|
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|0|是|string|"0x10e1"|区块高度|
-|1|是|bool|true|返回参数是否包含交易信息|
-
-
-#### 返回参数
-|参数名|是否必填|类型|示例|说明|
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|author|是|string|"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec"|出块地址|
-|extraData|是|string|"0xd68094302e392e302b2b62663939444461727769417070"|额外信息|
-|gasLimit|是|string|"0x100000000"|区块定义的燃料上限|
-|gasUsed|是|string|"0x0"|区块实际使用的燃料数量|
-|hash|是|string|"0xe19bcc1ee2dce1a93134b666a132ce4dbe00b59b315e9d81cdc093cae3428372"|区块实际使用的燃料数量|
-|logsBloom|是|string|"0x000..."|布朗过滤器|
-|miner|是|string|"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec"|矿工|
-|number|是|string|"0x10e1"|区块高度|
-|parentHash|是|string|"0xc7beff390d8faf8d5e22954989f82e625a92846260ea61fbc9ebb9bda0207c29"|父区块哈希|
-|receiptsRoot|是|string|"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"|收据哈希|
-|sha3Uncles|是|string|"0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347"|叔块哈希|
-|sign|是|string|"0x1c2558b..."|区块签名|
-|size|是|string|"0x4d"|区块大小|
-|stateRoot|是|string|"0x52d021d..."|状态哈希|
-|timestamp|是|string|"0x16a9b2f990e"|区块时间戳|
-|totalDifficulty|是|string|"0x21c40000"|区块总难度|
-|transactions|是|json|[]|区块包含交易|
-|transactionsRoot|是|string|0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421|区块交易总哈希|
-|uncles|是|json|[]|区块叔块|
-
-#### 返回实例
+* 返回结果
 ```
 {
     "id": 17,
@@ -152,45 +125,49 @@ curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917d
     }
 }
 ```
+* 参数说明
+```
+author           : 出块地址
+extraData        : 额外信息
+gasLimit         : 区块定义的燃料上限
+gasUsed          : 区块实际使用的燃料数量
+hash             : hash值
+logsBloom        : 布朗过滤器
+miner            : 矿工地址
+number           : 区块高度
+parentHash       : 父区块哈希
+receiptsRoot     : 收据哈希
+sha3Uncles       : 叔块哈希
+sign             : 区块签名
+size             : 区块大小
+stateRoot        : 状态哈希
+timestamp        : 区块时间戳
+totalDifficulty  : 区块总难度
+transactions     : 区块包含交易
+transactionsRoot : 区块交易总哈希
+uncles json      : 区块叔块
+```
 
-
-## 通过交易哈希查询交易
-#### 请求
+### 通过交易哈希查询交易信息
+* 请求
 ```
 {"jsonrpc":"2.0","method":"brc_getTransactionByHash","params":["0x81b1330f20e04485a5a0a313533e6fbdf39f1cdb8284d2f19a577bf18b2edaa6"],"id":17}
 ```
 
-#### 示例
+* 指令示例
 ```
 curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByHash","params":["0x81b1330f20e04485a5a0a313533e6fbdf39f1cdb8284d2f19a577bf18b2edaa6"],"id":17}' http://10.0.0.41:18545
 ```
 
-#### 提交参数
-| 参数名 |  是否必填 | 类型  | 示例  | 说明  |
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|  method |  是 | string  | "brc_getTransactionByHash"  | 方法名  |
-|  params | 是|  array |  见以下示例 |  参数列表 |
-
-#### param参数说明
-|数组下标|是否必填|类型|示例|说明|
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|0|是|string|"0x81b1330f20e04485a5a0a313533e6fbdf39f1cdb8284d2f19a577bf18b2edaa6"|交易哈希|
-
-#### 返回参数
-|参数名|是否必填|类型|示例|说明|
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|blockHash|是|string|"0xaa9a02874f43068df8bb38172431c602c4a40bd33ba688ecf24319088215c6db"|区块哈希|
-|blockNumber|是|string|"0x5"|区块高度|
-|from|是|string|"0x042610e447c94ff0824b7aa89fab123930edc805"|交易发起人|
-|hash|是|string|"0x81b1330f20e04485a5a0a313533e6fbdf39f1cdb8284d2f19a577bf18b2edaa6"|交易哈希|
-|input|是|string|"0xefaeed0294042610e447c94ff0824b7aa89fab123930edc80594482e491c48d6f6138b181318faa191f71054d0b50101"|data序列化后的值|
-|nonce|是|string|"0x0"|交易记录数|
-|to|是|string|"0x00000000000000000000000000000000766f7465"|交易接收人|
-|transactionIndex|是|string|"0x0"|区块中的交易序号|
-
-
-#### 返回实例
+* 参数说明
 ```
+method : 方法名，如：brc_getTransactionByHash
+params : 数组结构，参数列表
+         > 数组下标0：交易hash，默认只有一个参数
+```
+
+* 返回结果
+```json
 {
     "id": 17,
     "jsonrpc": "2.0",
@@ -209,8 +186,17 @@ curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByHash","params":["0x81b13
     }
 }
 ```
-
-
+#### 参数说明
+```
+blockHash        : 区块哈希
+blockNumber      : 区块高度
+from             : 交易发起人
+hash             : 交易哈希
+input            : 序列化后的值
+nonce            : 交易记录数
+to               : 交易接收人
+transactionIndex : 区块中的交易序号
+```
 ## 反序列化交易
 #### 请求
 ```
