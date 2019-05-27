@@ -49,7 +49,6 @@ vote        : 记录交易发送者的次数
 BlockReward : 该账户为出块地址时，记录每次出块所收到的手续费
 ```
 
-
 ### 获取区块高度
 * 请求
 ```
@@ -145,7 +144,7 @@ timestamp        : 区块时间戳
 totalDifficulty  : 区块总难度
 transactions     : 区块包含交易
 transactionsRoot : 区块交易总哈希
-uncles json      : 区块叔块
+uncles           : 区块叔块
 ```
 
 ### 通过交易哈希查询交易信息
@@ -297,7 +296,7 @@ method : 方法名，如：brc_getTransactionReceipt
 params : 数组结构，参数列表，默认为1个元素
          数组下标0 : 交易hash
 ```
-* 返回示例
+* 返回结果
 ```json
 {
 	"id": 1,
