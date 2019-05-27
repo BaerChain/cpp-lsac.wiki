@@ -320,17 +320,18 @@ params : 数组结构，参数列表，默认为1个元素
 ```
 * 参数说明
 ```
-blockHash        : 交易所在块的哈希
-blockNumber      : 交易所在块的编号
-contractAddress  : 部署合约时为合约地址；否则为随机值
-from             : 交易发送方地址
-logs             : 本次交易生成的日志对象数组
-logsBloom        : bloom过滤器，轻客户端用来快速提取相关日志
-stateRoot        : 交易状态根
-status           : 交易状态 1表示成功 0表示失败
-to               : 交易接收方地址，对于合约创建交易该值为null
-transactionHash  : 交易哈希
-transactionIndex : 交易在块内的索引序号
+blockHash         : 交易所在块的哈希
+blockNumber       : 交易所在块的编号
+contractAddress   : 部署合约时为合约地址；否则为随机值
+cumulativeGasUsed ：区块累计gas消耗
+from              : 交易发送方地址
+logs              : 本次交易生成的日志对象数组
+logsBloom         : bloom过滤器，轻客户端用来快速提取相关日志
+stateRoot         : 交易状态根
+status            : 交易状态 1表示成功 0表示失败
+to                : 交易接收方地址，对于合约创建交易该值为null
+transactionHash   : 交易哈希
+transactionIndex  : 交易在块内的索引序号
 ```
  
 
