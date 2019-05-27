@@ -1,26 +1,26 @@
 ## 提交转账交易
-请求：
+* 请求
 ```
 {"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0xf864028504a817c80082520894ffff19f5ada6a28821ce0ed74c605c8c086ceb3501801ba0ccb5aed4e0a76528634f5599142e413e1b4351883daa9f4002c1e059ae93462aa037f3bf1e22de40b8840bb29154e9255370e99f5fc7dbc6948b54612ccfff6060"]}
 ```
-#### 注：在所有交易前必须先解锁转出账户
+> 注：在所有交易前必须先解锁转出账户
 
-#### 指令示例
+* 指令示例
 ```
 curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0xf864028504a817c80082520894ffff19f5ada6a28821ce0ed74c605c8c086ceb3501801ba0ccb5aed4e0a76528634f5599142e413e1b4351883daa9f4002c1e059ae93462aa037f3bf1e22de40b8840bb29154e9255370e99f5fc7dbc6948b54612ccfff6060"]}' http://10.0.0.41:18545
 ```
-#### 指令参数说明
+* 指令参数说明
 ```
 "method" : [必填] 方法名，如：brc_sendRawTransaction
 "params" : [必填] 参数列表，如：①
 ```
 
-* ①签名交易的raw值,string类型，如下：
+> ①签名交易的raw值,string类型，如下：
 ```
 "0xf864028504a817c80082520894ffff19f5ada6a28821ce0ed74c605c8c086ceb3501801ba0ccb5aed4e0a76528634f5599142e413e1b4351883daa9f4002c1e059ae93462aa037f3bf1e22de40b8840bb29154e9255370e99f5fc7dbc6948b54612ccfff6060"
 ```
 
-#### 返回示例
+* 返回示例
 ```json
 {
     "id": 12,
@@ -28,13 +28,13 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 	"result": "0x4070ca3994af5191aa5805376c1da89c7989e351c890cb7779b327cca160cba3"
 }
 ```
-#### 返回参数说明
+* 返回参数说明
 ```
 "result" : "0x4070ca3994af5191aa5805376c1da89c7989e351c890cb7779b327cca160cba3" 交易hash
 ```
 ## 被签名交易json说明
 ### 关于投票(vote)
-#### 请求Json文件(vote_data.json)
+* 请求Json文件(vote_data.json)
 ```json
 {
 	"source":[
@@ -61,7 +61,7 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 	]
 }
 ```
-#### params参数说明
+* params参数说明
 ```
 from     : 投票账户地址(随m_vote_type改变)
 to       : 固定地址，不能更改
@@ -109,7 +109,7 @@ keys     : from地址的私钥
 }
 ```
 
-#### params参数说明
+* params参数说明
 ```
 from     : 转出账户地址
 to       : 固定地址，不能更改
@@ -126,7 +126,7 @@ gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : from地址的私钥 
 ```
 
-#### 方法2：请求Json文件(transfer2_data.json)
+#### 方式2：请求Json文件(transfer2_data.json)
 ```json
 {
 	"source":[
@@ -146,7 +146,7 @@ keys     : from地址的私钥
 }
 ```
 
-#### params参数说明
+* params参数说明
 ```
 from     : 转出账户地址
 to       : 接受转账的地址
@@ -158,7 +158,7 @@ gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : from地址的私钥 
 ```
 
-#### 方法3：批量交易，请求Json文件(transfer3_data.json)
+#### 方式3：批量交易，请求Json文件(transfer3_data.json)
 ```json
 {
 	"source":[
@@ -192,7 +192,7 @@ keys     : from地址的私钥
 	]
 }
 ```
-#### params参数说明
+* params参数说明
 ```
 同方式1参数说明，只是data中可包含多笔交易数据
 ```
@@ -229,7 +229,7 @@ keys     : from地址的私钥
 }
 ```
 
-#### params参数说明
+* params参数说明
 ```
 from     ：挂单地址
 to       ：固定地址，不能更改
@@ -278,7 +278,7 @@ keys     : 挂单地址私钥
 	]
 }
 ```
-#### params参数说明
+* params参数说明
 ```
 from     ：撤单地址
 to       ：固定地址，不能更改
@@ -294,7 +294,7 @@ keys     : 撤单地址私钥
 
 ## 投票交易、转账交易、挂单交易、撤单交易执行指令及查询
 ### 投票交易
-#### 执行指令示例：
+* 执行指令示例：
 > 根据实际情况分别执行：(1：买票 2:卖票 3：申请成为竞选人 4：撤销成为竞选人 5：投票 6：取消投票)
 > 指令示例：
 ```
