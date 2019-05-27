@@ -1,27 +1,23 @@
-## 获取交易
-请求：
-`{"jsonrpc":"2.0","method":"brc_getTransactionByBlockHashAndIndex","params":["0xf65ad7f07d991a93ffd3e7f6d45fab3c0f6022b55c7dd53b5c615477ccbc88eb", "0x1"],"id":1}`
+### 获取交易
+* 请求
+```
+{"jsonrpc":"2.0","method":"brc_getTransactionByBlockHashAndIndex","params":["0xf65ad7f07d991a93ffd3e7f6d45fab3c0f6022b55c7dd53b5c615477ccbc88eb", "0x1"],"id":1}
+```
+* 指令示例
+```
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionByBlockHashAndIndex","params":["0xf65ad7f07d991a93ffd3e7f6d45fab3c0f6022b55c7dd53b5c615477ccbc88eb", "0x1"],"id":1}' http://10.0.0.41:18545
+```
 
-## 示例
-`curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionByBlockHashAndIndex","params":["0xf65ad7f07d991a93ffd3e7f6d45fab3c0f6022b55c7dd53b5c615477ccbc88eb", "0x1"],"id":1}' http://10.0.0.41:18545`
+* 参数说明
+```
+method : 方法名, 如：brc_getTransactionByBlockHashAndIndex
+params : 数组结构，参数列表
+         > 数组下标0 : 区块hash
+         > 数组下标1 : 表示第N个交易
+```
 
-## 提交参数
-| 参数名 |  是否必填 | 类型  | 示例  | 说明  |
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|  method |  是 | string  | "brc_getTransactionByBlockHashAndIndex"  | 方法名  |
-|  params | 是  |  array |  见以下示例 |  参数列表 |
-
-## params参数说明
-|数组下标|是否必填|类型|示例|说明|
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|0|是|string|"0xf65ad7f07d991a93ffd3e7f6d45fab3c0f6022b55c7dd53b5c615477ccbc88eb"|区块hash|
-|1|是|string|"0x0"|第0个交易|
-
-## 返回参数
-|  参数名 |  是否必填 | 类型  | 示例  | 说明  |
-|------------|------------|------------|------------|------------|
-|result|是|json-object|{}|交易数据|
-## 返回示例
+### 返回参数
+* 返回示例
 ```json
 {
 	"id": 1,
@@ -40,4 +36,19 @@
 		"value": "0x1"
 	}
 }
+```
+* 参数说明
+```
+result           : json-object,交易数据
+blockHash        : 区块hash
+blockNumber      : 区块高度
+from             ：from交易地址
+gas              : gas数量
+gasPrice         : gas单价
+hash             : 交易hash
+input            : 输入值
+nonce            : nonce值
+to               : to交易地址
+transactionIndex : 交易索引
+value            : 交易值
 ```
