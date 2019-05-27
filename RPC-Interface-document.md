@@ -148,6 +148,197 @@ transactionsRoot : the total hash of a block transaction
 uncles           : block tertiary block
 ```
 
+### Query the transaction information through the transaction hash
+* request
+```
+{"jsonrpc":"2.0","method":"brc_getTransactionByHash","params":["0x81b1330f20e04485a5a0a313533e6fbdf39f1cdb8284d2f19a577bf18b2edaa6"],"id":17}
+```
+
+* example
+```
+curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByHash","params":["0x81b1330f20e04485a5a0a313533e6fbdf39f1cdb8284d2f19a577bf18b2edaa6"],"id":17}' http://10.0.0.41:18545
+```
+
+* parameter description
+```
+method : method name, such as brc_getTransactionByHash
+params : array structure, parameter list
+        > array index 0: transaction hash, which defaults to a single argument
+```
+
+* results
+```json
+{
+    "id": 17,
+    "jsonrpc": "2.0",
+    "result": {
+        "blockHash": "0xaa9a02874f43068df8bb38172431c602c4a40bd33ba688ecf24319088215c6db",
+        "blockNumber": "0x5",
+        "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
+        "gas": "0x13880",
+        "gasPrice": "0x13880",
+        "hash": "0x81b1330f20e04485a5a0a313533e6fbdf39f1cdb8284d2f19a577bf18b2edaa6",
+        "input": "0xefaeed0294042610e447c94ff0824b7aa89fab123930edc80594482e491c48d6f6138b181318faa191f71054d0b50101",
+        "nonce": "0x0",
+        "to": "0x00000000000000000000000000000000766f7465",
+        "transactionIndex": "0x0",
+        "value": "0x1388"
+    }
+}
+```
+
+* parameter description
+```
+blockHash        : block hash
+blockNumber      : block height
+from             : the deal promoter
+hash             : transaction hash
+input            : the serialized value
+nonce            : number of transactions recorded
+to               : the recipient of the transaction
+transactionIndex : the transaction sequence number in the block
+```
+### deserialize the transaction
+* request
+```
+{"jsonrpc":"2.0","method":"brc_inspectTransaction","params":["0xf8958083013880830138809400000000000000000000000000000000766f7465821388b0efaeed0294042610e447c94ff0824b7aa89fab123930edc80594482e491c48d6f6138b181318faa191f71054d0b501011ca0e3505213f8ee07b32de96c883eb0409cd2f3b189ebd956e1c1c1a87085040adaa0710a5bce4733c1b2064e8617108b32e70c0b129ce807084673814789952c6998"],"id":1}
+```
+
+* instruction example
+```
+curl -d '{"jsonrpc":"2.0","method":"brc_inspectTransaction","params":["0xf8958083013880830138809400000000000000000000000000000000766f7465821388b0efaeed0294042610e447c94ff0824b7aa89fab123930edc80594482e491c48d6f6138b181318faa191f71054d0b501011ca0e3505213f8ee07b32de96c883eb0409cd2f3b189ebd956e1c1c1a87085040adaa0710a5bce4733c1b2064e8617108b32e70c0b129ce807084673814789952c6998"],"id":1}' http://10.0.0.41:18545
+```
+
+* parameter description
+```
+method : name of method, such as brc_inspectTransaction
+params : array structure, parameter list, default 1 element
+         > array index 0: the serialized data of the transaction
+```
+
+* results
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "data": "0xefaeed0294042610e447c94ff0824b7aa89fab123930edc80594482e491c48d6f6138b181318faa191f71054d0b50101",
+        "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
+        "gas": "0x13880",
+        "gasPrice": "0x13880",
+        "hash": "0x81b1330f20e04485a5a0a313533e6fbdf39f1cdb8284d2f19a577bf18b2edaa6",
+        "nonce": "0x0",
+        "r": "0xe3505213f8ee07b32de96c883eb0409cd2f3b189ebd956e1c1c1a87085040ada",
+        "s": "0x710a5bce4733c1b2064e8617108b32e70c0b129ce807084673814789952c6998",
+        "sighash": "0x9a53fa00b03af83b727e1d42f2e3b23782d7354cf1aa3a4e218f215d29127df3",
+        "to": "0x00000000000000000000000000000000766f7465",
+        "v": "0x1",
+        "value": "0x1388"
+    }
+}
+```
+* parameter description
+```
+data    : data field, serialized data
+from    : the address of the transaction promoter
+hash    : transaction hash
+nonce   : number of transactions recorded
+r       : transaction signature data
+s       : transaction signature data
+sighash : trading signature data
+v       : transaction signature data
+to      : the address of the transaction receiver
+```
+
+### transaction interface
+* request
+```
+{"jsonrpc":"2.0","method":"brc_sendRawTransaction","params":["0xf8958083013880830138809400000000000000000000000000000000766f7465821388b0efaeed0294042610e447c94ff0824b7aa89fab123930edc80594482e491c48d6f6138b181318faa191f71054d0b501011ca0e3505213f8ee07b32de96c883eb0409cd2f3b189ebd956e1c1c1a87085040adaa0710a5bce4733c1b2064e8617108b32e70c0b129ce807084673814789952c6998"],"id":1}
+```
+
+* example
+```
+curl -d '{"jsonrpc":"2.0","method":"brc_sendRawTransaction","params":["0xf8958083013880830138809400000000000000000000000000000000766f7465821388b0efaeed0294042610e447c94ff0824b7aa89fab123930edc80594482e491c48d6f6138b181318faa191f71054d0b501011ca0e3505213f8ee07b32de96c883eb0409cd2f3b189ebd956e1c1c1a87085040adaa0710a5bce4733c1b2064e8617108b32e70c0b129ce807084673814789952c6998"],"id":1}' http://10.0.0.41:18545
+```
+
+* parameter description
+```
+method : method description, such as "brc_sendRawTransaction"
+params : array structure, parameter list, default is 1 element
+        > array index 0, the serialized data of the transaction
+```
+
+* results
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": "0x81b1330f20e04485a5a0a313533e6fbdf39f1cdb8284d2f19a577bf18b2edaa6"
+}
+```
+
+* parameter description
+```
+result: the transaction hash returned
+```
+
+### Get transaction credentials
+* request
+```
+{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"],"id":1}
+```
+
+* example
+```
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"],"id":1}' http://10.0.0.41:18545
+```
+* parameter description
+```
+method : method name, such as brc_getTransactionReceipt
+params : array structure, parameter list, default is 1 element
+         > array index 0: transaction hash
+```
+* results
+```json
+{
+	"id": 1,
+	"jsonrpc": "2.0",
+	"result": {
+		"blockHash": "0xf65ad7f07d991a93ffd3e7f6d45fab3c0f6022b55c7dd53b5c615477ccbc88eb",
+		"blockNumber": 1159,
+		"contractAddress": "0xbb211c682d917ebf0383e8a3c2e6b4de148a645f",
+		"cumulativeGasUsed": "0x5208",
+		"from": "0xffe917db507e44e0a050227708f6af7ecf21790c",
+		"gasUsed": "0x5208",
+		"logs": [],
+		"logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+		"stateRoot": "0xa34fc2b8e86f5ae37d66c3cc775fe9fe0891a8a557c4d92dc32f7f20f3e0e131",
+                "status": "1",
+		"to": "0xffff19f5ada6a28821ce0ed74c605c8c086ceb35",
+		"transactionHash": "0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954",
+		"transactionIndex": 0
+	}
+}
+```
+* parameter description
+```
+blockHash        : the hash in the block on the exchange
+blockNumber      : the blockNumber in the exchange
+contractAddress  : the contractAddress when the contract is deployed; Otherwise, it is a random value
+from             : transaction sender address
+logs             : an array of the log objects generated by the transaction
+logsBloom        : bloom filter, lightweight client for fast extraction of related logs
+stateRoot        : transaction status root
+status           : Transaction status 1 indicates success and 0 indicates failure
+to               : the transaction receiver address, which is null for the contract creation transaction
+transactionHash  : transactionHash
+transactionIndex : the index number of a transaction within a block
+```
+
+
+
+
+
 
 
 
