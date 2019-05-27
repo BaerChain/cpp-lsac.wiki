@@ -1,41 +1,24 @@
-## 获取已经成功的撮合交易
-请求：
-`{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "-1"],"id":1}`
+### 获取已经成功的撮合交易
+* 请求
+```
+{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "-1"],"id":1}
+```
 
-## 示例
-`curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "-1"],"id":1}' http://10.0.0.41:18545`
+* 指令示例
+```
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "-1"],"id":1}' http://10.0.0.41:18545
+```
 
-## 提交参数
-| 参数名 |  是否必填 | 类型  | 示例  | 说明  |
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|  method |  是 | string  | "brc_getSuccessPendingOrder"  | 方法名  |
-|  params | 是  |  array |  见以下示例 |  参数列表 |
+* 参数说明
+```
+method : 方法名,如：brc_getSuccessPendingOrder
+params : 数组结构，参数列表
+         > 数组下标0 : 交易量,默认为100
+         > 数组下标1 : 区块高度, -1表示最新
+```
 
-## params参数说明
-|数组下标|是否必填|类型|示例|说明|
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|0|是|string|"100"|交易量|
-|1|是|string|"-1"|区块高度 -1表示最新|
-
-## 返回参数
-|  参数名 |  是否必填 | 类型  | 示例  | 说明  |
-|------------|------------|------------|------------|------------|
-|result|是|json-object array|见以下实例|交易数组|
-
-## params参数说明
-|数组下标|是否必填|类型|示例|说明|
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|Address|是|string|"0xffe917db507e44e0a050227708f6af7ecf21790c"|等待撮合的地址|
-|Acceptor|是|string|"0x06053014f6970d23048d1a5766e5927f680dc3a2"|新上撮合交易的地址|
-|Hash|是|string|"0xefe9b8dfb1fab6608243b14c38458ae5d35eaa1bebc7419c0411b98e704e4ac1"|等待撮合的交易hash|
-|AcceptorHash|是|string|"0xb00383ab66d909027c512a6a4b34e7681cc95d37b2e9576861c4b1332f876993"|新上撮合交易的hash|
-|price|是|string|"2"|单价|
-|amount|是|string|"2"|数量|
-|create_time|是|string|"0x16a3a263a71"|等待撮合交易发起的时间戳|
-|order_type|是|string|"buy"|买卖类型 buy sell|
-|order_token_type|是|string|"FUEL"|币种 FUEL BRC|
-|order_buy_type|是|string|"only_price"|限价only_price 市价all_price|
-## 返回示例
+### 返回结果
+* 返回示例
 ```json
 {
 	"id": 1,
@@ -64,4 +47,17 @@
 		"order_buy_type": "only_price"
 	}]
 }
+```
+```
+result           : json-object array, 交易数组
+Address          : 等待撮合的地址
+Acceptor         : 新上撮合交易的地址
+Hash             : 等待撮合的交易hash
+AcceptorHash     : 新上撮合交易的hash
+price            : 单价
+amount           : 数量
+create_time      : 等待撮合交易发起的时间戳
+order_type       : 买卖类型 buy sell
+order_token_type : 币种 FUEL BRC
+order_buy_type   : only_price 限价only_price 市价all_price
 ```
