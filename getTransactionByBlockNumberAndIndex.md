@@ -1,27 +1,24 @@
-## 获取交易
-请求：
-`{"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["1159", "0x0"],"id":1}`
+### 获取交易
+* 请求
+```
+{"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["1159", "0x0"],"id":1}
+```
 
-## 示例
-`curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["1159", "0x0"],"id":1}' http://10.0.0.41:18545`
+* 指令示例
+```
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["1159", "0x0"],"id":1}' http://10.0.0.41:18545
+```
 
-## 提交参数
-| 参数名 |  是否必填 | 类型  | 示例  | 说明  |
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|  method |  是 | string  | "brc_getTransactionByBlockNumberAndIndex"  | 方法名  |
-|  params | 是  |  array |  见以下示例 |  参数列表 |
+* 参数说明
+```
+method : 方法名, brc_getTransactionByBlockNumberAndIndex
+params : 数组结构，参数列表
+         > 数组下标0 : 区块高度
+         > 数组下标1 : 表示第N个交易
+```
 
-## params参数说明
-|数组下标|是否必填|类型|示例|说明|
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|0|是|string|"1159"|区块高度|
-|1|是|string|"0x0"|第0个交易|
-
-## 返回参数
-|  参数名 |  是否必填 | 类型  | 示例  | 说明  |
-|------------|------------|------------|------------|------------|
-|result|是|json-object|{}|交易数据|
-## 返回示例
+### 返回结果
+* 返回示例
 ```json
 {
 	"id": 1,
@@ -40,4 +37,18 @@
 		"value": "0x1"
 	}
 }
+```
+```
+result           : json-object,交易数据
+blockHash        : 区块hash
+blockNumber      : 区块高度
+from             : from交易地址
+gas              : gas数量
+gasPrice         : gas单价
+hash             : 交易hash
+input            : 输入值
+nonce            : nonce值
+to               : to交易地址
+transactionIndex : 交易索引
+value            ：交易值
 ```
