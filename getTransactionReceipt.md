@@ -1,26 +1,22 @@
-## 获取交易凭证
-请求：
-`{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"],"id":1}`
+### 获取交易凭证
+* 请求
+```
+{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"],"id":1}
+```
 
-## 示例
-`curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"],"id":1}' http://10.0.0.41:18545`
+* 指令示例
+```
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"],"id":1}' http://10.0.0.41:18545
+```
 
-## 提交参数
-| 参数名 |  是否必填 | 类型  | 示例  | 说明  |
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|  method |  是 | string  | "brc_getTransactionReceipt"  | 方法名  |
-|  params | 是  |  array |  见以下示例 |  参数列表 |
-
-## params参数说明
-|数组下标|是否必填|类型|示例|说明|
-| ------------ | ------------ | ------------ | ------------ | ------------ |
-|0|是|string|"0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"|交易hash|
-
-## 返回参数
-|  参数名 |  是否必填 | 类型  | 示例  | 说明  |
-|------------|------------|------------|------------|------------|
-|result|是|json-object|{}|交易凭证数据|
-## 返回示例
+* 参数说明
+```
+method : 方法名,如：brc_getTransactionReceipt
+params : 数组结构，参数列表，默认1个元素
+         > 数组下标0 ：交易hash
+```
+### 返回结果
+* 返回示例
 ```json
 {
 	"id": 1,
@@ -40,4 +36,19 @@
 		"transactionIndex": 0
 	}
 }
+```
+* 参数说明
+```
+blockHash         : 交易所在块的哈希
+blockNumber       : 交易所在块的编号
+contractAddress   : 部署合约时为合约地址；否则为随机值
+cumulativeGasUsed ：区块累计gas消耗
+from              : 交易发送方地址
+logs              : 本次交易生成的日志对象数组
+logsBloom         : bloom过滤器，轻客户端用来快速提取相关日志
+stateRoot         : 交易状态根
+status            : 交易状态 1表示成功 0表示失败
+to                : 交易接收方地址，对于合约创建交易该值为null
+transactionHash   : 交易哈希
+transactionIndex  : 交易在块内的索引序号
 ```
