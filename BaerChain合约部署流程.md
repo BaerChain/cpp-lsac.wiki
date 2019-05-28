@@ -66,7 +66,7 @@ keys     ：交易签名的私钥，即部署合约时为部署合约者私钥�
 
 ### 部署合约和执行合约方法
 #### 部署合约
-* [编辑合约](http://remix.ethereum.org)，在在线编辑器上编辑好合约
+* 在[remix](http://remix.ethereum.org)，网页编译得到ABI接口和合约的二进制代码
 * 部署编译好的合约，复制input的内容并替换上述de_data.json文件中contract的内容
 * 编译钱包命令
 ```
