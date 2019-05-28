@@ -64,7 +64,7 @@ keys     : the private key of the transaction signature, that is, the private ke
 * Place the 'de_data.json' and 'ex_data.json' files in the same directory as the executable cmdWallet file
 ### Deploy the contract and execute the contract method
 #### Deployment of contract
-* [Edit contract](http://remix.ethereum.org), edit the contract in the online editor
+* [remix](http://remix.ethereum.org), the ABI interface and contract binaries are compiled for the web page
 * Deploy the compiled contract, copy the input and replace the contract in the 'de_data.json' file above
 * Compile the wallet command
 ```
@@ -114,5 +114,9 @@ curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x684f
 `please refer to`
 [brc_call](https://github.com/BaerChain/cpp-lsac/wiki/BearChain:-brc_call-interface-parsing)
 
+### ABI coding rules
+* As the example in the official document:
+
+[ABI coding rules](https://solidity.readthedocs.io/en/develop/abi-spec.html)
 
 
