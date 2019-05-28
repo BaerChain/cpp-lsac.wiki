@@ -421,3 +421,188 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
 * 相关说明和指令请参照
 
 [Editing BaerChain撮合系统RPC接口](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain撮合系统RPC接口/_edit)
+
+
+
+### 关于投票交易、转账交易、挂单交易、撤单交易的data数据如何封装和序列化
+* 可参考如下代码
+> wallet.cpp
+```
+bytes packed_operation_data(const std::vector<std::shared_ptr<operation>> &op) {
+    if (!op.size()) {
+        return bytes();
+    }
+    RLPStream rlp;
+    std::vector<bytes> _v;
+    for (auto &p : op) {
+        // rlp.append(p->serialize());
+        _v.push_back(p->serialize());
+    }
+    rlp.appendVector<bytes>(_v);
+    return rlp.out();
+}
+```
+
+> transcation_operation.h
+```
+namespace transationTool
+{
+#define SERIALIZE_MACRO(r, data, elem) data.append(elem);
+#define OPERATION_SERIALIZE(MEMBERS)                             \
+    virtual bytes serialize()  const                                  \
+    {                                                            \
+        RLPStream stream(BOOST_PP_SEQ_SIZE(MEMBERS));            \
+        BOOST_PP_SEQ_FOR_EACH(SERIALIZE_MACRO, stream, MEMBERS); \
+        return stream.out();                                     \
+    }
+#define UNSERIALIZE_MACRO(r, data, i, elem) \
+    elem = data[i].convert<decltype(elem)>(RLP::LaissezFaire);
+#define OPERATION_UNSERIALIZE(CALSS, MEMBERS)                    \
+    CALSS(const bytes& Data)                                     \
+    {                                                            \
+        RLP rlp(Data);                                           \
+        BOOST_PP_SEQ_FOR_EACH_I(UNSERIALIZE_MACRO, rlp, MEMBERS) \
+    }
+
+enum op_type : uint8_t
+{
+    null = 0,
+    vote = 1,
+    brcTranscation = 2,
+    pendingOrder = 3,
+    cancelPendingOrder = 4,
+    deployContract =5,
+    executeContract =6
+};
+struct operation
+{
+    virtual ~operation() {}
+    static op_type get_type(const bytes& data)
+    {
+        try
+        {
+            RLP rlp(data);
+            return (op_type)rlp[0].toInt<uint8_t>();
+        }
+        catch (const boost::exception& e)
+        {
+            // TODO throw exception or log message
+            std::cout << "exception get type" << std::endl;
+            return null;
+        }
+    }
+
+    virtual bytes serialize() const{ return bytes(); }
+};
+struct vote_operation : public operation
+{
+    Address m_from;
+    Address m_to;
+    size_t m_vote_numbers = 0;
+    uint8_t m_type = null;
+    uint8_t m_vote_type = 0;
+    vote_operation(
+        op_type type, const Address& from, const Address& to, uint8_t vote_type, size_t vote_num)
+      : m_type(type), m_from(from), m_to(to), m_vote_type(vote_type), m_vote_numbers(vote_num)
+    {}
+    /// unserialize from data
+    /// \param Data
+    OPERATION_UNSERIALIZE(vote_operation, (m_type)(m_from)(m_to)(m_vote_type)(m_vote_numbers))
+
+    /// bytes serialize this struct
+    /// \return  bytes
+    OPERATION_SERIALIZE((m_type)(m_from)(m_to)(m_vote_type)(m_vote_numbers))
+
+    virtual ~vote_operation() {}
+};
+
+struct transcation_operation : public operation
+{
+    uint8_t m_type = null;
+    Address m_from;
+    Address m_to;
+    uint8_t m_Transcation_type = 0;
+    u256 m_Transcation_numbers = 0;
+    transcation_operation(op_type type, const Address& from, const Address& to,
+        uint8_t transcation_type, u256 transcation_num)
+      : m_type(type),
+        m_from(from),
+        m_to(to),
+        m_Transcation_type(transcation_type),
+        m_Transcation_numbers(transcation_num)
+    {}
+    /// unserialize from data
+    /// \param Data
+    OPERATION_UNSERIALIZE(
+        transcation_operation, (m_type)(m_from)(m_to)(m_Transcation_type)(m_Transcation_numbers))
+
+    /// bytes serialize this struct
+    /// \return  bytes
+    OPERATION_SERIALIZE((m_type)(m_from)(m_to)(m_Transcation_type)(m_Transcation_numbers))
+};
+
+struct pendingorder_opearaion : public operation
+{
+    uint8_t m_type = null;
+    Address m_from;
+    u256 m_Pendingorder_num = 0;
+    u256 m_Pendingorder_price = 0;
+    ex::order_type m_Pendingorder_type = ex::order_type::null_type;
+    ex::order_token_type m_Pendingorder_Token_type = ex::order_token_type::BRC;
+    ex::order_buy_type m_Pendingorder_buy_type = ex::order_buy_type::all_price;
+    pendingorder_opearaion(){}
+    pendingorder_opearaion(
+        op_type type, const Address& from, ex::order_type pendingorder_type, ex::order_token_type _pendingorder_token_type,
+        ex::order_buy_type _pendingorder_buy_type, u256 pendingorder_num, u256 pendingorder_price)
+      : m_type(type),
+        m_from(from),
+        m_Pendingorder_type(pendingorder_type),
+        m_Pendingorder_Token_type(_pendingorder_token_type),
+        m_Pendingorder_buy_type(_pendingorder_buy_type),
+        m_Pendingorder_num(pendingorder_num),
+        m_Pendingorder_price(pendingorder_price)
+    {}
+
+//	OPERATION_UNSERIALIZE(pendingorder_opearaion, (m_type)(m_from)(m_Pendingorder_type)(m_Pendingorder_Token_type)(m_Pendingorder_buy_type)(m_Pendingorder_num)(m_Pendingorder_price))
+    pendingorder_opearaion(const bytes& Data){
+        RLP rlp(Data);
+        m_type = rlp[0].convert<uint8_t>(RLP::LaissezFaire);
+        m_from = rlp[1].convert<Address>(RLP::LaissezFaire);
+        m_Pendingorder_type = (ex::order_type)rlp[2].convert<uint8_t>(RLP::LaissezFaire);
+        m_Pendingorder_Token_type = (ex::order_token_type)rlp[3].convert<uint8_t>(RLP::LaissezFaire);
+        m_Pendingorder_buy_type = (ex::order_buy_type)rlp[4].convert<uint8_t>(RLP::LaissezFaire);
+        m_Pendingorder_num = rlp[5].convert<u256>(RLP::LaissezFaire);
+        m_Pendingorder_price = rlp[6].convert<u256>(RLP::LaissezFaire);
+    }
+
+
+//	OPERATION_SERIALIZE((m_type)(m_from)(m_Pendingorder_type)(m_Pendingorder_Token_type)(m_Pendingorder_buy_type)(m_Pendingorder_num)(m_Pendingorder_price))
+    virtual bytes serialize()  const{
+        RLPStream stream(7);
+        stream.append((uint8_t)m_type);
+        stream.append(m_from);
+        stream.append((uint8_t)m_Pendingorder_type);
+        stream.append((uint8_t)m_Pendingorder_Token_type);
+        stream.append((uint8_t)m_Pendingorder_buy_type);
+        stream.append(m_Pendingorder_num);
+        stream.append(m_Pendingorder_price);
+        return stream.out();
+    }
+};
+
+struct cancelPendingorder_operation : public operation
+{
+    h256 m_hash;
+    uint8_t m_type = 4;
+    uint8_t m_cancelType = 3;
+
+    cancelPendingorder_operation(){}
+    cancelPendingorder_operation(uint8_t type, uint8_t cancel_type,h256 _hash):m_type(type), m_cancelType(cancel_type), m_hash(_hash)
+    {}
+
+    OPERATION_UNSERIALIZE(cancelPendingorder_operation, (m_type)(m_cancelType)(m_hash))
+
+    OPERATION_SERIALIZE((m_type)(m_cancelType)(m_hash))
+};
+}
+
