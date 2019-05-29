@@ -65,6 +65,7 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 ```
 from     : 投票账户地址(随m_vote_type改变)
 to       : 固定地址，不能更改
+value    : 默认为0
 data     : 投票交易数据，数组结构
            > type           : 类型固定为1，表示投票
            > m_from         : 投票账户地址
@@ -73,12 +74,13 @@ data     : 投票交易数据，数组结构
                               (2)本例类型为5，如选择1、2、3、4、6则m_from和m_to地址为同一地址
                               (3)注意：投票操作前需要进行(1:买票操作)；被投票的地址需要进行(3:申请成为竞选人)
            > m_vote_numbers : 票数
-value    : 默认为0
 nonce    : nonce值,每次执行后+1
 gas      : 为交易执行提供的 gas 整数
 gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : from地址的私钥     
 ```
+> 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
+
 
 ### 关于转账交易3种json文件
 #### 方式1：请求Json文件(transfer1_data.json)
@@ -108,6 +110,7 @@ keys     : from地址的私钥
 	]
 }
 ```
+> 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
 
 * params参数说明
 ```
@@ -125,6 +128,7 @@ gas      : 为交易执行提供的 gas 整数
 gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : from地址的私钥 
 ```
+> 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
 
 #### 方式2：请求Json文件(transfer2_data.json)
 ```json
@@ -157,6 +161,7 @@ gas      : 为交易执行提供的 gas 整数
 gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : from地址的私钥 
 ```
+> 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
 
 #### 方式3：批量交易，请求Json文件(transfer3_data.json)
 ```json
@@ -196,6 +201,7 @@ keys     : from地址的私钥
 ```
 同方式1参数说明，只是data中可包含多笔交易数据
 ```
+> 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
 
 ### 关于交易所
 #### 挂单交易，请求Json文件(pending_data.json)
@@ -229,6 +235,7 @@ keys     : from地址的私钥
 }
 ```
 
+
 * params参数说明
 ```
 from     ：挂单地址
@@ -252,6 +259,7 @@ gas      : 为交易执行提供的 gas 整数
 gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : 挂单地址私钥
 ```
+> 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
 
 #### 撤单交易, 请求Json文件(cancel_data.json)
 
@@ -291,6 +299,7 @@ gas      : 为交易执行提供的 gas 整数
 gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : 撤单地址私钥
 ```
+> 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
 
 ## 投票交易、转账交易、挂单交易、撤单交易执行指令及查询
 ### 投票交易
