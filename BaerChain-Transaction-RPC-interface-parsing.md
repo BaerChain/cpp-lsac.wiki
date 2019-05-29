@@ -196,10 +196,10 @@ keys     : the private key of the from address
 ```
 #### Parameter specification
 ```
-> Note: when to fills in other addresses, and data is not empty, default to is the contract address of the call, and the value of value(if there is value) is transferred from to into to, generally such operation is prohibited
-
 Parameter description of the same mode 1, except that data can contain multiple transaction data
 ```
+> Note: when to fills in other addresses, and data is not empty, default to is the contract address of the call, and the value of value(if there is value) is transferred from to into to, generally such operation is prohibited
+
 ### About the exchange
 #### Pending transaction, request Json file (pending_data.json)
 ```json
