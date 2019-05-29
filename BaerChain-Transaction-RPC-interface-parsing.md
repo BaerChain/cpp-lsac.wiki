@@ -47,7 +47,7 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 				"m_from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 				"m_to":"0x4eb60bfab454b5aaece4e8759e62ed36266fde39",
 				"m_vote_type":5,
-				"m_vote_numbers":1
+				"m_vote_numbers":"1"
 			}
 		],
 		"nonce":"0x0",
