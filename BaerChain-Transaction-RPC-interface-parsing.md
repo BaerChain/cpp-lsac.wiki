@@ -35,8 +35,6 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 ### About vote
 #### Request Json file (vote_data.json)
 ```json
-{
-	"source":[
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 		"to":"0x00000000000000000000000000000000766f7465",
@@ -54,13 +52,9 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
 	}
-	],
-	"keys":[
-		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
-	]
-}
-```
 
+```
+* [You can consult the code for json assembly](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 ### Parameter specification
 ```
 from     : poll account address (changed with m_vote_type)
@@ -86,8 +80,7 @@ keys     : the private key of the from address
 ### 3 json files about transfer transactions
 #### 1. request Json file (transfer1_data.json)
 ```json
-{
-	"source":[
+
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 		"to":"0x00000000000000000000000000000000766f7465",
@@ -105,12 +98,9 @@ keys     : the private key of the from address
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
 	}
-	],
-	"keys":[
-		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
-	]
-}
+
 ```
+* [You can consult the code for json assembly](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 
 #### Parameter specification
 ```
@@ -131,8 +121,7 @@ keys     : the private key of the from address
 
 #### 2. request the Json file (transfer2_data.json)
 ```json
-{
-	"source":[
+
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 		"to":"042610e447c94ff0824b7aa89fab123930edc805",
@@ -142,12 +131,9 @@ keys     : the private key of the from address
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
 	}
-	],
-	"keys":[
-		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
-	]
-}
+
 ```
+* [You can consult the code for json assembly](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 #### Parameter specification
 ```
 from     : transfer out account address
@@ -162,8 +148,7 @@ keys     : the private key of the from address
 
 #### 3. batch transaction, request Json file (transfer3_data.json)
 ```json
-{
-	"source":[
+
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 		"to":"0x00000000000000000000000000000000766f7465",
@@ -188,12 +173,10 @@ keys     : the private key of the from address
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
 	}
-	],
-	"keys":[
-		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
-	]
-}
+
 ```
+* [You can consult the code for json assembly](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
+
 #### Parameter specification
 ```
 Parameter description of the same mode 1, except that data can contain multiple transaction data
@@ -203,8 +186,7 @@ Parameter description of the same mode 1, except that data can contain multiple 
 ### About the exchange
 #### Pending transaction, request Json file (pending_data.json)
 ```json
-{
-	"source":[
+
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 		"to":"0x00000000000000000000000000000000766f7465",
@@ -224,12 +206,9 @@ Parameter description of the same mode 1, except that data can contain multiple 
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
 	}
-	],
-	"keys":[
-		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
-	]
-}
+
 ```
+* [You can consult the code for json assembly](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 
 #### Parameter specification 
 ```
@@ -260,8 +239,7 @@ keys     : private key of pending single address
 
 #### Cancel the order, Request the Json file (cancel_data.json)
 ```json
-{
-	"source":[
+
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 		"to":"0x00000000000000000000000000000000766f7465",
@@ -276,12 +254,9 @@ keys     : private key of pending single address
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
 	}
-	],
-	"keys":[
-		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
-	]
-}
+
 ```
+* [You can consult the code for json assembly](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 #### Parameter specification
 
 ```
