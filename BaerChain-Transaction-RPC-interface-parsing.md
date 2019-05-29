@@ -81,6 +81,8 @@ gas      : gas integer for transaction execution
 gasPrice : the gasPrice integer used for each gas payment
 keys     : the private key of the from address
 ```
+> Note: when to fills in other addresses, and data is not empty, default to is the contract address of the call, and the value of value(if there is value) is transferred from to into to, generally such operation is prohibited
+
 ### 3 json files about transfer transactions
 #### 1. request Json file (transfer1_data.json)
 ```json
@@ -194,6 +196,8 @@ keys     : the private key of the from address
 ```
 #### Parameter specification
 ```
+> Note: when to fills in other addresses, and data is not empty, default to is the contract address of the call, and the value of value(if there is value) is transferred from to into to, generally such operation is prohibited
+
 Parameter description of the same mode 1, except that data can contain multiple transaction data
 ```
 ### About the exchange
@@ -252,6 +256,7 @@ gas      : gas integer for transaction execution
 gasPrice : the gasPrice integer used for each gas payment
 keys     : private key of pending single address
 ```
+> Note: when to fills in other addresses, and data is not empty, default to is the contract address of the call, and the value of value(if there is value) is transferred from to into to, generally such operation is prohibited
 
 #### Cancel the order, Request the Json file (cancel_data.json)
 ```json
@@ -291,6 +296,8 @@ gas      : gas integer for transaction execution
 gasPrice : the gasPrice integer used for each gas payment
 keys     : cancels the private key of the pending order address
 ```
+> Note: when to fills in other addresses, and data is not empty, default to is the contract address of the call, and the value of value(if there is value) is transferred from to into to, generally such operation is prohibited
+
 ## Voting transaction, transfer transaction, pending transaction and cancellation transaction execution instruction and query
 ### voting transaction
 #### Example
