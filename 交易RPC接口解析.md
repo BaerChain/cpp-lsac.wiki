@@ -36,8 +36,6 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 ### 关于投票(vote)
 * 请求Json文件(vote_data.json)
 ```json
-{
-	"source":[
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 		"to":"0x00000000000000000000000000000000766f7465",
@@ -55,12 +53,8 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
 	}
-	],
-	"keys":[
-		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
-	]
-}
 ```
+* [可查考代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 * params参数说明
 ```
 from     : 投票账户地址(随m_vote_type改变)
@@ -85,8 +79,7 @@ keys     : from地址的私钥
 ### 关于转账交易3种json文件
 #### 方式1：请求Json文件(transfer1_data.json)
 ```json
-{
-	"source":[
+
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 		"to":"0x00000000000000000000000000000000766f7465",
@@ -103,14 +96,10 @@ keys     : from地址的私钥
 		"nonce":"0x0",
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
-	}
-	],
-	"keys":[
-		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
-	]
-}
+	   }
+
 ```
-> 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
+* [可查考代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 
 * params参数说明
 ```
@@ -132,8 +121,7 @@ keys     : from地址的私钥
 
 #### 方式2：请求Json文件(transfer2_data.json)
 ```json
-{
-	"source":[
+
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 		"to":"042610e447c94ff0824b7aa89fab123930edc805",
@@ -143,13 +131,10 @@ keys     : from地址的私钥
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
 	}
-	],
-	"keys":[
-		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
-	]
-}
-```
 
+
+```
+* [可查考代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 * params参数说明
 ```
 from     : 转出账户地址
@@ -165,8 +150,7 @@ keys     : from地址的私钥
 
 #### 方式3：批量交易，请求Json文件(transfer3_data.json)
 ```json
-{
-	"source":[
+
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 		"to":"0x00000000000000000000000000000000766f7465",
@@ -191,12 +175,8 @@ keys     : from地址的私钥
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
 	}
-	],
-	"keys":[
-		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
-	]
-}
 ```
+* [可查考代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 * params参数说明
 ```
 同方式1参数说明，只是data中可包含多笔交易数据
@@ -207,8 +187,7 @@ keys     : from地址的私钥
 #### 挂单交易，请求Json文件(pending_data.json)
 
 ```json
-{
-	"source":[
+
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 		"to":"0x00000000000000000000000000000000766f7465",
@@ -228,14 +207,8 @@ keys     : from地址的私钥
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
 	}
-	],
-	"keys":[
-		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
-	]
-}
 ```
-
-
+* [可查考代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 * params参数说明
 ```
 from     ：挂单地址
@@ -264,8 +237,7 @@ keys     : 挂单地址私钥
 #### 撤单交易, 请求Json文件(cancel_data.json)
 
 ```json
-{
-	"source":[
+
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 		"to":"0x00000000000000000000000000000000766f7465",
@@ -280,12 +252,9 @@ keys     : 挂单地址私钥
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
 	}
-	],
-	"keys":[
-		"8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
-	]
-}
+
 ```
+* [可查考代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 * params参数说明
 ```
 from     ：撤单地址
