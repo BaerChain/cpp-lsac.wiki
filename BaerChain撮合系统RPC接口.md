@@ -36,8 +36,17 @@ params : [必填] 参数列表，数组结构
 	"order_type":"sell",
 	"price":"2",
 	"source_amount":"1000",
+	"token_amount":"1000"},
+     {
+	"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
+	"Hash":"0xe8e0b418bc0c5c999accbf63849ac40b10f5aced8cee8bc3a86c8d5174327c1e",
+	"create_time":"0x16afe84eb48",
+	"order_token_type":"BRC",
+	"order_type":"sell",
+	"price":"2",
+	"source_amount":"1000",
 	"token_amount":"1000"
-    }]
+}]
 }
 ```
 * 返回参数说明
@@ -87,8 +96,17 @@ params : [必填]，参数列表，数组结构
 		"order_type":"sell",
 		"price":"1",
 		"source_amount":"100",
+		"token_amount":"100},
+           {
+		"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
+		"Hash":"0x6f4d0684e25cb76930ae5965b627e56b0c4a030231b83a7f6b1b8e21e48e5819",
+		"create_time":"0x16afe6f1d40",
+		"order_token_type":"BRC",
+		"order_type":"sell",
+		"price":"1",
+		"source_amount":"100",
 		"token_amount":"100
-	}]
+}]
 }
 ```
 * 参数说明
@@ -130,6 +148,17 @@ params : 数组结构，参数列表
 	"id":1,
 	"jsonrpc":"2.0",
 	"result":[{
+		"Acceptor":"0x00000000000000000000000000000000766f7465",
+		"AcceptorHash":"0x0000000000000000000000000000000000000000000000000000000000000001",
+		"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
+		"Hash":"0x97098f7b39cfda4c97b1d2feac29d6a338ab712760c9dca5e55fea889ab14156",
+		"amount":"10",
+		"create_time":"0x16af74b89e0",
+		"order_buy_type":"only_price",
+		"order_token_type":"BRC",
+		"order_type":"buy",
+		"price":"1"},
+           {
 		"Acceptor":"0x00000000000000000000000000000000766f7465",
 		"AcceptorHash":"0x0000000000000000000000000000000000000000000000000000000000000001",
 		"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
