@@ -285,14 +285,44 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d1428
 ```
 * 查询结果
 ```
-{"id":9,"jsonrpc":"2.0","result":{"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908","BRC":"0x1dfc3c700884a60c3ffffce","BlockReward":[{"blockNum":"0x8","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb35c4cdc0","ballot":"0xa","nonce":"0x1","poll":"0x0","vote":null}}
+{
+    "id":9,
+    "jsonrpc":"2.0",
+    "result":
+    {
+        "Address":"0x6e8c3d142894db1e06a026497f6b506c49069908",
+        "BRC":"0x1dfc3c700884a60c3ffffce",
+        "FBRC":"0x0",
+        "FBalance":"0x0",
+        "balance":"0x17fcfd266d36eb35c4cdc0",
+        "ballot":"0xa",
+        "nonce":"0x1",
+        "poll":"0x0",
+        "vote":null
+    }
+}
 ```
 > "ballot":"0xa",表示票数为10，买票成功；如果没有进行买票操作，则为0
 
 #### 若执行2：卖出1票
 * 查询结果
 ```
-{"id":9,"jsonrpc":"2.0","result":{"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908","BRC":"0x1dfc3c700884a60c3ffffd3","BlockReward":[{"blockNum":"0x48","rewardNum":"0x73b3240"},{"blockNum":"0x8","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb2e899b80","ballot":"0x9","nonce":"0x2","poll":"0x0","vote":null}}
+{
+    "id":9,
+    "jsonrpc":"2.0",
+    "result":
+    {
+        "Address":"0x6e8c3d142894db1e06a026497f6b506c49069908",
+        "BRC":"0x1dfc3c700884a60c3ffffd3",
+        "FBRC":"0x0",
+        "FBalance":"0x0",
+        "balance":"0x17fcfd266d36eb2e899b80",
+        "ballot":"0x9",
+        "nonce":"0x2",
+        "poll":"0x0",
+        "vote":null
+    }
+}
 ```
 > "ballot":"0x9",表示票数为9，卖出1票
 
@@ -303,7 +333,18 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["-1"]}' 10.
 ```
 * 查询结果
 ```
-{"id":9,"jsonrpc":"2.0","result":{"electors":[{"address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","vote_num":"0x0"}]}}
+{
+    "id":9,
+    "jsonrpc":"2.0",
+    "result":
+    {
+        "electors":[
+        {
+            "address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
+            "vote_num":"0x0"
+        }]
+    }
+}
 ```
 > electors为数组结构，显示成为候选人的地址，本例0xe523e7c59a0725afd08bc9751c89eed6f8e16dec申请成功成为候选人，如果有其它地址申请成功成为候选人，则都会包含在electors中
 
@@ -314,7 +355,27 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d1428
 ```
 * 查询结果
 ```
-{"id":9,"jsonrpc":"2.0","result":{"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908","BRC":"0x1dfc3c700884a60c3ffffd3","BlockReward":[{"blockNum":"0x5e","rewardNum":"0x73b3240"},{"blockNum":"0x48","rewardNum":"0x73b3240"},{"blockNum":"0x8","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb274e6940","ballot":"0x4","nonce":"0x3","poll":"0x0","vote":[{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","vote_num":"0x5"}]}}
+{
+    "id":9,
+    "jsonrpc":"2.0",
+    "result":
+    {
+        "Address":"0x6e8c3d142894db1e06a026497f6b506c49069908",
+        "BRC":"0x1dfc3c700884a60c3ffffd3",
+        "FBRC":"0x0",
+        "FBalance":"0x0",
+        "balance":"0x17fcfd266d36eb274e6940",
+        "ballot":"0x4",
+        "nonce":"0x3",
+        "poll":"0x0",
+        "vote":[
+        {
+            "Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
+            "vote_num":"0x5"
+        }
+        ]
+    }
+}
 ```
 > 地址"Address":"0x6e8c3d142894db1e06a026497f6b506c49069908" 给
 
@@ -327,7 +388,22 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["0xe523e7c5
 ```
 * 查询结果
 ```
-{"id":9,"jsonrpc":"2.0","result":{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","BRC":"0x1dfc3c700884a60c4000000","BlockReward":[{"blockNum":"0x1a4","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb35c4cdc0","ballot":"0x0","nonce":"0x1","poll":"0x5","vote":null}}
+{
+    "id":9,
+    "jsonrpc":"2.0",
+    "result":
+    {
+        "Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
+        "BRC":"0x1dfc3c700884a60c4000000",
+        "FBRC":"0x0",
+        "FBalance":"0x0",
+        "balance":"0x17fcfd266d36eb35c4cdc0",
+        "ballot":"0x0",
+        "nonce":"0x1",
+        "poll":"0x5",
+        "vote":null
+    }
+}
 ```
 > 可以看到地址0xe523e7c59a0725afd08bc9751c89eed6f8e16dec已得到5票投票："poll":"0x5"
 
@@ -338,7 +414,22 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["0xe523e7c5
 ```
 * 查询结果
 ```
-{"id":9,"jsonrpc":"2.0","result":{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","BRC":"0x1dfc3c700884a60c4000000","BlockReward":[{"blockNum":"0x237","rewardNum":"0x73b3240"},{"blockNum":"0x1a4","rewardNum":"0x73b3240"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0x17fcfd266d36eb35c4cdc0","ballot":"0x0","nonce":"0x1","poll":"0x4","vote":null}}
+{
+    "id":9,
+    "jsonrpc":"2.0",
+    "result":
+    {
+        "Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
+        "BRC":"0x1dfc3c700884a60c4000000",
+        "FBRC":"0x0",
+        "FBalance":"0x0",
+        "balance":"0x17fcfd266d36eb35c4cdc0",
+        "ballot":"0x0",
+        "nonce":"0x1",
+        "poll":"0x4",
+        "vote":null
+    }
+}
 ```
 > 此时地址：0xe523e7c59a0725afd08bc9751c89eed6f8e16dec的得票数为4票："poll":"0x4"，表明投票人撤销了1张投票
 
@@ -362,10 +453,40 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
 ```
 * 查询结果
 ```
-{"id":9,"jsonrpc":"2.0","result":{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","BRC":"0x1f711def073e900000","FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88ddd94000","ballot":"0x0","nonce":"0x0","poll":"0x0","vote":null}}
+{
+    "id":9,
+    "jsonrpc":"2.0",
+    "result":
+    {
+        "Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
+        "BRC":"0x1f711def073e900000",
+        "FBRC":"0x0",
+        "FBalance":"0x0",
+        "balance":"0xa4d88ddd94000",
+        "ballot":"0x0",
+        "nonce":"0x0",
+        "poll":"0x0",
+        "vote":null
+    }
+}
 ```
 ```
-{"id":9,"jsonrpc":"2.0","result":{"Address":"0x042610e447c94ff0824b7aa89fab123930edc805","BRC":"0x1f711def073e900000","FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88ddd94000","ballot":"0x0","nonce":"0x0","poll":"0x0","vote":null}}
+{
+    "id":9,
+    "jsonrpc":"2.0",
+    "result":
+    {
+        "Address":"0x042610e447c94ff0824b7aa89fab123930edc805",
+        "BRC":"0x1f711def073e900000",
+        "FBRC":"0x0",
+        "FBalance":"0x0",
+        "balance":"0xa4d88ddd94000",
+        "ballot":"0x0",
+        "nonce":"0x0",
+        "poll":"0x0",
+        "vote":null
+    }
+}
 ```
 > 地址：0xe523e7c59a0725afd08bc9751c89eed6f8e16dec的BRC数量为"BRC":"0x1f711def073e900000"
 
@@ -384,10 +505,40 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
 
 #### 查询转账结果
 ```
-{"id":9,"jsonrpc":"2.0","result":{"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec","BRC":"0x1f711def073e8fffff","BlockReward":[{"blockNum":"0x134","rewardNum":"0x6d98a40"},{"blockNum":"0x114","rewardNum":"0x6d98a40"}],"FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88d6ffb5c0","ballot":"0x0","nonce":"0x1","poll":"0x0","vote":null}}
+{
+    "id":9,
+    "jsonrpc":"2.0",
+    "result":
+    {
+        "Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
+        "BRC":"0x1f711def073e8fffff",
+        "FBRC":"0x0",
+        "FBalance":"0x0",
+        "balance":"0xa4d88d6ffb5c0",
+        "ballot":"0x0",
+        "nonce":"0x1",
+        "poll":"0x0",
+        "vote":null
+    }
+}
 ```
 ```
-{"id":9,"jsonrpc":"2.0","result":{"Address":"0x042610e447c94ff0824b7aa89fab123930edc805","BRC":"0x1f711def073e900001","FBRC":"0x0","FBalance":"0x0","arrears":"0x0","balance":"0xa4d88ddd94000","ballot":"0x0","nonce":"0x0","poll":"0x0","vote":null}}
+{
+    "id":9,
+    "jsonrpc":"2.0",
+    "result":
+    {
+        "Address":"0x042610e447c94ff0824b7aa89fab123930edc805",
+        "BRC":"0x1f711def073e900001",
+        "FBRC":"0x0",
+        "FBalance":"0x0",
+        "balance":"0xa4d88ddd94000",
+        "ballot":"0x0",
+        "nonce":"0x0",
+        "poll":"0x0",
+        "vote":null
+    }
+}
 ```
 > 地址：0xe523e7c59a0725afd08bc9751c89eed6f8e16dec的BRC数量为"BRC":"0x1f711def073e8fffff",减少1BRC,
 
