@@ -72,16 +72,16 @@ token_amount     : 未成交的数量
 
 *	指令示例
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPoolForAddr","params":["0xffe917db507e44e0a050227708f6af7ecf21790c", "10", "-1"],"id":1}' http://10.0.0.41:18545
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPoolForAddr","params":["0xe523e7c59a0725afd08bc9751c89eed6f8e16dec", "10", "-1"],"id":1}' http://10.0.0.41:18545
 ```
 
 * 参数说明
 ```
 method : [必填]，方法名，如：brc_getPendingOrderPoolForAddr
 params : [必填]，参数列表，数组结构
-         > 数组下标0 ：地址，如：0xffe917db507e44e0a050227708f6af7ecf21790c
+         > 数组下标0 ：发起交易地址，如：0xe523e7c59a0725afd08bc9751c89eed6f8e16dec
          > 数组下标1 ：数据量，默认为10
-         > 数组下标2 ：区块高度 -1表示最新
+         > 数组下标2 ：区块高度，-1表示最新
 ```
 *	返回结果
 ```json
@@ -96,7 +96,7 @@ params : [必填]，参数列表，数组结构
 		"order_type":"sell",
 		"price":"1",
 		"source_amount":"100",
-		"token_amount":"100},
+		"token_amount":"100"},
            {
 		"Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
 		"Hash":"0x6f4d0684e25cb76930ae5965b627e56b0c4a030231b83a7f6b1b8e21e48e5819",
@@ -105,7 +105,7 @@ params : [必填]，参数列表，数组结构
 		"order_type":"sell",
 		"price":"1",
 		"source_amount":"100",
-		"token_amount":"100
+		"token_amount":"100"
 }]
 }
 ```
@@ -180,7 +180,7 @@ Acceptor         : 接受撮合交易的地址
 Address          : 发起挂单撮合的地址
 AcceptorHash     : 被撮合地址的交易的hash
 Hash             : 发起撮合交易地址的hash
-amount           : 数量
+amount           : 代币的数量
 create_time      : 撮合交易发起的时间戳
 order_buy_type   : 限价only_price、市价all_price
 order_token_type : 币种类型，FUEL和BRC两种
