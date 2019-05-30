@@ -52,7 +52,10 @@ BlockReward : when this account is a block address, the amount of money paid per
 ### Get the block height
 * request
 ```
-{"jsonrpc":"2.0","method":"brc_blockNumber","params":[],"id":17}
+{
+    "jsonrpc":"2.0",
+    "method":"brc_blockNumber",
+    "params":[],"id":17}
 ```
 
 * example
@@ -82,7 +85,15 @@ result: current block height
 ### Gets the information for the specified block
 * request
 ```
-{"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["0x10e1",true],"id":17}
+{
+    "jsonrpc":"2.0",
+    "method":"brc_getBlockByNumber",
+    "params":[
+        "0x10e1",
+        true
+    ],
+    "id":17
+}
 ```
 
 * example
@@ -127,10 +138,10 @@ params: array structure, parameter list
 ```
 * parameter description
 ```
-author: outgoing address
-extraData: additional information
-gasLimit: the upper limit of fuel defined by a block
-gasUsed: the amount of fuel actually used in the block
+author           : outgoing address
+extraData        : additional information
+gasLimit         : the upper limit of fuel defined by a block
+gasUsed          : the amount of fuel actually used in the block
 hash             : hash value
 logsBloom        : brown filter
 miner            : miner's address
@@ -151,7 +162,12 @@ uncles           : block tertiary block
 ### Query the transaction information through the transaction hash
 * request
 ```
-{"jsonrpc":"2.0","method":"brc_getTransactionByHash","params":["0x81b1330f20e04485a5a0a313533e6fbdf39f1cdb8284d2f19a577bf18b2edaa6"],"id":17}
+{
+    "jsonrpc":"2.0",
+    "method":"brc_getTransactionByHash",
+    "params":["0x81b1330f20e04485a5a0a313533e6fbdf39f1cdb8284d2f19a577bf18b2edaa6"],
+    "id":17
+}
 ```
 
 * example
@@ -201,7 +217,14 @@ transactionIndex : the transaction sequence number in the block
 ### deserialize the transaction
 * request
 ```
-{"jsonrpc":"2.0","method":"brc_inspectTransaction","params":["0xf8958083013880830138809400000000000000000000000000000000766f7465821388b0efaeed0294042610e447c94ff0824b7aa89fab123930edc80594482e491c48d6f6138b181318faa191f71054d0b501011ca0e3505213f8ee07b32de96c883eb0409cd2f3b189ebd956e1c1c1a87085040adaa0710a5bce4733c1b2064e8617108b32e70c0b129ce807084673814789952c6998"],"id":1}
+{
+    "jsonrpc":"2.0",
+    "method":"brc_inspectTransaction",
+    "params":[
+        "0xf8958083013880830138809400000000000000000000000000000000766f7465821388b0efaeed0294042610e447c94ff0824b7aa89fab123930edc80594482e491c48d6f6138b181318faa191f71054d0b501011ca0e3505213f8ee07b32de96c883eb0409cd2f3b189ebd956e1c1c1a87085040adaa0710a5bce4733c1b2064e8617108b32e70c0b129ce807084673814789952c6998"
+    ],
+    "id":1
+}
 ```
 
 * instruction example
@@ -253,7 +276,14 @@ to      : the address of the transaction receiver
 ### transaction interface
 * request
 ```
-{"jsonrpc":"2.0","method":"brc_sendRawTransaction","params":["0xf8958083013880830138809400000000000000000000000000000000766f7465821388b0efaeed0294042610e447c94ff0824b7aa89fab123930edc80594482e491c48d6f6138b181318faa191f71054d0b501011ca0e3505213f8ee07b32de96c883eb0409cd2f3b189ebd956e1c1c1a87085040adaa0710a5bce4733c1b2064e8617108b32e70c0b129ce807084673814789952c6998"],"id":1}
+{
+    "jsonrpc":"2.0",
+    "method":"brc_sendRawTransaction",
+    "params":[
+        "0xf8958083013880830138809400000000000000000000000000000000766f7465821388b0efaeed0294042610e447c94ff0824b7aa89fab123930edc80594482e491c48d6f6138b181318faa191f71054d0b501011ca0e3505213f8ee07b32de96c883eb0409cd2f3b189ebd956e1c1c1a87085040adaa0710a5bce4733c1b2064e8617108b32e70c0b129ce807084673814789952c6998"
+    ],
+    "id":1
+}
 ```
 
 * example
@@ -285,7 +315,14 @@ result: the transaction hash returned
 ### Get transaction credentials
 * request
 ```
-{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"],"id":1}
+{
+    "jsonrpc":"2.0",
+    "method":"brc_getTransactionReceipt",
+    "params":[
+        "0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"
+    ],
+    "id":1
+}
 ```
 
 * example
