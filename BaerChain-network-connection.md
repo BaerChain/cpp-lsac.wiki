@@ -25,9 +25,27 @@
 #### 3、get own NoedID
 * instruction
 > curl -d '{"jsonrpc":"2.0","id":19,"method":"admin_nodeInfo","params":[]}' http://10.0.0.41:8081
-* result  
-> {"id":19,"jsonrpc":"2.0","result":{"enode":"enode://242150460fb354a98a107fc9c8c08e6376bfdf8880474df52b6676f8e36b0c52ae5a8f1e15e4985cccd14880ba119fccc9ceda37ad58699e980e2ae968305dfd@0.0.0.0:0","id":"242150460fb354a98a107fc9c8c08e6376bfdf8880474df52b6676f8e36b0c52ae5a8f1e15e4985cccd14880ba119fccc9ceda37ad58699e980e2ae968305dfd","ip":"0.0.0.0","listenAddr":"0.0.0.0:0","name":"brcd/0.9.0/Linux/GNU7.3.0/Debug","ports":{"discovery":0,"listener":0},"protocols":{"brc":{}}}}
-
+* result 
+ ```
+{
+    "id":19,
+    "jsonrpc":"2.0",
+    "result":{
+        "enode":"enode://242150460fb354a98a107fc9c8c08e6376bfdf8880474df52b6676f8e36b0c52ae5a8f1e15e4985cccd14880ba119fccc9ceda37ad58699e980e2ae968305dfd@0.0.0.0:0",
+        "id":"242150460fb354a98a107fc9c8c08e6376bfdf8880474df52b6676f8e36b0c52ae5a8f1e15e4985cccd14880ba119fccc9ceda37ad58699e980e2ae968305dfd",
+        "ip":"0.0.0.0",
+        "listenAddr":"0.0.0.0:0",
+        "name":"brcd/0.9.0/Linux/GNU7.3.0/Debug",
+        "ports":{
+            "discovery":0,
+            "listener":0
+        },
+        "protocols":{
+            "brc":{}
+        }
+    }
+}
+```
 * Description：
 > (1) What needs to be changed is ip address and rpc port，Change to your own node
 
