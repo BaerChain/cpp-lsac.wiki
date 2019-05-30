@@ -54,7 +54,8 @@
 > (3) 注意：enode字段中的ip地址全为0时，需要被其他节点连接时，要把全为0的ip地址，改成对方可以访问的ip地址。
 
 #### 4、连接其它的节点
-* curl -d '{"jsonrpc":"2.0","id":9,"method":"admin_addPeer","params":["enode://242150460fb354a98a107fc9c8c08e6376bfdf8880474df52b6676f8e36b0c52ae5a8f1e15e4985cccd14880ba119fccc9ceda37ad58699e980e2ae968305dfd@10.0.0.41:30031"]}' http://10.0.0.41:18122
+
+> curl -d '{"jsonrpc":"2.0","id":9,"method":"admin_addPeer","params":["enode://242150460fb354a98a107fc9c8c08e6376bfdf8880474df52b6676f8e36b0c52ae5a8f1e15e4985cccd14880ba119fccc9ceda37ad58699e980e2ae968305dfd@10.0.0.41:30031"]}' http://10.0.0.41:18122
 
 > 说明：需要把params里改成需要连接的节点id，然后把http后面的ip地址和端口，改成自己节点的ip和自己rpc的端口。  
 
