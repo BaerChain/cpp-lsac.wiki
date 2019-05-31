@@ -76,7 +76,7 @@ keys     : from地址的私钥
 > 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
 
 
-### 关于转账交易3种json文件
+### 关于转账交易json文件
 #### 方式1：请求Json文件(transfer1_data.json)
 ```json
 
@@ -148,36 +148,6 @@ keys     : from地址的私钥
 ```
 > 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
 
-#### 方式3：批量交易，请求Json文件(transfer3_data.json)
-```json
-
-	{
-		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
-		"to":"0x00000000000000000000000000000000766f7465",
-		"value":"0",
-		"data":[
-			{
-				"type":2,
-				"m_from":"",
-				"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
-				"m_transcation_type":1,
-				"m_transcation_numbers":"0x1"
-			},
-			{
-				"type":2,
-				"m_from":"",
-				"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
-				"m_transcation_type":1,
-				"m_transcation_numbers":"0x1"
-			}
-		],
-		"nonce":"0x2",
-		"gas":"0x13880",
-		"gasPrice":"0x1388"
-	}
-```
-* [可查考代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
-* params参数说明
 ```
 同方式1参数说明，只是data中可包含多笔交易数据
 ```
@@ -269,6 +239,8 @@ gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : 撤单地址私钥
 ```
 > 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
+
+* 到此前，批量转账、批量挂单、批量撤单的功能正在纳入评估，在以后的开发中会逐步实现这些功能
 
 ## 投票交易、转账交易、挂单交易、撤单交易执行指令及查询
 ### 投票交易
