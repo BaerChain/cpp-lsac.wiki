@@ -77,7 +77,7 @@ keys     : the private key of the from address
 ```
 > Note: when to fills in other addresses, and data is not empty, default to is the contract address of the call, and the value of value(if there is value) is transferred from to into to, generally such operation is prohibited
 
-### 3 json files about transfer transactions
+###  json files about transfer transactions
 #### 1. request Json file (transfer1_data.json)
 ```json
 
@@ -146,41 +146,6 @@ gasPrice : the gasPrice integer used for each gas payment
 keys     : the private key of the from address
 ```
 
-#### 3. batch transaction, request Json file (transfer3_data.json)
-```json
-
-	{
-		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
-		"to":"0x00000000000000000000000000000000766f7465",
-		"value":"0",
-		"data":[
-			{
-				"type":2,
-				"m_from":"",
-				"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
-				"m_transcation_type":1,
-				"m_transcation_numbers":"0x1"
-			},
-			{
-				"type":2,
-				"m_from":"",
-				"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
-				"m_transcation_type":1,
-				"m_transcation_numbers":"0x1"
-			}
-		],
-		"nonce":"0x2",
-		"gas":"0x13880",
-		"gasPrice":"0x1388"
-	}
-
-```
-* [You can consult the code for json assembly](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
-
-#### Parameter specification
-```
-Parameter description of the same mode 1, except that data can contain multiple transaction data
-```
 > Note: when to fills in other addresses, and data is not empty, default to is the contract address of the call, and the value of value(if there is value) is transferred from to into to, generally such operation is prohibited
 
 ### About the exchange
@@ -272,6 +237,8 @@ gasPrice : the gasPrice integer used for each gas payment
 keys     : cancels the private key of the pending order address
 ```
 > Note: when to fills in other addresses, and data is not empty, default to is the contract address of the call, and the value of value(if there is value) is transferred from to into to, generally such operation is prohibited
+
+* Until now, the functions of batch transfer, batch hanging order and batch withdrawal order are being included in the evaluation, and these functions will be gradually implemented in the future development
 
 ## Voting transaction, transfer transaction, pending transaction and cancellation transaction execution instruction and query
 ### voting transaction
