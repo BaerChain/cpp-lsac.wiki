@@ -64,16 +64,16 @@ apt-get install libmicrohttp-dev
 #####   Rocksdb
 *	编译流程
 ```
-	git clone https://github.com/facebook/rocksdb.git
-	cd rocksdb
-	git checkout 6.1.fb
-	mkdir build
-	cd build 
-	cmake ..
-	make
-	cp librocksdb.* /usr/local/lib/
-	cd ..
-	cp -r include/rocksdb /usr/local/include/
+git clone https://github.com/facebook/rocksdb.git
+cd rocksdb
+git checkout 6.1.fb
+mkdir build
+cd build 
+cmake ..
+make
+cp librocksdb.* /usr/local/lib/
+cd ..
+cp -r include/rocksdb /usr/local/include/
 ```
 *	rocksdb所需依赖
 ```
