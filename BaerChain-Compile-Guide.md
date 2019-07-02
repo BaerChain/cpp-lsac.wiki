@@ -5,24 +5,43 @@
 *   BaerChain requires CMake support and requires cmake3.10 and above
 *   BaerChain requires environment version OS ubuntu18.04, linux version 3.10 or higher
 
+### Compile command
+*	git clone https://github.com/BaerChain/cpp-lsac.git
+*   cd cpp-lsac
+*   mkdir build
+*   cd build
+*   cmake ..
+*   make brcd
+
+
 ### Dependence
-*   Rocksdb 5.8 and above
+#####   Boost 1.65.1 
 
-> apt-get install librocksdb-dev 
-    
-*   Boost 1.65.1 
+    apt-get install libboost1.65-all-dev
 
-> apt-get install libboost-all-dev 
- 
-*   Jsoncpp 1.7.4
+#####	openssl
 
-> apt-get install libjsoncpp-dev 
+	apt-get install libssl-dev
+	
+#####	snappy
 
-*   depends others
+	apt-get install libsnappy-dev
+#####   LevelDB
 
-> apt-get install libjsonrpccpp-dev libjsonrpccpp-tools libcurl4-openssl-dev doxygen libargtable2-dev libhiredis-dev catch libssl-dev 
+    apt-get install libleveldb-dev
 
-*   Jsonrpccpp 1.1 and above
+#####	gmp
+	
+	apt-get install gmp
+	
+#####	scrypt
+	
+	apt-get install libscrypt-dev
+	
+
+#####   Jsonrpccpp 1.1
+
+*	Compile command
 ```
 git clone git://github.com/cinemast/libjson-rpc-cpp.git
 cd libjson-rpc-cpp
@@ -33,37 +52,33 @@ cmake .. && make
 sudo make install
 sudo ldconfig
 ```
+*	Dependence
+```
+apt-get install libjsoncpp-dev
+apt-get install libargtable2-dev
+apt-get install libcurl4-openssl-dev
+apt-get install libhiredis-dev
+apt-get install doxygen
+apt-get install libmicrohttp-dev
+```
 
-*   Microhttpd
+#####   Rocksdb
+*	Compile command
+```
+git clone https://github.com/facebook/rocksdb.git
+cd rocksdb
+git checkout 6.1.fb
+mkdir build
+cd build 
+cmake ..
+make
+cp librocksdb.* /usr/local/lib/
+cd ..
+cp -r include/rocksdb /usr/local/include/
+```
+*	Dependence
+```
+apt-get install libgflags-dev
+```
 
-> apt-get install libmicrohttpd-dev 
-
-*   Openssl 1.0.2
-
-> apt-get install libcurl4-openssl-dev 
-
-*   LevelDB
-
-> apt-get install libleveldb-dev 
-
-*   Libscrypt
-
-> apt-get install libscrypt-dev 
-
-*   Snappy
-
-> apt-get install libsnappy-dev 
-
-*   GMP
-
-> apt-get install libgmp-dev 
-
-*   When installing the dependent library, you need to install the library that the dependent library depends on, and install it according to the prompt of apt-get install.
-
-### Compile command
-*   cd cpp-lsac
-*   mkdir build
-*   cd build
-*   cmake ..
-*   make brcd
 
