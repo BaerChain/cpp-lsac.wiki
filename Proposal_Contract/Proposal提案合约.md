@@ -1,7 +1,7 @@
 ### 添加提案及对其进行投票说明
 
 #### 存储结构
-* 提案结构
+*	提案结构
 ```
     struct Proposals {
         address createPeople;	 创建人地址
