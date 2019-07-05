@@ -6,11 +6,11 @@
     struct Proposals {
         address createPeople;	 创建人地址
         bytes   proposalName;	 提案名称
-        uint    proposalId;	   提案ID
-        uint    createTime;	   提案创建时间
+        uint    proposalId;	 提案ID
+        uint    createTime;	 提案创建时间
         uint    agreeTicket;     提案赞成票数
         uint    opposeTicket;    提案反对票数
-        bool    isPass;		   提案是否通过
+        bool    isPass;		 提案是否通过
     }
 ```
 * 提案总数、 有权限人数、 合约拥有者
@@ -22,9 +22,9 @@ address public owner;
 * 映射关系
 ```
 	mapping (uint => Proposals) public proposalInfo;		   提案id => 提案信息(外界可获取)
-	mapping (bytes => bool) isProposalExist;			提案是否存在
+	mapping (bytes => bool) isProposalExist;				提案是否存在
 	mapping (address => mapping(uint => bool)) isVote; 		   某地址是否对某提案进行投票
-	mapping (address => bool) isVoteAuthority;			某地址是否有投票和提案权限
+	mapping (address => bool) isVoteAuthority;				某地址是否有投票和提案权限
 ```   
 
 ### 功能实现
