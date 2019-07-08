@@ -229,11 +229,11 @@ params : [必填]，参数例表，数组结构
 *	参数说明
 ```
 result           : json-object array,交易数组
-Acceptor	: 接受撮合交易的地址
+Acceptor	 : 接受撮合交易的地址
 AcceptorHash	 : 被撮合地址的交易的hash
-Address		: 发起挂单撮合的地址
-Hash		: 发起撮合交易地址的hash
-amount		: 代币的数量
+Address		 : 发起挂单撮合的地址
+Hash		 : 发起撮合交易地址的hash
+amount		 : 代币的数量
 order_buy_type   : 限价only_price、市价all_price
 order_token_type : 币种类型，FUEL和BRC两种
 order_type       : 买卖类型 buy表示买，sell表示卖
