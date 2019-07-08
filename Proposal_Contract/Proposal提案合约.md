@@ -8,9 +8,9 @@ struct Proposals {
     bytes   proposalName;	 提案名称
     uint    proposalId;	 	 提案ID
     uint    createTime;	 	 提案创建时间
-    uint    agreeTicket;     	提案赞成票数
-    uint    opposeTicket;    	提案反对票数
-    bool    isPass;		提案是否通过
+    uint    agreeTicket;     	 提案赞成票数
+    uint    opposeTicket;    	 提案反对票数
+    bool    isPass;		 提案是否通过
 }
 ```
 * 提案总数、 有权限人数、 合约拥有者
