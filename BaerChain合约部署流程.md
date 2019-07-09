@@ -8,6 +8,7 @@ value    : 忽略值，部署和执行合约时均为0
 data     : 数组结构
            > type     : 数值为5表示部署合约，数值为6表示调用合约
            > contract :  方法签名和编码参数的哈希值，即部署合约和执行合约时的input的内容
+chainId  : 链ID，需和创世chainId一致
 nonce    : 每次部署和执行合约后需要+1
 gas      : 为交易执行提供的 gas 整数
 gasPrice ：用于每一个支付 gas 的 gasPrice 整数
@@ -26,6 +27,7 @@ keys     ：交易签名的私钥，即部署合约时为部署合约者私钥�
           "contract":"0x608060405234801561001057600080fd5b50336000806101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff160217905550600a6001819055506103e860028190555061019b806100716000396000f300608060405260043610610057576000357c0100000000000000000000000000000000000000000000000000000000900463ffffffff1680638da5cb5b1461005c578063ae28f1ed146100b3578063efcfe81a146100de575b600080fd5b34801561006857600080fd5b506100716100f5565b604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200191505060405180910390f35b3480156100bf57600080fd5b506100c861011a565b6040518082815260200191505060405180910390f35b3480156100ea57600080fd5b506100f3610124565b005b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b6000600254905090565b600160008154600101919050819055507f8fdf6ae92aea1ef806935daa8763c1fdeeb79e0e82fb9c903dde9b215c99180f6001546040518082815260200191505060405180910390a15600a165627a7a72305820e45e4b8d517ad481f830732b42d85a6398c77129957a3a476ff8c5a74061a0e30029"
         }
       ],
+      "chainId":"1",
       "nonce": "0x00",
       "gas": "0x138800",
       "gasPrice": "0x1388"
@@ -44,6 +46,7 @@ keys     ：交易签名的私钥，即部署合约时为部署合约者私钥�
           "contract":"0xefcfe81a"
         }
       ],
+      "chainId":"1",
       "nonce": "0x1",
       "gas": "0x138800",
       "gasPrice": "0x13880"

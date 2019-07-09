@@ -48,6 +48,7 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 				"m_vote_numbers":"1"
 			}
 		],
+		"chainId":"1",
 		"nonce":"0x0",
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
@@ -70,6 +71,7 @@ data     : poll transaction data, array structure
                                          the voting address needs to be a candidate before it can be voted on => (3: apply to be a candidate)
            > m_vote_numbers : The number of votes
 value    : defaults to 0
+chainId  : chain's id,  consistent with genesis chainId 
 nonce    : nonce value, +1 after each execution
 gas      : gas integer for transaction execution
 gasPrice : the gasPrice integer used for each gas payment
@@ -94,6 +96,7 @@ keys     : the private key of the from address
 				"m_transcation_numbers":"0x1"
 			}
 		],
+		"chainId":"1",
 		"nonce":"0x0",
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
@@ -113,6 +116,7 @@ data     : transfer transaction data, array structure
            > m_to                  : the address to which the transfer is made
            > m_transcation_type    : the default value is 1, representing transfer
            > m_transcation_numbers : the amount of transfer, the default is hexadecimal system
+chainId  : chain's id, consistent with genesis chainId
 nonce    : nonce value, +1 after each execution
 gas      : gas integer for transaction execution
 gasPrice : the gasPrice integer used for each gas payment
@@ -127,6 +131,7 @@ keys     : the private key of the from address
 		"to":"042610e447c94ff0824b7aa89fab123930edc805",
 		"value":"0x8",
 		"data":[],
+		"chainId":"1",
 		"nonce":"0x1",
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
@@ -140,6 +145,7 @@ from     : transfer out account address
 to       : the address where the transfer is accepted
 value    : transfer amount, in hexadecimal
 data     : transfer transaction data, this method is empty
+chainId  : chain's id, consistent with genesis chainId
 nonce    : nonce value, +1 after each execution
 gas      : gas integer for transaction execution
 gasPrice : the gasPrice integer used for each gas payment
@@ -167,6 +173,7 @@ keys     : the private key of the from address
 				"m_price":"0x2"
 			}
 		],
+		"chainId":"1",
 		"nonce":"0x00",
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
@@ -195,6 +202,7 @@ data     : Detailed data of pending orders
            > m_price      : when m_buy_type is 1, the unit price for each BRC or cookie purchased or sold
                             when m_buy_type is 0, is the total price of the buy and sell BRC or cookie
 value    : defaults to 0
+chainId  : chain's id, consistent with genesis chainId
 nonce    : nonce value, +1 after each execution
 gas      : gas integer for transaction execution
 gasPrice : the gasPrice integer used for each gas payment
@@ -215,6 +223,7 @@ keys     : private key of pending single address
 		                "m_hash":"0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238"
 			}
 		],
+		"chainId":"1",
 		"nonce":"0x00",
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
@@ -231,6 +240,7 @@ data     : order cancellation data
            > type   : the type is fixed to 4, indicating the cancellation transaction
            > m_hash : the hash value of the cancellation order, which is used to find the pending order and then cancellation the pending order
 value    : defaults to 0
+chainId  : chain's id, consistent with genesis chainId
 nonce    : nonce value, +1 after each execution
 gas      : gas integer for transaction execution
 gasPrice : the gasPrice integer used for each gas payment
@@ -685,3 +695,5 @@ struct cancelPendingorder_operation : public operation
     OPERATION_SERIALIZE((m_type)(m_cancelType)(m_hash))
 };
 }
+
+```

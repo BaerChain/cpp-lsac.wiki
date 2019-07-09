@@ -49,6 +49,7 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 				"m_vote_numbers":"1"
 			}
 		],
+		"chainId":"1",
 		"nonce":"0x0",
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
@@ -68,6 +69,7 @@ data     : 投票交易数据，数组结构
                               (2)本例类型为5，如选择1、2、3、4、6则m_from和m_to地址为同一地址
                               (3)注意：投票操作前需要进行(1:买票操作)；被投票的地址需要进行(3:申请成为竞选人)
            > m_vote_numbers : 票数
+chainId  : 链ID,必须和链创世chainId相同
 nonce    : nonce值,每次执行后+1
 gas      : 为交易执行提供的 gas 整数
 gasPrice : 用于每一个支付 gas 的 gasPrice 整数
@@ -93,6 +95,7 @@ keys     : from地址的私钥
 				"m_transcation_numbers":"0x1"
 			}
 		],
+		"chainId":"1",
 		"nonce":"0x0",
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
@@ -112,6 +115,7 @@ data     : 转账交易数据，数组结构
            > m_to                  : 接受转账的地址
            > m_transcation_type    : 默认为1，表示转账
            > m_transcation_numbers : 转账的数量,默认为16进制
+chainId  : 链ID, 必须和链创世chainId相同
 nonce    : nonce值,每次执行后+1
 gas      : 为交易执行提供的 gas 整数
 gasPrice : 用于每一个支付 gas 的 gasPrice 整数
@@ -127,6 +131,7 @@ keys     : from地址的私钥
 		"to":"042610e447c94ff0824b7aa89fab123930edc805",
 		"value":"0x8",
 		"data":[],
+		"chainId":"1",
 		"nonce":"0x1",
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
@@ -141,6 +146,7 @@ from     : 转出账户地址
 to       : 接受转账的地址
 value    : 转账金额，为16进制
 data     : 转账交易数据，此方法为空
+chainId  : 链ID, 必须和链创世chainId相同
 nonce    : nonce值,每次执行后+1
 gas      : 为交易执行提供的 gas 整数
 gasPrice : 用于每一个支付 gas 的 gasPrice 整数
@@ -173,6 +179,7 @@ keys     : from地址的私钥
 				"m_price":"0x2"
 			}
 		],
+		"chainId":"1",
 		"nonce":"0x00",
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
@@ -197,6 +204,7 @@ data     : 挂单详细数据
            > m_price      : 当m_buy_type为1时，为买、卖每个BRC或cookie的单价
                             当m_buy_type为0时，为买、卖BRC或者cookie的总价
 value    : 默认为0
+chainId  : 链ID, 必须和链创世chainId相同
 nonce    : nonce值,每次执行后+1
 gas      : 为交易执行提供的 gas 整数
 gasPrice : 用于每一个支付 gas 的 gasPrice 整数
@@ -218,6 +226,7 @@ keys     : 挂单地址私钥
 		                "m_hash":"0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238"
 			}
 		],
+		"chainId":"1",
 		"nonce":"0x00",
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
@@ -233,6 +242,7 @@ data     : 撤单数据
            > type   : 类型固定为4，表示撤单交易
            > m_hash : 被撤销单的hash值，通过hash值找到所挂的单，然后撤销挂单
 value    : 默认为0
+chainId  : 链ID, 必须和链创世chainId相同
 nonce    : nonce值,每次执行后+1
 gas      : 为交易执行提供的 gas 整数
 gasPrice : 用于每一个支付 gas 的 gasPrice 整数
@@ -707,3 +717,5 @@ struct cancelPendingorder_operation : public operation
 };
 }
 
+
+```
