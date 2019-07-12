@@ -9,7 +9,7 @@
 > (2) config.json 配置的是自己出块账户的私钥,节点id  
 
 #### 2、一般启动命令：
-* ./brcd --config config.json --accountJson accountJson.json -d ../data/data --db-path ../data/db -v 2 --listen 30040 --http_port 8081 --mining 1 --address 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec
+* ./brcd --config config.json --accountJson accountJson.json -d ../data/data --db-path ../data/db -v 2 --listen 30040 --http_port 8081 --mining 1 --address 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec --node-key 4tAUjwA4guRhYArjiJ9JVf7QTmNLjinc3UfChccJF6tC
 * 说明
 ```
 -d          : 后面的路径为链信息的保存位置，
@@ -19,8 +19,10 @@
 --http_port : 为rpc接口使用的端口，发送命令给节点就是通过这个端口，
 --mining    : 为是否启动出块，1表示启动，0表示不启动，
 --address   : 是自己出块账户的地址，如果当前配置的节点不需要出块，
+--node-key  : 链nodeId 私钥，如果不写则使用上次启动的nodeId，如果没有则链随机生成nodeId 
 --mining    : [可以不写] 
--address    : [可以不写]  
+--address   : [可以不写]
+--node-key  : [可以不写] 
 ```
 #### 3、获取自己的节点ID
 * 指令

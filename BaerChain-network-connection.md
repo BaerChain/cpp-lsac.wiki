@@ -8,7 +8,7 @@
 > (2) config.json  deploy the private key of your own outbound account
 
 #### 2、start cmd：
-* ./brcd --config config.json --accountJson accountJson.json -d ../data/data --db-path ../data/db -v 2 --listen 30040 --http_port 8081 --mining 1 --address 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec 
+* ./brcd --config config.json --accountJson accountJson.json -d ../data/data --db-path ../data/db -v 2 --listen 30040 --http_port 8081 --mining 1 --address 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec --node-key 4tAUjwA4guRhYArjiJ9JVf7QTmNLjinc3UfChccJF6tC
 
 * Description：
 ```
@@ -19,8 +19,10 @@
 --http_port : For the port used by the rpc interface, send a command to the node through this port
 --mining    : Whether to start the block, 1 means start, 0 means not start
 --address   : Is the address of the self-blocking account, if the currently configured node does not need to be blocked
+--node-key  : chain's nodeId private_key，If there is no write, the last nodeId started is used, and if there is no write, the chain randomly generates the nodeId 
 --mining    : [may not write] 
 --address   : [may not write]
+--node-key  : [may not write]
 ```
 #### 3、get own NoedID
 * instruction
