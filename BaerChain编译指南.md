@@ -31,7 +31,7 @@
 
 #####	gmp
 	
-	apt-get install gmp
+	apt-get install libgmp-dev
 	
 #####	scrypt
 	
