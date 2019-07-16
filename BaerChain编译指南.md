@@ -58,7 +58,7 @@ apt-get install libargtable2-dev
 apt-get install libcurl4-openssl-dev
 apt-get install libhiredis-dev
 apt-get install doxygen
-apt-get install libmicrohttp-dev
+apt-get install libmicrohttpd-dev
 ```
 
 #####   Rocksdb
