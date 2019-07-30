@@ -49,27 +49,22 @@ vote        : record the number of times a transaction was sent
 BlockReward : when this account is a block address, the amount of money paid per block is recorded
 ```
 
-### Get the block height
+### Get block height
 * request
 ```
-{
-    "jsonrpc":"2.0",
-    "method":"brc_blockNumber",
-    "params":[],"id":17}
+{"jsonrpc":"2.0","method":"brc_blockNumber","params":[],"id":17}
 ```
-
-* example
+* Instruction example
 ```
 curl -d '{"jsonrpc":"2.0","method":"brc_blockNumber","params":[],"id":17}' http://10.0.0.41:18545
 ```
-* parameter description
-```
-method: method name, such as brc_blockNumber
-params: parameter list, null by default
-```
 
-* results
-
+* Parameter Description
+```
+method : Method name, such as：brc_blockNumber
+params : List of parameters, default is empty
+```
+* Return result
 ```
 {
     "id": 17,
@@ -77,143 +72,831 @@ params: parameter list, null by default
     "result": "0x10e1"
 }
 ```
-* parameter description
+* Parameter Description
 ```
-result: current block height
+result : Current block height
 ```
 
-### Gets the information for the specified block
+### Get information about the specified block
 * request
 ```
-{
-    "jsonrpc":"2.0",
-    "method":"brc_getBlockByNumber",
-    "params":[
-        "0x10e1",
-        true
-    ],
-    "id":17
-}
+{"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["17", true],"id":1}
 ```
 
-* example
+* Instruction example
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["0x10e1",true],"id":17}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["17", true],"id":1}' http://10.0.0.41:18545
 ```
 
-* parameter description
+* Parameter Description
 ```
-method: method name, such as brc_getBlockByNumber
-params: array structure, parameter list
-        > array subscript 0: block height, as 0x10e1
-        > array subscript 1: specifies whether the return parameter contains transaction information, default: true
+method : Method name,such as：brc_getBlockByNumber
+params : Array structure, parameter list
+         > Array subscript 0：block height，such as：17
+         > Array subscript 1：Specify whether the return parameter contains transaction information. The default is true
 ```
-* results
+
+* Return result
 ```
 {
-    "id": 17,
+    "id": 1,
     "jsonrpc": "2.0",
     "result": {
-        "author": "0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
-        "extraData": "0xd68094302e392e302b2b62663939444461727769417070",
-        "gasLimit": "0x100000000",
-        "gasUsed": "0x0",
-        "hash": "0xe19bcc1ee2dce1a93134b666a132ce4dbe00b59b315e9d81cdc093cae3428372",
+        "author": "0x042610e447c94ff0824b7aa89fab123930edc805",
+        "extraData": "0xd68094302e392e302b2b33393431444c696e7578474e55",
+        "gasLimit": "0x7ffffffffffffffffffff",
+        "gasUsed": "0x5f94",
+        "hash": "0xd0b053266ccf7c58c7abab01aa953eebe74da491ce926128395f048f37393a33",
         "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-        "miner": "0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
-        "number": "0x10e1",
-        "parentHash": "0xc7beff390d8faf8d5e22954989f82e625a92846260ea61fbc9ebb9bda0207c29",
-        "receiptsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+        "miner": "0x042610e447c94ff0824b7aa89fab123930edc805",
+        "number": "0x11",
+        "parentHash": "0xaff4daf0fec72152ff91ba28ff4081c70876c73753e729f2a1ab24273b0f2c38",
+        "receiptsRoot": "0xdb5120eeb1b13c44d0ad6d20560f34c0e0768c97c72d8772b2d2eec542a64e98",
         "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
-        "sign": "0x1c2558b10b1374da285b9324a06cde475e07e65f753c29dbb0fe9883b90125f439c3dd15c5a7d93c1cd4018dede2d9bc51ee5688168b39154af6677770a9ffe500",
-        "size": "0x4d",
-        "stateRoot": "0x52d021d3cbc6c19ab7d50e59ba8d3bb259ce83724781203f392589912d860ff5",
-        "timestamp": "0x16a9b2f990e",
-        "totalDifficulty": "0x21c40000",
-        "transactions": [],
-        "transactionsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+        "sign": "0xf0a136d6b1932a88c73a5dab2daa71b7455ef0a928ce8ccadf28443fb17d278247fd1074af3af935a92443b5d2a890a66ed903dfae92c1b2d1669dd7f16f1bc800",
+        "size": "0x49",
+        "stateRoot": "0x18afe55ec84319885d62a5dfac29343b593f5a94e936bf7b3e5be426d58d5020",
+        "timestamp": "0x16c40c31b00",
+        "totalDifficulty": "0x2400",
+        "transactions": [
+            {
+                "baseGas": "0x5f94",
+                "blockHash": "0xd0b053266ccf7c58c7abab01aa953eebe74da491ce926128395f048f37393a33",
+                "blockNumber": "0x11",
+                "data": [
+                    {
+                        "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
+                        "to": "0x042610e447c94ff0824b7aa89fab123930edc804",
+                        "transcation_numbers": "0x989680",
+                        "transcation_type": "0x2",
+                        "type": "0x2"
+                    }
+                ],
+                "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
+                "gas": "0x138800",
+                "gasPrice": "0xd",
+                "hash": "0x64537b4a6f0071d2e1d79cb37d0f83bffd2afd86593e081ff74ab70af4d10dfe",
+                "nonce": "0x0",
+                "r": "0x85b9bb4e7b05c5614c1805503b099449e3c2c8585d25e3bf2dedfdb53977849e",
+                "s": "0x3b576ed14b92ec3834124f3afe538788eca2133dec0ea41581310b9dd9f80f30",
+                "to": "0x00000000000000000000000000000000766f7465",
+                "transactionIndex": "0x0",
+                "v": "0x1",
+                "value": "0x0"
+            }
+        ],
+        "transactionsRoot": "0xefa935b1319d82593467397b36eee59994d2dcd59d99a735fd2bbd352b36fef3",
         "uncles": []
     }
 }
-```
-* parameter description
-```
-author           : outgoing address
-extraData        : additional information
-gasLimit         : the upper limit of fuel defined by a block
-gasUsed          : the amount of fuel actually used in the block
-hash             : hash value
-logsBloom        : brown filter
-miner            : miner's address
-number           : block height
-parentHash       : parent block hash
-peceiptsRoot     : a receipt hash
-sha3Uncles       : tertiary block hashing
-sign             : block signature
-size             : block size
-stateRoot        : state hash
-timestamp        : block timestamp
-totalDifficulty  : totalDifficulty of block
-transactions     : the block contains transactions
-transactionsRoot : the total hash of a block transaction
-uncles           : block tertiary block
-```
 
-### Query the transaction information through the transaction hash
-* request
+```
+Return result
 ```
 {
-    "jsonrpc":"2.0",
-    "method":"brc_getTransactionByHash",
-    "params":["0x81b1330f20e04485a5a0a313533e6fbdf39f1cdb8284d2f19a577bf18b2edaa6"],
-    "id":17
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "author": "0x042610e447c94ff0824b7aa89fab123930edc805",
+        "extraData": "0xd68094302e392e302b2b33393431444c696e7578474e55",
+        "gasLimit": "0x7ffffffffffffffffffff",
+        "gasUsed": "0xece97",
+        "hash": "0x1a7a749eb4d83db06d1797726ba8357afd5d07f962f9631d8623e11389b1052a",
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "miner": "0x042610e447c94ff0824b7aa89fab123930edc805",
+        "number": "0x3b3",
+        "parentHash": "0xcd97d09b49b738a0e1433231a2f4eebf074d301f3abab9d9ccc8dc200f2b40f3",
+        "receiptsRoot": "0x160afc4fc2f0e297ea6b85bdcd39a09925987273711420585c8f59b8c89efce9",
+        "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+        "sign": "0xe12f76025793db343ebfb369bfe9573d498d765dd1037505c079c74adc4056036a8e87083b7acc79553326fee62f3f78a8b6212c06e722ae6a3302c3c9b3580a01",
+        "size": "0x4c",
+        "stateRoot": "0xa2678ad95ca029bb4e84aa5a8021c1daedd275c9bf70a3e2bb44564c3d391f8b",
+        "timestamp": "0x16c41876cd0",
+        "totalDifficulty": "0x76800",
+        "transactions": [
+            {
+                "baseGas": "0x3f50c",
+                "blockHash": "0x1a7a749eb4d83db06d1797726ba8357afd5d07f962f9631d8623e11389b1052a",
+                "blockNumber": "0x3b3",
+                "data": "6080604052604080519081016040528060018152602001600181525060076000820151816000015560
+                208201518160010155505034801561003f57600080fd5b50336000806101000a81548173fffffffffffffffffff
+                fffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff160217905550610cb2
+                8061008f6000396000f30060806040526004361061011d576000357c01000000000000000000000000000000000
+                00000000000000000000000900463ffffffff1680631a0f807f1461012257806321367521146101395780632758
+                be03146101505780633a837603146101825780633b9eac4b146101c35780634e70b1dc146101ee5780635499dcd
+                414610219578063598aaf8c146102305780635e46e5901461025b57806362a709f61461028d57806365b9b43114
+                6102a45780638da5cb5b146102ec5780638fc9f64f14610343578063928607c21461035a57806393af578d14610
+                371578063995e9228146103a0578063b18ba7f9146103ef578063b8dda9c71461043a578063c15bae841461047b
+                578063d81e866e1461050b578063e71b8b9314610522575b600080fd5b34801561012e57600080fd5b506101376
+                105b2565b005b34801561014557600080fd5b5061014e610678565b005b34801561015c57600080fd5b50610165
+                6107b8565b604051808381526020018281526020019250505060405180910390f35b34801561018e57600080fd5
+                b506101ad600480360381019080803590602001909291905050506107ca565b6040518082815260200191505060
+                405180910390f35b3480156101cf57600080fd5b506101d86107e6565b604051808281526020019150506040518
+                0910390f35b3480156101fa57600080fd5b506102036107ec565b60405180828152602001915050604051809103
+                90f35b34801561022557600080fd5b5061022e6107f2565b005b34801561023c57600080fd5b506102456109ac5
+                65b6040518082815260200191505060405180910390f35b34801561026757600080fd5b506102706109c7565b60
+                4051808381526020018281526020019250505060405180910390f35b34801561029957600080fd5b506102a2610
+                9d9565b005b3480156102b057600080fd5b506102cf60048036038101908080359060200190929190505050610a
+                2b565b604051808381526020018281526020019250505060405180910390f35b3480156102f857600080fd5b506
+                10301610a4f565b604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffff
+                ffffffffffffffffffff16815260200191505060405180910390f35b34801561034f57600080fd5b50610358610
+                a74565b005b34801561036657600080fd5b5061036f610a76565b005b34801561037d57600080fd5b5061038661
+                0a78565b604051808215151515815260200191505060405180910390f35b3480156103ac57600080fd5b506103d
+                56004803603810190808035906020019092919080359060200190929190505050610a8b565b6040518082151515
+                15815260200191505060405180910390f35b3480156103fb57600080fd5b5061042460048036038101908080359
+                06020019092919080359060200190929190505050610ab6565b6040518082815260200191505060405180910390
+                f35b34801561044657600080fd5b5061046560048036038101908080359060200190929190505050610ad5565b6
+                040518082815260200191505060405180910390f35b34801561048757600080fd5b50610490610aed565b604051
+                8080602001828103825283818151815260200191508051906020019080838360005b838110156104d0578082015
+                1818401526020810190506104b5565b50505050905090810190601f1680156104fd578082038051600183602003
+                6101000a031916815260200191505b509250505060405180910390f35b34801561051757600080fd5b506105206
+                10b8b565b005b34801561052e57600080fd5b50610537610be8565b604051808060200182810382528381815181
+                5260200191508051906020019080838360005b8381101561057757808201518184015260208101905061055c565
+                b50505050905090810190601f1680156105a45780820380516001836020036101000a031916815260200191505b
+                509250505060405180910390f35b3373ffffffffffffffffffffffffffffffffffffffff1660008090549061010
+                00a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffff
+                ff16141515610676576040517f08c379a0000000000000000000000000000000000000000000000000000000008
+                15260040180806020018281038252600d8152602001807f4974206e6f74206f776e657221000000000000000000
+                0000000000000000000081525060200191505060405180910390fd5b565b3373fffffffffffffffffffffffffff
+                fffffffffffff166000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffff
+                ffffffffffffffffffffffffffffffffff1614151561073c576040517f08c379a00000000000000000000000000
+                0000000000000000000000000000000815260040180806020018281038252600d8152602001807f4974206e6f74
+                206f776e6572210000000000000000000000000000000000000081525060200191505060405180910390fd5b600
+                06001541415156107b6576040517f08c379a0000000000000000000000000000000000000000000000000000000
+                0081526004018080602001828103825260148152602001807f546865206e756d206973206e6f74207a65726f210
+                0000000000000000000000081525060200191505060405180910390fd5b565b6009806000015490806001015490
+                5082565b6000816001600082825401925050819055506001549050919050565b60025481565b60015481565b337
+                3ffffffffffffffffffffffffffffffffffffffff166000809054906101000a900473ffffffffffffffffffffff
+                ffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff161415156108b6576040517f08c37
+                9a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260
+                0d8152602001807f4974206e6f74206f776e6572210000000000000000000000000000000000000081525060200
+                191505060405180910390fd5b6000600154141515610930576040517f08c379a000000000000000000000000000
+                00000000000000000000000000000081526004018080602001828103825260148152602001807f546865206e756
+                d206973206e6f74207a65726f2100000000000000000000000081525060200191505060405180910390fd5b6000
+                6002541415156109aa576040517f08c379a00000000000000000000000000000000000000000000000000000000
+                081526004018080602001828103825260118152602001807f54686520737472206973206e6f7420302100000000
+                000000000000000000000081525060200191505060405180910390fd5b565b60006064600160008282540192505
+                081905550600154905090565b60078060000154908060010154905082565b3373ffffffffffffffffffffffffff
+                ffffffffffffff167f40c49945ba7d793e77baa3ead5e1b9af0cdbb91bf123e31ed75f038ed31ce47a600154604
+                0518082815260200191505060405180910390a2565b600b60205280600052604060002060009150905080600001
+                54908060010154905082565b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1
+                681565b565b565b600560009054906101000a900460ff1681565b600080600183859060020a9004169050600181
+                14610aaa576000610aad565b60015b91505092915050565b6000818302600160008282540192505081905550600
+                154905092915050565b60066020528060005260406000206000915090505481565b600380546001816001161561
+                01000203166002900480601f0160208091040260200160405190810160405280929190818152602001828054600
+                18160011615610100020316600290048015610b835780601f10610b585761010080835404028352916020019161
+                0b83565b820191906000526020600020905b815481529060010190602001808311610b6657829003601f1682019
+                15b505050505081565b3373ffffffffffffffffffffffffffffffffffffffff166000809054906101000a900473
+                ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1614151
+                5610be657600080fd5b565b60048054600181600116156101000203166002900480601f01602080910402602001
+                6040519081016040528092919081815260200182805460018160011615610100020316600290048015610c7e578
+                0601f10610c5357610100808354040283529160200191610c7e565b820191906000526020600020905b81548152
+                9060010190602001808311610c6157829003601f168201915b5050505050815600a165627a7a7230582017b30dd
+                08d7d56aa4c0dc95f4fa895b4017ae3993e58d1554e5f69bd57a4669a0029",
+                "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
+                "gas": "0x138800000",
+                "gasPrice": "0x5",
+                "hash": "0xab45b5f8b7fc89bcd01dc7b84e90f14286ceafe169245034e0cf456dffee3fe1",
+                "nonce": "0x1",
+                "r": "0x1c5349dcdc02225c4c51b88608e396014c0a8362150c6f62cf151fefafa7d4ea",
+                "s": "0x6785a3adda26484f0a86113c7073364e6a6a12fa8e709c953bdd293b855e2e7e",
+                "to": null,
+                "transactionIndex": "0x0",
+                "v": "0x0",
+                "value": "0x0"
+            }
+        ],
+        "transactionsRoot": "0x46307207d660424ae2919d7121b83352cfae8e29973aeddb44e935050632f1a6",
+        "uncles": []
+    }
 }
+
 ```
 
-* example
+
+* Parameter Description
+
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByHash","params":["0x81b1330f20e04485a5a0a313533e6fbdf39f1cdb8284d2f19a577bf18b2edaa6"],"id":17}' http://10.0.0.41:18545
+author           : Block address
+extraData        : extra information
+gasLimit         : Block defined fuel limit
+gasUsed          : The amount of fuel actually used by the block
+hash             : hash
+logsBloom        : Brown filter
+miner            : Miner address
+number           : Block height
+parentHash       : Parent block hash
+receiptsRoot     : Receipt hash
+sha3Uncles       : Uncle block hash
+sign             : Block signature
+size             : Block size
+stateRoot        : State hash
+timestamp        : Block timestamp
+totalDifficulty  : Total difficulty of the block
+transactions     : Block contains transactions
+        > baseGas: The fuel value actually consumed by this transaction
+        > blockHash: Block hash of the block in which this transaction is located
+        > blockNum: The block height of the block where this transaction is located
+        > txData: Transaction content
+             > from : Customize the transaction type of the transaction originator (same from the outer layer)
+             > to : The transaction recipient of the custom transaction type (same as the outer to)
+             > number: Number of transactions for custom transactions
+             > type : Transaction Type
+             > xxx_type: Other types in custom transaction types
+        > data: If the transaction is a contract, the data field is the contract content.
+        > from: Transaction promoter
+        > gas: This transaction is expected to give a given fuel value
+        > gasPrice: The actual fuel unit price of this transaction
+        > hash: The hash value of this transaction
+        > nonce: The number of transactions initiated by the transaction initiator, each time a transaction is initiated nonce+1
+        > v : Transaction signature
+        > r : Transaction signature
+        > s : Transaction signature
+        > to : Transaction recipient
+        > value : The number of transactions, the number of custom transactions is 0
+transactionsRoot : Block transaction total hash
+uncles           : uncle block
 ```
 
-* parameter description
+### Query transaction information by transaction hash
+* request
 ```
-method : method name, such as brc_getTransactionByHash
-params : array structure, parameter list
-        > array index 0: transaction hash, which defaults to a single argument
+{"jsonrpc":"2.0","method":"brc_getTransactionByHash","params":["0xab45b5f8b7fc89bcd01dc7b84e90f14286ceafe169245034e0cf456dffee3fe1"],"id":17}
 ```
 
-* results
+* Instruction example
+```
+curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByHash","params":["0xab45b5f8b7fc89bcd01dc7b84e90f14286ceafe169245034e0cf456dffee3fe1"],"id":17}' http://10.0.0.41:18545
+```
+
+* Parameter Description
+```
+method : Method name，such as：brc_getTransactionByHash
+params : Array structure, parameter list
+         > Array subscript 0: transaction hash, the default is only one parameter
+```
+
+* Return result
 ```json
 {
     "id": 17,
     "jsonrpc": "2.0",
     "result": {
-        "blockHash": "0xaa9a02874f43068df8bb38172431c602c4a40bd33ba688ecf24319088215c6db",
-        "blockNumber": "0x5",
+        "baseGas": "0x5f94",
+        "blockHash": "0xd0b053266ccf7c58c7abab01aa953eebe74da491ce926128395f048f37393a33",
+        "blockNumber": "0x11",
         "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
-        "gas": "0x13880",
-        "gasPrice": "0x13880",
-        "hash": "0x81b1330f20e04485a5a0a313533e6fbdf39f1cdb8284d2f19a577bf18b2edaa6",
-        "input": "0xefaeed0294042610e447c94ff0824b7aa89fab123930edc80594482e491c48d6f6138b181318faa191f71054d0b50101",
+        "gas": "0x138800",
+        "gasPrice": "0xd",
+        "hash": "0x64537b4a6f0071d2e1d79cb37d0f83bffd2afd86593e081ff74ab70af4d10dfe",
+        "input": "0xf2b1f00294042610e447c94ff0824b7aa89fab123930edc80594042610e447c94ff0824b7aa89fab123930edc8040183989680",
         "nonce": "0x0",
         "to": "0x00000000000000000000000000000000766f7465",
         "transactionIndex": "0x0",
-        "value": "0x1388"
+        "txData": [
+            {
+                "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
+                "to": "0x042610e447c94ff0824b7aa89fab123930edc804",
+                "transcation_numbers": "0x989680",
+                "transcation_type": "0x2",
+                "type": "0x2"
+            }
+        ],
+        "value": "0x0"
+    }
+}
+
+```
+
+* Return result
+```
+{
+    "id": 17,
+    "jsonrpc": "2.0",
+    "result": {
+        "baseGas": "0x3f50c",
+        "blockHash": "0x1a7a749eb4d83db06d1797726ba8357afd5d07f962f9631d8623e11389b1052a",
+        "blockNumber": "0x3b3",
+        "data": "6080604052604080519081016040528060018152602001600181525060076000820151816000015560
+                        208201518160010155505034801561003f57600080fd5b50336000806101000a81548173fffffffffffffffffff
+                        fffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff160217905550610cb2
+                        8061008f6000396000f30060806040526004361061011d576000357c01000000000000000000000000000000000
+                        00000000000000000000000900463ffffffff1680631a0f807f1461012257806321367521146101395780632758
+                        be03146101505780633a837603146101825780633b9eac4b146101c35780634e70b1dc146101ee5780635499dcd
+                        414610219578063598aaf8c146102305780635e46e5901461025b57806362a709f61461028d57806365b9b43114
+                        6102a45780638da5cb5b146102ec5780638fc9f64f14610343578063928607c21461035a57806393af578d14610
+                        371578063995e9228146103a0578063b18ba7f9146103ef578063b8dda9c71461043a578063c15bae841461047b
+                        578063d81e866e1461050b578063e71b8b9314610522575b600080fd5b34801561012e57600080fd5b506101376
+                        105b2565b005b34801561014557600080fd5b5061014e610678565b005b34801561015c57600080fd5b50610165
+                        6107b8565b604051808381526020018281526020019250505060405180910390f35b34801561018e57600080fd5
+                        b506101ad600480360381019080803590602001909291905050506107ca565b6040518082815260200191505060
+                        405180910390f35b3480156101cf57600080fd5b506101d86107e6565b604051808281526020019150506040518
+                        0910390f35b3480156101fa57600080fd5b506102036107ec565b60405180828152602001915050604051809103
+                        90f35b34801561022557600080fd5b5061022e6107f2565b005b34801561023c57600080fd5b506102456109ac5
+                        65b6040518082815260200191505060405180910390f35b34801561026757600080fd5b506102706109c7565b60
+                        4051808381526020018281526020019250505060405180910390f35b34801561029957600080fd5b506102a2610
+                        9d9565b005b3480156102b057600080fd5b506102cf60048036038101908080359060200190929190505050610a
+                        2b565b604051808381526020018281526020019250505060405180910390f35b3480156102f857600080fd5b506
+                        10301610a4f565b604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffff
+                        ffffffffffffffffffff16815260200191505060405180910390f35b34801561034f57600080fd5b50610358610
+                        a74565b005b34801561036657600080fd5b5061036f610a76565b005b34801561037d57600080fd5b5061038661
+                        0a78565b604051808215151515815260200191505060405180910390f35b3480156103ac57600080fd5b506103d
+                        56004803603810190808035906020019092919080359060200190929190505050610a8b565b6040518082151515
+                        15815260200191505060405180910390f35b3480156103fb57600080fd5b5061042460048036038101908080359
+                        06020019092919080359060200190929190505050610ab6565b6040518082815260200191505060405180910390
+                        f35b34801561044657600080fd5b5061046560048036038101908080359060200190929190505050610ad5565b6
+                        040518082815260200191505060405180910390f35b34801561048757600080fd5b50610490610aed565b604051
+                        8080602001828103825283818151815260200191508051906020019080838360005b838110156104d0578082015
+                        1818401526020810190506104b5565b50505050905090810190601f1680156104fd578082038051600183602003
+                        6101000a031916815260200191505b509250505060405180910390f35b34801561051757600080fd5b506105206
+                        10b8b565b005b34801561052e57600080fd5b50610537610be8565b604051808060200182810382528381815181
+                        5260200191508051906020019080838360005b8381101561057757808201518184015260208101905061055c565
+                        b50505050905090810190601f1680156105a45780820380516001836020036101000a031916815260200191505b
+                        509250505060405180910390f35b3373ffffffffffffffffffffffffffffffffffffffff1660008090549061010
+                        00a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffff
+                        ff16141515610676576040517f08c379a0000000000000000000000000000000000000000000000000000000008
+                        15260040180806020018281038252600d8152602001807f4974206e6f74206f776e657221000000000000000000
+                        0000000000000000000081525060200191505060405180910390fd5b565b3373fffffffffffffffffffffffffff
+                        fffffffffffff166000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffff
+                        ffffffffffffffffffffffffffffffffff1614151561073c576040517f08c379a00000000000000000000000000
+                        0000000000000000000000000000000815260040180806020018281038252600d8152602001807f4974206e6f74
+                        206f776e6572210000000000000000000000000000000000000081525060200191505060405180910390fd5b600
+                        06001541415156107b6576040517f08c379a0000000000000000000000000000000000000000000000000000000
+                        0081526004018080602001828103825260148152602001807f546865206e756d206973206e6f74207a65726f210
+                        0000000000000000000000081525060200191505060405180910390fd5b565b6009806000015490806001015490
+                        5082565b6000816001600082825401925050819055506001549050919050565b60025481565b60015481565b337
+                        3ffffffffffffffffffffffffffffffffffffffff166000809054906101000a900473ffffffffffffffffffffff
+                        ffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff161415156108b6576040517f08c37
+                        9a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260
+                        0d8152602001807f4974206e6f74206f776e6572210000000000000000000000000000000000000081525060200
+                        191505060405180910390fd5b6000600154141515610930576040517f08c379a000000000000000000000000000
+                        00000000000000000000000000000081526004018080602001828103825260148152602001807f546865206e756
+                        d206973206e6f74207a65726f2100000000000000000000000081525060200191505060405180910390fd5b6000
+                        6002541415156109aa576040517f08c379a00000000000000000000000000000000000000000000000000000000
+                        081526004018080602001828103825260118152602001807f54686520737472206973206e6f7420302100000000
+                        000000000000000000000081525060200191505060405180910390fd5b565b60006064600160008282540192505
+                        081905550600154905090565b60078060000154908060010154905082565b3373ffffffffffffffffffffffffff
+                        ffffffffffffff167f40c49945ba7d793e77baa3ead5e1b9af0cdbb91bf123e31ed75f038ed31ce47a600154604
+                        0518082815260200191505060405180910390a2565b600b60205280600052604060002060009150905080600001
+                        54908060010154905082565b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1
+                        681565b565b565b600560009054906101000a900460ff1681565b600080600183859060020a9004169050600181
+                        14610aaa576000610aad565b60015b91505092915050565b6000818302600160008282540192505081905550600
+                        154905092915050565b60066020528060005260406000206000915090505481565b600380546001816001161561
+                        01000203166002900480601f0160208091040260200160405190810160405280929190818152602001828054600
+                        18160011615610100020316600290048015610b835780601f10610b585761010080835404028352916020019161
+                        0b83565b820191906000526020600020905b815481529060010190602001808311610b6657829003601f1682019
+                        15b505050505081565b3373ffffffffffffffffffffffffffffffffffffffff166000809054906101000a900473
+                        ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1614151
+                        5610be657600080fd5b565b60048054600181600116156101000203166002900480601f01602080910402602001
+                        6040519081016040528092919081815260200182805460018160011615610100020316600290048015610c7e578
+                        0601f10610c5357610100808354040283529160200191610c7e565b820191906000526020600020905b81548152
+                        9060010190602001808311610c6157829003601f168201915b5050505050815600a165627a7a7230582017b30dd
+                        08d7d56aa4c0dc95f4fa895b4017ae3993e58d1554e5f69bd57a4669a0029",
+        "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
+        "gas": "0x138800000",
+        "gasPrice": "0x5",
+        "hash": "0xab45b5f8b7fc89bcd01dc7b84e90f14286ceafe169245034e0cf456dffee3fe1",
+        "nonce": "0x1",
+        "to": null,
+        "transactionIndex": "0x0",
+        "value": "0x0"
     }
 }
 ```
-
-* parameter description
+* Parameter Description
 ```
 blockHash        : block hash
 blockNumber      : block height
-from             : the deal promoter
-hash             : transaction hash
-input            : the serialized value
-nonce            : number of transactions recorded
-to               : the recipient of the transaction
-transactionIndex : the transaction sequence number in the block
+from             : Transaction promoter
+hash             : Transaction hash
+input            : Serialized value
+nonce            : Number of transactions
+to               : Transaction recipient
+transactionIndex : Transaction number in the block
+txData: Transaction content
+             > from : Customize the transaction type of the transaction originator (same from the outer layer)
+             > to : The transaction recipient of the custom transaction type (same as the outer to)
+             > number: Number of transactions for custom transactions
+             > type : Transaction Type
+             > xxx_type: Other types in custom transaction types
+data: If the transaction is a contract, the data field is the contract content. 
 ```
+### Blocking blocks by block hashing
+* request
+```
+{"jsonrpc":"2.0","method":"brc_getBlockByHash","params":["0x1a7a749eb4d83db06d1797726ba8357afd5d07f962f9631d8623e11389b1052a",true],"id":17}
+```
+
+* Instruction example
+```
+curl -d '{"jsonrpc":"2.0","method":"brc_getBlockByHash","params":["0x1a7a749eb4d83db06d1797726ba8357afd5d07f962f9631d8623e11389b1052a",true],"id":17}' http://10.0.0.41:18545
+```
+
+* Parameter Description
+```
+method : Method name,such as：brc_getBlockByHash
+params : Array structure, parameter list
+         > Array subscript 0: block hash,such as：0x1a7a749eb4d83db06d1797726ba8357afd5d07f962f9631d8623e11389b1052a
+         > Array subscript 1: Specify whether the return parameter contains transaction information. The default is: true
+```
+
+* Return result
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "author": "0x042610e447c94ff0824b7aa89fab123930edc805",
+        "extraData": "0xd68094302e392e302b2b33393431444c696e7578474e55",
+        "gasLimit": "0x7ffffffffffffffffffff",
+        "gasUsed": "0x5f94",
+        "hash": "0xd0b053266ccf7c58c7abab01aa953eebe74da491ce926128395f048f37393a33",
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "miner": "0x042610e447c94ff0824b7aa89fab123930edc805",
+        "number": "0x11",
+        "parentHash": "0xaff4daf0fec72152ff91ba28ff4081c70876c73753e729f2a1ab24273b0f2c38",
+        "receiptsRoot": "0xdb5120eeb1b13c44d0ad6d20560f34c0e0768c97c72d8772b2d2eec542a64e98",
+        "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+        "sign": "0xf0a136d6b1932a88c73a5dab2daa71b7455ef0a928ce8ccadf28443fb17d278247fd1074af3af935a92443b5d2a890a66ed903dfae92c1b2d1669dd7f16f1bc800",
+        "size": "0x49",
+        "stateRoot": "0x18afe55ec84319885d62a5dfac29343b593f5a94e936bf7b3e5be426d58d5020",
+        "timestamp": "0x16c40c31b00",
+        "totalDifficulty": "0x2400",
+        "transactions": [
+            {
+                "baseGas": "0x5f94",
+                "blockHash": "0xd0b053266ccf7c58c7abab01aa953eebe74da491ce926128395f048f37393a33",
+                "blockNumber": "0x11",
+                "data": [
+                    {
+                        "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
+                        "to": "0x042610e447c94ff0824b7aa89fab123930edc804",
+                        "transcation_numbers": "0x989680",
+                        "transcation_type": "0x2",
+                        "type": "0x2"
+                    }
+                ],
+                "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
+                "gas": "0x138800",
+                "gasPrice": "0xd",
+                "hash": "0x64537b4a6f0071d2e1d79cb37d0f83bffd2afd86593e081ff74ab70af4d10dfe",
+                "nonce": "0x0",
+                "r": "0x85b9bb4e7b05c5614c1805503b099449e3c2c8585d25e3bf2dedfdb53977849e",
+                "s": "0x3b576ed14b92ec3834124f3afe538788eca2133dec0ea41581310b9dd9f80f30",
+                "to": "0x00000000000000000000000000000000766f7465",
+                "transactionIndex": "0x0",
+                "v": "0x1",
+                "value": "0x0"
+            }
+        ],
+        "transactionsRoot": "0xefa935b1319d82593467397b36eee59994d2dcd59d99a735fd2bbd352b36fef3",
+        "uncles": []
+    }
+}
+
+```
+Return result
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "author": "0x042610e447c94ff0824b7aa89fab123930edc805",
+        "extraData": "0xd68094302e392e302b2b33393431444c696e7578474e55",
+        "gasLimit": "0x7ffffffffffffffffffff",
+        "gasUsed": "0xece97",
+        "hash": "0x1a7a749eb4d83db06d1797726ba8357afd5d07f962f9631d8623e11389b1052a",
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "miner": "0x042610e447c94ff0824b7aa89fab123930edc805",
+        "number": "0x3b3",
+        "parentHash": "0xcd97d09b49b738a0e1433231a2f4eebf074d301f3abab9d9ccc8dc200f2b40f3",
+        "receiptsRoot": "0x160afc4fc2f0e297ea6b85bdcd39a09925987273711420585c8f59b8c89efce9",
+        "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+        "sign": "0xe12f76025793db343ebfb369bfe9573d498d765dd1037505c079c74adc4056036a8e87083b7acc79553326fee62f3f78a8b6212c06e722ae6a3302c3c9b3580a01",
+        "size": "0x4c",
+        "stateRoot": "0xa2678ad95ca029bb4e84aa5a8021c1daedd275c9bf70a3e2bb44564c3d391f8b",
+        "timestamp": "0x16c41876cd0",
+        "totalDifficulty": "0x76800",
+        "transactions": [
+            {
+                "baseGas": "0x3f50c",
+                "blockHash": "0x1a7a749eb4d83db06d1797726ba8357afd5d07f962f9631d8623e11389b1052a",
+                "blockNumber": "0x3b3",
+                "data": "6080604052604080519081016040528060018152602001600181525060076000820151816000015560
+                208201518160010155505034801561003f57600080fd5b50336000806101000a81548173fffffffffffffffffff
+                fffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff160217905550610cb2
+                8061008f6000396000f30060806040526004361061011d576000357c01000000000000000000000000000000000
+                00000000000000000000000900463ffffffff1680631a0f807f1461012257806321367521146101395780632758
+                be03146101505780633a837603146101825780633b9eac4b146101c35780634e70b1dc146101ee5780635499dcd
+                414610219578063598aaf8c146102305780635e46e5901461025b57806362a709f61461028d57806365b9b43114
+                6102a45780638da5cb5b146102ec5780638fc9f64f14610343578063928607c21461035a57806393af578d14610
+                371578063995e9228146103a0578063b18ba7f9146103ef578063b8dda9c71461043a578063c15bae841461047b
+                578063d81e866e1461050b578063e71b8b9314610522575b600080fd5b34801561012e57600080fd5b506101376
+                105b2565b005b34801561014557600080fd5b5061014e610678565b005b34801561015c57600080fd5b50610165
+                6107b8565b604051808381526020018281526020019250505060405180910390f35b34801561018e57600080fd5
+                b506101ad600480360381019080803590602001909291905050506107ca565b6040518082815260200191505060
+                405180910390f35b3480156101cf57600080fd5b506101d86107e6565b604051808281526020019150506040518
+                0910390f35b3480156101fa57600080fd5b506102036107ec565b60405180828152602001915050604051809103
+                90f35b34801561022557600080fd5b5061022e6107f2565b005b34801561023c57600080fd5b506102456109ac5
+                65b6040518082815260200191505060405180910390f35b34801561026757600080fd5b506102706109c7565b60
+                4051808381526020018281526020019250505060405180910390f35b34801561029957600080fd5b506102a2610
+                9d9565b005b3480156102b057600080fd5b506102cf60048036038101908080359060200190929190505050610a
+                2b565b604051808381526020018281526020019250505060405180910390f35b3480156102f857600080fd5b506
+                10301610a4f565b604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffff
+                ffffffffffffffffffff16815260200191505060405180910390f35b34801561034f57600080fd5b50610358610
+                a74565b005b34801561036657600080fd5b5061036f610a76565b005b34801561037d57600080fd5b5061038661
+                0a78565b604051808215151515815260200191505060405180910390f35b3480156103ac57600080fd5b506103d
+                56004803603810190808035906020019092919080359060200190929190505050610a8b565b6040518082151515
+                15815260200191505060405180910390f35b3480156103fb57600080fd5b5061042460048036038101908080359
+                06020019092919080359060200190929190505050610ab6565b6040518082815260200191505060405180910390
+                f35b34801561044657600080fd5b5061046560048036038101908080359060200190929190505050610ad5565b6
+                040518082815260200191505060405180910390f35b34801561048757600080fd5b50610490610aed565b604051
+                8080602001828103825283818151815260200191508051906020019080838360005b838110156104d0578082015
+                1818401526020810190506104b5565b50505050905090810190601f1680156104fd578082038051600183602003
+                6101000a031916815260200191505b509250505060405180910390f35b34801561051757600080fd5b506105206
+                10b8b565b005b34801561052e57600080fd5b50610537610be8565b604051808060200182810382528381815181
+                5260200191508051906020019080838360005b8381101561057757808201518184015260208101905061055c565
+                b50505050905090810190601f1680156105a45780820380516001836020036101000a031916815260200191505b
+                509250505060405180910390f35b3373ffffffffffffffffffffffffffffffffffffffff1660008090549061010
+                00a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffff
+                ff16141515610676576040517f08c379a0000000000000000000000000000000000000000000000000000000008
+                15260040180806020018281038252600d8152602001807f4974206e6f74206f776e657221000000000000000000
+                0000000000000000000081525060200191505060405180910390fd5b565b3373fffffffffffffffffffffffffff
+                fffffffffffff166000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffff
+                ffffffffffffffffffffffffffffffffff1614151561073c576040517f08c379a00000000000000000000000000
+                0000000000000000000000000000000815260040180806020018281038252600d8152602001807f4974206e6f74
+                206f776e6572210000000000000000000000000000000000000081525060200191505060405180910390fd5b600
+                06001541415156107b6576040517f08c379a0000000000000000000000000000000000000000000000000000000
+                0081526004018080602001828103825260148152602001807f546865206e756d206973206e6f74207a65726f210
+                0000000000000000000000081525060200191505060405180910390fd5b565b6009806000015490806001015490
+                5082565b6000816001600082825401925050819055506001549050919050565b60025481565b60015481565b337
+                3ffffffffffffffffffffffffffffffffffffffff166000809054906101000a900473ffffffffffffffffffffff
+                ffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff161415156108b6576040517f08c37
+                9a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260
+                0d8152602001807f4974206e6f74206f776e6572210000000000000000000000000000000000000081525060200
+                191505060405180910390fd5b6000600154141515610930576040517f08c379a000000000000000000000000000
+                00000000000000000000000000000081526004018080602001828103825260148152602001807f546865206e756
+                d206973206e6f74207a65726f2100000000000000000000000081525060200191505060405180910390fd5b6000
+                6002541415156109aa576040517f08c379a00000000000000000000000000000000000000000000000000000000
+                081526004018080602001828103825260118152602001807f54686520737472206973206e6f7420302100000000
+                000000000000000000000081525060200191505060405180910390fd5b565b60006064600160008282540192505
+                081905550600154905090565b60078060000154908060010154905082565b3373ffffffffffffffffffffffffff
+                ffffffffffffff167f40c49945ba7d793e77baa3ead5e1b9af0cdbb91bf123e31ed75f038ed31ce47a600154604
+                0518082815260200191505060405180910390a2565b600b60205280600052604060002060009150905080600001
+                54908060010154905082565b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1
+                681565b565b565b600560009054906101000a900460ff1681565b600080600183859060020a9004169050600181
+                14610aaa576000610aad565b60015b91505092915050565b6000818302600160008282540192505081905550600
+                154905092915050565b60066020528060005260406000206000915090505481565b600380546001816001161561
+                01000203166002900480601f0160208091040260200160405190810160405280929190818152602001828054600
+                18160011615610100020316600290048015610b835780601f10610b585761010080835404028352916020019161
+                0b83565b820191906000526020600020905b815481529060010190602001808311610b6657829003601f1682019
+                15b505050505081565b3373ffffffffffffffffffffffffffffffffffffffff166000809054906101000a900473
+                ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1614151
+                5610be657600080fd5b565b60048054600181600116156101000203166002900480601f01602080910402602001
+                6040519081016040528092919081815260200182805460018160011615610100020316600290048015610c7e578
+                0601f10610c5357610100808354040283529160200191610c7e565b820191906000526020600020905b81548152
+                9060010190602001808311610c6157829003601f168201915b5050505050815600a165627a7a7230582017b30dd
+                08d7d56aa4c0dc95f4fa895b4017ae3993e58d1554e5f69bd57a4669a0029",
+                "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
+                "gas": "0x138800000",
+                "gasPrice": "0x5",
+                "hash": "0xab45b5f8b7fc89bcd01dc7b84e90f14286ceafe169245034e0cf456dffee3fe1",
+                "nonce": "0x1",
+                "r": "0x1c5349dcdc02225c4c51b88608e396014c0a8362150c6f62cf151fefafa7d4ea",
+                "s": "0x6785a3adda26484f0a86113c7073364e6a6a12fa8e709c953bdd293b855e2e7e",
+                "to": null,
+                "transactionIndex": "0x0",
+                "v": "0x0",
+                "value": "0x0"
+            }
+        ],
+        "transactionsRoot": "0x46307207d660424ae2919d7121b83352cfae8e29973aeddb44e935050632f1a6",
+        "uncles": []
+    }
+}
+
+```
+
+
+* Parameter Description
+
+```
+author           : Block address
+extraData        : extra information
+gasLimit         : Block defined fuel limit
+gasUsed          : The amount of fuel actually used by the block
+hash             : hash
+logsBloom        : Brown filter
+miner            : Miner address
+number           : Block height
+parentHash       : Parent block hash
+receiptsRoot     : Receipt hash
+sha3Uncles       : Uncle block hash
+sign             : Block signature
+size             : block size
+stateRoot        : State hash
+timestamp        : Block timestamp
+totalDifficulty  : Total difficulty of the block
+transactions     : Block contains transactions
+        > baseGas: The fuel value actually consumed by this transaction
+        > blockHash: Block hash of the block in which this transaction is located
+        > blockNum: The block height of the block where this transaction is located
+        > txData: Transaction content
+             > from : Customize the transaction type of the transaction originator (same from the outer layer)
+             > to : The transaction recipient of the custom transaction type (same as the outer to)
+             > number: Number of transactions for custom transactions
+             > type : Transaction Type
+             > xxx_type: Other types in custom transaction types
+        > data: If the transaction is a contract, the data field is the contract content. 
+        > from: Transaction promoter
+        > gas: This transaction is expected to give a given fuel value
+        > gasPrice: The actual fuel unit price of this transaction
+        > hash: The hash value of this transaction
+        > nonce: The number of transactions initiated by the transaction initiator, each time a transaction is initiated nonce+1
+        > v : Transaction signature
+        > r : Transaction signature
+        > s : Transaction signature
+        > to : Transaction recipient
+        > value : The number of transactions, the number of custom transactions is 0
+transactionsRoot : Block transaction total hash
+uncles           : uncle block
+```
+
+### Query a transaction in a specified block
+* request
+```
+{"jsonrpc":"2.0","method":"brc_getTransactionByBlockHashAndIndex","params":["0x1a7a749eb4d83db06d1797726ba8357afd5d07f962f9631d8623e11389b1052a","0"],"id":17}
+
+or
+
+{"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["947","0"],"id":17}
+
+```
+
+* Instruction example
+```
+curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByBlockHashAndIndex","params":["0x1a7a749eb4d83db06d1797726ba8357afd5d07f962f9631d8623e11389b1052a","0"],"id":17}' http://10.0.0.41:18545
+
+or
+
+curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["947","0"],"id":17}' http://10.0.0.41:18545
+```
+
+* Parameter Description
+```
+method : Method name,such as：brc_getTransactionByBlockHashAndIndex  or   brc_getTransactionByBlockNumberAndIndex
+params : Array structure, parameter list
+         > Array subscript 0: block height or block hash,such as： 0x1a7a749eb4d83db06d1797726ba8357afd5d07f962f9631d8623e11389b1052a or 947
+         > Array subscript 1: Make the first few transactions in the block, starting from 0
+```
+
+* Return result
+```json
+{
+    "id": 17,
+    "jsonrpc": "2.0",
+    "result": {
+        "baseGas": "0x5f94",
+        "blockHash": "0xd0b053266ccf7c58c7abab01aa953eebe74da491ce926128395f048f37393a33",
+        "blockNumber": "0x11",
+        "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
+        "gas": "0x138800",
+        "gasPrice": "0xd",
+        "hash": "0x64537b4a6f0071d2e1d79cb37d0f83bffd2afd86593e081ff74ab70af4d10dfe",
+        "input": "0xf2b1f00294042610e447c94ff0824b7aa89fab123930edc80594042610e447c94ff0824b7aa89fab123930edc8040183989680",
+        "nonce": "0x0",
+        "to": "0x00000000000000000000000000000000766f7465",
+        "transactionIndex": "0x0",
+        "txData": [
+            {
+                "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
+                "to": "0x042610e447c94ff0824b7aa89fab123930edc804",
+                "transcation_numbers": "0x989680",
+                "transcation_type": "0x2",
+                "type": "0x2"
+            }
+        ],
+        "value": "0x0"
+    }
+}
+
+```
+
+* Return result
+```
+{
+    "id": 17,
+    "jsonrpc": "2.0",
+    "result": {
+        "baseGas": "0x3f50c",
+        "blockHash": "0x1a7a749eb4d83db06d1797726ba8357afd5d07f962f9631d8623e11389b1052a",
+        "blockNumber": "0x3b3",
+        "data": "6080604052604080519081016040528060018152602001600181525060076000820151816000015560
+                        208201518160010155505034801561003f57600080fd5b50336000806101000a81548173fffffffffffffffffff
+                        fffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff160217905550610cb2
+                        8061008f6000396000f30060806040526004361061011d576000357c01000000000000000000000000000000000
+                        00000000000000000000000900463ffffffff1680631a0f807f1461012257806321367521146101395780632758
+                        be03146101505780633a837603146101825780633b9eac4b146101c35780634e70b1dc146101ee5780635499dcd
+                        414610219578063598aaf8c146102305780635e46e5901461025b57806362a709f61461028d57806365b9b43114
+                        6102a45780638da5cb5b146102ec5780638fc9f64f14610343578063928607c21461035a57806393af578d14610
+                        371578063995e9228146103a0578063b18ba7f9146103ef578063b8dda9c71461043a578063c15bae841461047b
+                        578063d81e866e1461050b578063e71b8b9314610522575b600080fd5b34801561012e57600080fd5b506101376
+                        105b2565b005b34801561014557600080fd5b5061014e610678565b005b34801561015c57600080fd5b50610165
+                        6107b8565b604051808381526020018281526020019250505060405180910390f35b34801561018e57600080fd5
+                        b506101ad600480360381019080803590602001909291905050506107ca565b6040518082815260200191505060
+                        405180910390f35b3480156101cf57600080fd5b506101d86107e6565b604051808281526020019150506040518
+                        0910390f35b3480156101fa57600080fd5b506102036107ec565b60405180828152602001915050604051809103
+                        90f35b34801561022557600080fd5b5061022e6107f2565b005b34801561023c57600080fd5b506102456109ac5
+                        65b6040518082815260200191505060405180910390f35b34801561026757600080fd5b506102706109c7565b60
+                        4051808381526020018281526020019250505060405180910390f35b34801561029957600080fd5b506102a2610
+                        9d9565b005b3480156102b057600080fd5b506102cf60048036038101908080359060200190929190505050610a
+                        2b565b604051808381526020018281526020019250505060405180910390f35b3480156102f857600080fd5b506
+                        10301610a4f565b604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffff
+                        ffffffffffffffffffff16815260200191505060405180910390f35b34801561034f57600080fd5b50610358610
+                        a74565b005b34801561036657600080fd5b5061036f610a76565b005b34801561037d57600080fd5b5061038661
+                        0a78565b604051808215151515815260200191505060405180910390f35b3480156103ac57600080fd5b506103d
+                        56004803603810190808035906020019092919080359060200190929190505050610a8b565b6040518082151515
+                        15815260200191505060405180910390f35b3480156103fb57600080fd5b5061042460048036038101908080359
+                        06020019092919080359060200190929190505050610ab6565b6040518082815260200191505060405180910390
+                        f35b34801561044657600080fd5b5061046560048036038101908080359060200190929190505050610ad5565b6
+                        040518082815260200191505060405180910390f35b34801561048757600080fd5b50610490610aed565b604051
+                        8080602001828103825283818151815260200191508051906020019080838360005b838110156104d0578082015
+                        1818401526020810190506104b5565b50505050905090810190601f1680156104fd578082038051600183602003
+                        6101000a031916815260200191505b509250505060405180910390f35b34801561051757600080fd5b506105206
+                        10b8b565b005b34801561052e57600080fd5b50610537610be8565b604051808060200182810382528381815181
+                        5260200191508051906020019080838360005b8381101561057757808201518184015260208101905061055c565
+                        b50505050905090810190601f1680156105a45780820380516001836020036101000a031916815260200191505b
+                        509250505060405180910390f35b3373ffffffffffffffffffffffffffffffffffffffff1660008090549061010
+                        00a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffff
+                        ff16141515610676576040517f08c379a0000000000000000000000000000000000000000000000000000000008
+                        15260040180806020018281038252600d8152602001807f4974206e6f74206f776e657221000000000000000000
+                        0000000000000000000081525060200191505060405180910390fd5b565b3373fffffffffffffffffffffffffff
+                        fffffffffffff166000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffff
+                        ffffffffffffffffffffffffffffffffff1614151561073c576040517f08c379a00000000000000000000000000
+                        0000000000000000000000000000000815260040180806020018281038252600d8152602001807f4974206e6f74
+                        206f776e6572210000000000000000000000000000000000000081525060200191505060405180910390fd5b600
+                        06001541415156107b6576040517f08c379a0000000000000000000000000000000000000000000000000000000
+                        0081526004018080602001828103825260148152602001807f546865206e756d206973206e6f74207a65726f210
+                        0000000000000000000000081525060200191505060405180910390fd5b565b6009806000015490806001015490
+                        5082565b6000816001600082825401925050819055506001549050919050565b60025481565b60015481565b337
+                        3ffffffffffffffffffffffffffffffffffffffff166000809054906101000a900473ffffffffffffffffffffff
+                        ffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff161415156108b6576040517f08c37
+                        9a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260
+                        0d8152602001807f4974206e6f74206f776e6572210000000000000000000000000000000000000081525060200
+                        191505060405180910390fd5b6000600154141515610930576040517f08c379a000000000000000000000000000
+                        00000000000000000000000000000081526004018080602001828103825260148152602001807f546865206e756
+                        d206973206e6f74207a65726f2100000000000000000000000081525060200191505060405180910390fd5b6000
+                        6002541415156109aa576040517f08c379a00000000000000000000000000000000000000000000000000000000
+                        081526004018080602001828103825260118152602001807f54686520737472206973206e6f7420302100000000
+                        000000000000000000000081525060200191505060405180910390fd5b565b60006064600160008282540192505
+                        081905550600154905090565b60078060000154908060010154905082565b3373ffffffffffffffffffffffffff
+                        ffffffffffffff167f40c49945ba7d793e77baa3ead5e1b9af0cdbb91bf123e31ed75f038ed31ce47a600154604
+                        0518082815260200191505060405180910390a2565b600b60205280600052604060002060009150905080600001
+                        54908060010154905082565b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1
+                        681565b565b565b600560009054906101000a900460ff1681565b600080600183859060020a9004169050600181
+                        14610aaa576000610aad565b60015b91505092915050565b6000818302600160008282540192505081905550600
+                        154905092915050565b60066020528060005260406000206000915090505481565b600380546001816001161561
+                        01000203166002900480601f0160208091040260200160405190810160405280929190818152602001828054600
+                        18160011615610100020316600290048015610b835780601f10610b585761010080835404028352916020019161
+                        0b83565b820191906000526020600020905b815481529060010190602001808311610b6657829003601f1682019
+                        15b505050505081565b3373ffffffffffffffffffffffffffffffffffffffff166000809054906101000a900473
+                        ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1614151
+                        5610be657600080fd5b565b60048054600181600116156101000203166002900480601f01602080910402602001
+                        6040519081016040528092919081815260200182805460018160011615610100020316600290048015610c7e578
+                        0601f10610c5357610100808354040283529160200191610c7e565b820191906000526020600020905b81548152
+                        9060010190602001808311610c6157829003601f168201915b5050505050815600a165627a7a7230582017b30dd
+                        08d7d56aa4c0dc95f4fa895b4017ae3993e58d1554e5f69bd57a4669a0029",
+        "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
+        "gas": "0x138800000",
+        "gasPrice": "0x5",
+        "hash": "0xab45b5f8b7fc89bcd01dc7b84e90f14286ceafe169245034e0cf456dffee3fe1",
+        "nonce": "0x1",
+        "to": null,
+        "transactionIndex": "0x0",
+        "value": "0x0"
+    }
+}
+```
+* Parameter Description
+```
+blockHash        : block hash
+blockNumber      : block height
+from             : Transaction promoter
+hash             : Transaction hash
+input            : Serialized value
+nonce            : Number of transactions
+to               : Transaction recipient
+transactionIndex : Transaction number in the block
+txData: Transaction content
+             > from : Customize the transaction type of the transaction originator (same from the outer layer)
+             > to : The transaction recipient of the custom transaction type (same as the outer to)
+             > number: Number of transactions for custom transactions
+             > type : Transaction Type
+             > xxx_type: Other types in custom transaction types
+data: If the transaction is a contract, the data field is the contract content. 
+```
+
+
 ### deserialize the transaction
 * request
 ```
