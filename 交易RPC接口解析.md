@@ -55,7 +55,7 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 		"gasPrice":"0x1388"
 	}
 ```
-* [可查考代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
+* [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 * params参数说明
 ```
 from     : 投票账户地址(随m_vote_type改变)
@@ -65,9 +65,9 @@ data     : 投票交易数据，数组结构
            > type           : 类型固定为1，表示投票
            > m_from         : 投票账户地址
            > m_to           : 被投票账户地址
-           > m_vote_type    : (1)投票交易类型(1：买票 2:卖票 3：申请成为竞选人 4：撤销成为竞选人 5：投票 6：取消投票)
-                              (2)本例类型为5，如选择1、2、3、4、6则m_from和m_to地址为同一地址
-                              (3)注意：投票操作前需要进行(1:买票操作)；被投票的地址需要进行(3:申请成为竞选人)
+           > m_vote_type    : (1)投票交易类型(1：买票 2:卖票 5：投票 6：取消投票)
+                              (2)本例类型为5，如选择1、2、6则m_from和m_to地址为同一地址
+                              (3)注意：投票操作前需要进行(1:买票操作)；被投票的地址需要成为竞选人
            > m_vote_numbers : 票数
 chainId  : 链ID,必须和链创世chainId相同
 nonce    : nonce值,每次执行后+1
@@ -102,7 +102,7 @@ keys     : from地址的私钥
 	   }
 
 ```
-* [可查考代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
+* [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 
 * params参数说明
 ```
@@ -111,7 +111,7 @@ to       : 固定地址，不能更改
 value    : 默认为0
 data     : 转账交易数据，数组结构
            > type                  : 类型固定为2，表示转账交易
-           > m_from                : 默认为空
+           > m_from                : 发起转账的地址，跟交易发起者地址相同
            > m_to                  : 接受转账的地址
            > m_transcation_type    : 默认为1，表示转账
            > m_transcation_numbers : 转账的数量,默认为16进制
@@ -139,7 +139,7 @@ keys     : from地址的私钥
 
 
 ```
-* [可查考代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
+* [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 * params参数说明
 ```
 from     : 转出账户地址
@@ -175,8 +175,8 @@ keys     : from地址的私钥
 				"m_type":1,
 				"m_token_type":1,
 				"m_buy_type":1,
-				"m_num":"0x1",
-				"m_price":"0x2"
+				"m_num":"0x989680",
+				"m_price":"0x989680"
 			}
 		],
 		"chainId":"1",
@@ -185,7 +185,7 @@ keys     : from地址的私钥
 		"gasPrice":"0x1388"
 	}
 ```
-* [可查考代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
+* [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 * params参数说明
 ```
 from     ：挂单地址
@@ -195,14 +195,14 @@ data     : 挂单详细数据
            > m_from       : 挂单地址
            > m_type       : 买卖类型(1 : 卖，2 : 买)
                             注：当m_type为1时，m_price必须为0
-           > m_token_type : 币种类型(0 : BRC, 1 : cookie)
+           > m_token_type : 币种类型(1 : cookie)
            > m_buy_type   : 价格类型(0 : 市价, 1 : 限价) 
                             注 : (1)当m_buy_type为1时，m_num和m_price不能为0；
                                  (2)当m_buy_type为0时，m_num不为0，m_pirce为0
                                  (3)以市价挂单时(即m_buy_type为0时)，交易池中需要有能将其戳和成功的对应的单，否则，校检不能通过，导致不能挂单
-           > m_num        : 买、卖的数量(即BRC或cookie) 
-           > m_price      : 当m_buy_type为1时，为买、卖每个BRC或cookie的单价
-                            当m_buy_type为0时，为买、卖BRC或者cookie的总价
+           > m_num        : 买、卖的数量(cookie) (数量为8位精度，即1颗Cookie为100000000)
+           > m_price      : 当m_buy_type为1时，为买、卖每个cookie的单价（单价为8位精度，即单价1为100000000）
+                            当m_buy_type为0时，为买、卖cookie的总价（总价为单价乘以数量，发起交易时为10000000000000000）
 value    : 默认为0
 chainId  : 链ID, 必须和链创世chainId相同
 nonce    : nonce值,每次执行后+1
@@ -223,17 +223,17 @@ keys     : 挂单地址私钥
 		"data":[
 			{
 				"type":4,
-		                "m_hash":"0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238"
+		         "m_hash":"0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238"
 			}
 		],
 		"chainId":"1",
-		"nonce":"0x00",
+		"nonce":"0x0",
 		"gas":"0x13880",
 		"gasPrice":"0x1388"
 	}
 
 ```
-* [可查考代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
+* [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 * params参数说明
 ```
 from     ：撤单地址
@@ -252,10 +252,51 @@ keys     : 撤单地址私钥
 
 * 到此前，批量转账、批量挂单、批量撤单的功能正在纳入评估，在以后的开发中会逐步实现这些功能
 
+
+
+## 收益分红领取
+### 关于分红收益(receivingIncome)
+* 请求Json文件(receiving_data.json)
+```json
+	{
+		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+		"to":"0x00000000000000000000000000000000766f7465",
+		"value":"0x0",
+		"data":[
+			{
+				"type":8,
+				"m_incomeType":1
+				"m_from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+			}
+		],
+		"chainId":"1",
+		"nonce":"0x0",
+		"gas":"0x13880",
+		"gasPrice":"0x1388"
+	}
+```
+* [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
+* params参数说明
+```
+from     : 投票账户地址(随m_vote_type改变)
+to       : 固定地址，不能更改
+value    : 默认为0
+data     : 投票交易数据，数组结构
+           > type           : 类型固定为1，表示投票
+           > m_from         : 投票账户地址
+           > m_incomeType   : 收益类型（1、区块打包手续费分红领取 2、撮合系统手续费分红领取） 
+chainId  : 链ID,必须和链创世chainId相同
+nonce    : nonce值,每次执行后+1
+gas      : 为交易执行提供的 gas 整数
+gasPrice : 用于每一个支付 gas 的 gasPrice 整数
+keys        
+
+```
+
 ## 投票交易、转账交易、挂单交易、撤单交易执行指令及查询
 ### 投票交易
 * 执行指令示例：
-> 根据实际情况分别执行：(1：买票 2:卖票 3：申请成为竞选人 4：撤销成为竞选人 5：投票 6：取消投票)
+> 根据实际情况分别执行：(1：买票 2:卖票 5：投票 6：取消投票)
 > 指令示例：
 ```
 ./cmdWallet -j ./vote_data.json -s 10.0.6.122:33050
@@ -307,28 +348,6 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d1428
 }
 ```
 > "ballot":"0x9",表示票数为9，卖出1票
-
-#### 若执行3：申请成为候选人(申请地址为：0xe523e7c59a0725afd08bc9751c89eed6f8e16dec)
-* 查询示例
-```
-curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["-1"]}' 10.0.6.122:33050
-```
-* 查询结果
-```
-{
-    "id":9,
-    "jsonrpc":"2.0",
-    "result":
-    {
-        "electors":[
-        {
-            "address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
-            "vote_num":"0x0"
-        }]
-    }
-}
-```
-> electors为数组结构，显示成为候选人的地址，本例0xe523e7c59a0725afd08bc9751c89eed6f8e16dec申请成功成为候选人，如果有其它地址申请成功成为候选人，则都会包含在electors中
 
 #### 若执行5：投票5票
 * 查询指令示例
@@ -414,14 +433,6 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["0xe523e7c5
 }
 ```
 > 此时地址：0xe523e7c59a0725afd08bc9751c89eed6f8e16dec的得票数为4票："poll":"0x4"，表明投票人撤销了1张投票
-
-
-#### 若执行4：撤销成为候选人(0xe523e7c59a0725afd08bc9751c89eed6f8e16dec)
-* 查询指令示例
-```
-curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["-1"]}' 10.0.6.122:33050
-```
-> 可得electors中不存在地址0xe523e7c59a0725afd08bc9751c89eed6f8e16dec
 
 
 ### 转账交易
@@ -522,6 +533,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
     }
 }
 ```
+
 > 地址：0xe523e7c59a0725afd08bc9751c89eed6f8e16dec的BRC数量为"BRC":"0x1f711def073e8fffff",减少1BRC,
 
 > 地址：0x042610e447c94ff0824b7aa89fab123930edc805的BRC数量为"BRC":"0x1f711def073e900001",增加1BRC,
@@ -538,6 +550,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
 ### 关于投票交易、转账交易、挂单交易、撤单交易的data数据如何封装和序列化
 * 可参考如下代码
 > wallet.cpp
+
 ```
 bytes packed_operation_data(const std::vector<std::shared_ptr<operation>> &op) {
     if (!op.size()) {
@@ -583,7 +596,9 @@ enum op_type : uint8_t
     pendingOrder = 3,
     cancelPendingOrder = 4,
     deployContract =5,
-    executeContract =6
+    executeContract =6,
+    changeMiner = 7,
+    receivingincome = 8
 };
 struct operation
 {
@@ -717,5 +732,19 @@ struct cancelPendingorder_operation : public operation
 };
 }
 
+struct receivingincome_operation : public operation
+{
+    uint8_t m_type;
+    uint8_t m_receivingType;   //1.Receive block fee redemption  2.Receive a matching system fee
+    Address m_from;
+    receivingincome_operation(){}
+    receivingincome_operation(op_type _type, uint8_t _receivingType, Address _from) : m_type(_type), m_receivingType(_receivingType),m_from(_from)
+    {}
+
+    OPERATION_UNSERIALIZE(receivingincome_operation, (m_type)(m_receivingType)(m_from))
+
+    OPERATION_SERIALIZE((m_type)(m_receivingType)(m_from))
+
+};
 
 ```

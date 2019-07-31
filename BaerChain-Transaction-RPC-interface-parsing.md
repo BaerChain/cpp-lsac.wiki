@@ -65,8 +65,8 @@ data     : poll transaction data, array structure
            > m_from         : voting account address
            > m_to           : the address of the account being voted on
            > m_vote_type    : (1) type of voting transaction: 
-                                  (1: buy tickets  2: sell tickets  3: apply to be a candidate  4: revoke to be a candidate  5: vote  6: cancel to vote)
-                              (2) this example is of type 5. If 1, 2, 3, 4, and 6 are selected, the address m_from and m_to are the same address
+                                  (1: buy tickets  2: sell tickets 5: vote  6: cancel to vote)
+                              (2) this example is of type 5. If 1, 2 and 6 are selected, the address m_from and m_to are the same address
                               (3) note : you need to buy tickets before voting => (1: buy tickets);
                                          the voting address needs to be a candidate before it can be voted on => (3: apply to be a candidate)
            > m_vote_numbers : The number of votes
@@ -169,8 +169,8 @@ keys     : the private key of the from address
 				"m_type":1,
 				"m_token_type":1,
 				"m_buy_type":1,
-				"m_num":"0x1",
-				"m_price":"0x2"
+				"m_num":"0x989680",
+				"m_price":"0x989680"
 			}
 		],
 		"chainId":"1",
@@ -191,17 +191,16 @@ data     : Detailed data of pending orders
            > m_from       : the address of pending order transaction
            > m_type       : buy and sell type (1: sell, 2: buy)
                             note : when m_type is 1, m_price must be 0
-           > m_token_type : currency type (0: BRC, 1: cookie)
+           > m_token_type : currency type (1: cookie)
            > m_buy_type   : price type (0: market price, 1: limited price)
                             note : (1)when m_buy_type is 1,m_num and m_price cannot be 0
                                    (2)when m_buy_type is 0,m_num is not 0,m_pirce is 0
                                    (3)When placing orders at the market price(that is, when m_buy_type is 0), 
                                       there should be corresponding orders in the trading pool that can be stamped and succeed.
                                       Otherwise, the check cannot be passed and the order cannot be placed
-           > m_num        : the number of items to buy or sell (BRC or cookie)
-           > m_price      : when m_buy_type is 1, the unit price for each BRC or cookie purchased or sold
-                            when m_buy_type is 0, is the total price of the buy and sell BRC or cookie
-value    : defaults to 0
+           > m_num        : The number of purchases and sales (cookies) (the number is 8-digit precision, that is, 1 cookie is 100000000)
+           > m_price      : When m_buy_type is 1, the unit price for buying and selling each cookie (the unit price is 8-bit precision, that is, the unit price is 100000000)
+                            When m_buy_type is 0, it is the total price of buying and selling cookies (the total price is the unit price multiplied by the quantity, when the transaction is initiated, it is 10000000000000000)
 chainId  : chain's id, consistent with genesis chainId
 nonce    : nonce value, +1 after each execution
 gas      : gas integer for transaction execution
@@ -309,29 +308,6 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d1428
 ```
 > "ballot":"0x9" signifies that a ballot is 9 and one ballot is sold
 
-#### If execution 3: apply to be a candidate (application address is: 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec)
-* query instruction
-```
-curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["-1"]}' 10.0.6.122:33050
-```
-* query results
-```
-{
-    "id":9,
-    "jsonrpc":"2.0",
-    "result":{
-        "electors":[{
-            "address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
-            "vote_num":"0x0"
-         }]
-    }
-}
-```
-> Electors for array structure, shown as the address of the candidate, 
-
-> this example 0 xe523e7c59a0725afd08bc9751c89eed6f8e16dec the nominee application is successful, are shown here, 
-
-> if you have other address the nominee application is successful, will be displayed again one by one
 
 #### If execute 5: vote 5 votes
 * query instruction
@@ -562,7 +538,9 @@ enum op_type : uint8_t
     pendingOrder = 3,
     cancelPendingOrder = 4,
     deployContract =5,
-    executeContract =6
+    executeContract =6,
+    changeMiner = 7,
+    receivingincome = 8
 };
 struct operation
 {
@@ -694,6 +672,22 @@ struct cancelPendingorder_operation : public operation
 
     OPERATION_SERIALIZE((m_type)(m_cancelType)(m_hash))
 };
+
+struct receivingincome_operation : public operation
+{
+    uint8_t m_type;
+    uint8_t m_receivingType;   //1.Receive block fee redemption  2.Receive a matching system fee
+    Address m_from;
+    receivingincome_operation(){}
+    receivingincome_operation(op_type _type, uint8_t _receivingType, Address _from) : m_type(_type), m_receivingType(_receivingType),m_from(_from)
+    {}
+
+    OPERATION_UNSERIALIZE(receivingincome_operation, (m_type)(m_receivingType)(m_from))
+
+    OPERATION_SERIALIZE((m_type)(m_receivingType)(m_from))
+
+};
+
 }
 
 ```
