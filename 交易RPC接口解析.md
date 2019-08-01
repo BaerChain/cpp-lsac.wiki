@@ -319,6 +319,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d1428
         "FBalance":"0x0",
         "balance":"0x17fcfd266d36eb35c4cdc0",
         "ballot":"0xa",
+		"cookieinsummury": "0x0",
         "nonce":"0x1",
         "poll":"0x0",
         "vote":null
@@ -341,6 +342,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d1428
         "FBalance":"0x0",
         "balance":"0x17fcfd266d36eb2e899b80",
         "ballot":"0x9",
+		"cookieinsummury": "0x0",
         "nonce":"0x2",
         "poll":"0x0",
         "vote":null
