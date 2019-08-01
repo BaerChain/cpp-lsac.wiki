@@ -1,12 +1,12 @@
 ### Get account information
 * request：
 ```
-{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params：["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}
+{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params：["0xffe917db507e44e0a050227708f6af7ecf21790c","-1"]}
 ```
 
 * example
 ```
-curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","-1"]}' http://10.0.0.41:18545
 ```
 
 * submit parameters
@@ -14,39 +14,43 @@ curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917d
 method : method name, such as brc_getBalance
 params : array structure, parameter list
          > array index 0 : account address, such as: 0 xffe917db507e44e0a050227708f6af7ecf21790c
-         > array index 1 : Get the latest account balance (default: latest)
+         > array index 1 : Get the account balance of the latest block (default: -1)
 ```
 
 * results
 ```
 {
-    "id": 17,
-    "jsonrpc": "2.0",
-    "result": {
-        "Address": "0x042610e447c94ff0824b7aa89fab123930edc805",
-        "BRC": "0x3e8",
-        "FBRC": "0x0",
-        "FBalance": "0x0",
-        "balance": "0x56bc75e2d63100000",
-        "ballot": "0x0",
-        "nonce": "0x0",
-        "poll": "0x0",
-        "vote": null
-      }
+	"id": 9,
+	"jsonrpc": "2.0",
+	"result": {
+		"Address": "0xe79fead329b69540142fabd881099c04424cc49f",
+		"BRC": "0x95ed2e302a973e3ce0a1f00",
+		"FBRC": "0x0",
+		"FBalance": "0x0",
+		"balance": "0x95ed2e302a973e3d9ef0024",
+		"ballot": "0x0",
+		"cookieinsummury": "0x0",
+		"last_block_created": {
+			"time": "0x0"
+		},
+		"nonce": "0x3",
+		"poll": "0x0",
+		"vote": null
+	}
 }
 ```
 * parameter description
 ```
-Address     : account Address, such as: 0 x042610e447c94ff0824b7aa89fab123930edc805
-BRC         : number of linked COINS owned by the account address
-FBRC        : number of blockchain COINS whose account address is frozen
-FBalance    : the number of fuel COINS whose account address has been frozen
-balance     : the number of fuel coinsowned by the account address
-ballot      : number of votes in a ballot from an account address
-poll        : if the address is a campaign address, it is the number of votes cast for that account by another account
-nonce       : the number of times the transaction sender is recorded
-vote        : record the number of times a transaction was sent
-BlockReward : when this account is a block address, the amount of money paid per block is recorded
+Address     		: account Address, such as: 0 x042610e447c94ff0824b7aa89fab123930edc805
+BRC         		: number of linked COINS owned by the account address
+FBRC        		: number of blockchain COINS whose account address is frozen
+FBalance    		: the number of fuel COINS whose account address has been frozen
+balance     		: the number of fuel coinsowned by the account address
+ballot      		: number of votes in a ballot from an account address
+cookieinsummury		: block profit
+poll        		: if the address is a campaign address, it is the number of votes cast for that account by another account
+nonce       		: the number of times the transaction sender is recorded
+vote        		: record the number of times a transaction was sent
 ```
 
 ### Get block height
@@ -123,7 +127,7 @@ params : Array structure, parameter list
                 "baseGas": "0x5f94",
                 "blockHash": "0xd0b053266ccf7c58c7abab01aa953eebe74da491ce926128395f048f37393a33",
                 "blockNumber": "0x11",
-                "data": [
+                "txData": [
                     {
                         "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
                         "to": "0x042610e447c94ff0824b7aa89fab123930edc804",
@@ -336,7 +340,7 @@ params : Array structure, parameter list
          > Array subscript 0: transaction hash, the default is only one parameter
 ```
 
-* Return result
+* Return result 1
 ```json
 {
     "id": 17,
@@ -349,7 +353,6 @@ params : Array structure, parameter list
         "gas": "0x138800",
         "gasPrice": "0xd",
         "hash": "0x64537b4a6f0071d2e1d79cb37d0f83bffd2afd86593e081ff74ab70af4d10dfe",
-        "input": "0xf2b1f00294042610e447c94ff0824b7aa89fab123930edc80594042610e447c94ff0824b7aa89fab123930edc8040183989680",
         "nonce": "0x0",
         "to": "0x00000000000000000000000000000000766f7465",
         "transactionIndex": "0x0",
@@ -368,7 +371,7 @@ params : Array structure, parameter list
 
 ```
 
-* Return result
+* Return result 2
 ```
 {
     "id": 17,
@@ -469,7 +472,6 @@ blockHash        : block hash
 blockNumber      : block height
 from             : Transaction promoter
 hash             : Transaction hash
-input            : Serialized value
 nonce            : Number of transactions
 to               : Transaction recipient
 transactionIndex : Transaction number in the block
@@ -500,7 +502,7 @@ params : Array structure, parameter list
          > Array subscript 1: Specify whether the return parameter contains transaction information. The default is: true
 ```
 
-* Return result
+* Return result 1
 ```
 {
     "id": 1,
@@ -555,7 +557,7 @@ params : Array structure, parameter list
 }
 
 ```
-Return result
+* Return result 2
 ```
 {
     "id": 1,
@@ -763,7 +765,6 @@ params : Array structure, parameter list
         "gas": "0x138800",
         "gasPrice": "0xd",
         "hash": "0x64537b4a6f0071d2e1d79cb37d0f83bffd2afd86593e081ff74ab70af4d10dfe",
-        "input": "0xf2b1f00294042610e447c94ff0824b7aa89fab123930edc80594042610e447c94ff0824b7aa89fab123930edc8040183989680",
         "nonce": "0x0",
         "to": "0x00000000000000000000000000000000766f7465",
         "transactionIndex": "0x0",
@@ -883,7 +884,6 @@ blockHash        : block hash
 blockNumber      : block height
 from             : Transaction promoter
 hash             : Transaction hash
-input            : Serialized value
 nonce            : Number of transactions
 to               : Transaction recipient
 transactionIndex : Transaction number in the block
