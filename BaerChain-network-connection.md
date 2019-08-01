@@ -8,7 +8,7 @@
 > (2) config.json  deploy the private key of your own outbound account
 
 #### 2、start cmd：
-* ./brcd --config config.json --accountJson accountJson.json -d ../data/data --db-path ../data/db -v 2 --listen 30040 --http_port 8081 --mining 1 --address 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec --node-key 4tAUjwA4guRhYArjiJ9JVf7QTmNLjinc3UfChccJF6tC
+* ./brcd --config ./gensis.json --accountJson ./config.json -d ./data --db-path ./db -v 2 --log-channels  warn error --listen 36575 --http_port 8119 -n 10.0.5.40:8119/pushData  -a d15c70cb560cea42995c9f52858778aa8b08c1c1 -m on
 
 * Description：
 ```
@@ -17,50 +17,13 @@
 -v          : Log level after startup
 --listen    : For the port of the chain data transmission, the following node connection is the port used
 --http_port : For the port used by the rpc interface, send a command to the node through this port
---mining    : Whether to start the block, 1 means start, 0 means not start
---address   : Is the address of the self-blocking account, if the currently configured node does not need to be blocked
---node-key  : chain's nodeId private_key，If there is no write, the last nodeId started is used, and if there is no write, the chain randomly generates the nodeId 
---mining    : [may not write] 
---address   : [may not write]
---node-key  : [may not write]
+-n			: Server IP and port,
+-a   		: Address of Block Account，
+-m		  	: Start-up block.
 ```
-#### 3、get own NoedID
-* instruction
-> curl -d '{"jsonrpc":"2.0","id":19,"method":"admin_nodeInfo","params":[]}' http://10.0.0.41:8081
-* result 
- ```
-{
-    "id":19,
-    "jsonrpc":"2.0",
-    "result":{
-        "enode":"enode://242150460fb354a98a107fc9c8c08e6376bfdf8880474df52b6676f8e36b0c52ae5a8f1e15e4985cccd14880ba119fccc9ceda37ad58699e980e2ae968305dfd@0.0.0.0:0",
-        "id":"242150460fb354a98a107fc9c8c08e6376bfdf8880474df52b6676f8e36b0c52ae5a8f1e15e4985cccd14880ba119fccc9ceda37ad58699e980e2ae968305dfd",
-        "ip":"0.0.0.0",
-        "listenAddr":"0.0.0.0:0",
-        "name":"brcd/0.9.0/Linux/GNU7.3.0/Debug",
-        "ports":{
-            "discovery":0,
-            "listener":0
-        },
-        "protocols":{
-            "brc":{}
-        }
-    }
-}
-```
-* Description：
-> (1) What needs to be changed is ip address and rpc port，Change to your own node
 
-> (2) The "enode" field in the returned data is the node id of the requested address.
-
-> (3) Note: when the IP addresses in the enode field are all 0, the IP address that is all 0 should be changed to the IP address that can be accessed by the other party when it needs to be connected by other nodes.
- 
-#### 4、connect other node
-* curl -d '{"jsonrpc":"2.0","id":9,"method":"admin_addPeer","params":["enode://242150460fb354a98a107fc9c8c08e6376bfdf8880474df52b6676f8e36b0c52ae5a8f1e15e4985cccd14880ba119fccc9ceda37ad58699e980e2ae968305dfd@10.0.0.41:30031"]}' http://10.0.0.41:18122
- 
-> Description：Need to change the params to the node id that needs to be connected, and then change the ip address and port behind http to the ip of its own node and the port of its own rpc.  
-
-genesis.json
+#### 3、genesis.json and config.json
+* genesis.json
 ```json
 {
   "sealEngine":"SHDpos",
@@ -128,7 +91,7 @@ genesis.json
 }
 
 ```
-config.json
+* config.json
 ```json
 {
   "private_key":[
