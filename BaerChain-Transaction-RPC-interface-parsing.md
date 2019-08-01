@@ -255,7 +255,7 @@ keys     : cancels the private key of the pending order address
 
 > is implemented according to the actual situation: 
 
-> (1) buy tickets; (2) sell tickets; (3) apply to become a candidate; (4) cancel the candidacy; (5) vote; (6) cancel the vote.
+> (1) buy tickets; (2) sell tickets; (5) vote; (6) cancel the vote.
 
 * instruction example:
 ```
@@ -279,6 +279,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d1428
         "FBalance":"0x0",
         "balance":"0x17fcfd266d36eb35c4cdc0",
         "ballot":"0xa",
+		"cookieinsummury": "0x0",
         "nonce":"0x1",
         "poll":"0x0",
         "vote":null
@@ -300,6 +301,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d1428
         "arrears":"0x0",
         "balance":"0x17fcfd266d36eb2e899b80",
         "ballot":"0x9",
+		"cookieinsummury": "0x0",
         "nonce":"0x2",
         "poll":"0x0",
         "vote":null
@@ -356,6 +358,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["0xe523e7c5
         "FBalance":"0x0",
         "balance":"0x17fcfd266d36eb35c4cdc0",
         "ballot":"0x0",
+		"cookieinsummury": "0x0",
         "nonce":"0x1",
         "poll":"0x5","
          vote":null
@@ -382,6 +385,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["0xe523e7c5
         "FBalance":"0x0",
         "balance":"0x17fcfd266d36eb35c4cdc0",
         "ballot":"0x0",
+		"cookieinsummury": "0x0",
         "nonce":"0x1",
         "poll":"0x4",
         "vote":null
@@ -417,6 +421,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
         "FBalance":"0x0",
         "balance":"0xa4d88ddd94000",
         "ballot":"0x0",
+		"cookieinsummury": "0x0",
         "nonce":"0x0",
         "poll":"0x0",
         "vote":null
@@ -454,6 +459,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
         "arrears":"0x0",
         "balance":"0xa4d88d6ffb5c0",
         "ballot":"0x0",
+		"cookieinsummury": "0x0",
         "nonce":"0x1",
         "poll":"0x0",
         "vote":null
@@ -471,6 +477,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
         "FBalance":"0x0",
         "balance":"0xa4d88ddd94000",
         "ballot":"0x0",
+		"cookieinsummury": "0x0",
         "nonce":"0x0",
         "poll":"0x0",
         "vote":null
