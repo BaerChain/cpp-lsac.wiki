@@ -1,12 +1,12 @@
 ### 获取账户信息
 * 请求：
 ```
-{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params：["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}
+{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params：["0xffe917db507e44e0a050227708f6af7ecf21790c","-1"]}
 ```
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","-1"]}' http://10.0.0.41:18545
 ```
 
 * 参数说明
@@ -14,39 +14,43 @@ curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917d
 method : 方法名,如：brc_getBalance
 params : 数组结构，参数列表
          > 数组下标0 : 账户地址，如：0xffe917db507e44e0a050227708f6af7ecf21790c
-         > 数组下标1 : 获取最新的账户余额（默认为：latest）
+         > 数组下标1 : 获取最新区块的账户余额（默认为：-1）
 ```
 * 返回结果
 ```
 {
-    "id": 17,
-    "jsonrpc": "2.0",
-    "result": {
-        "Address": "0x042610e447c94ff0824b7aa89fab123930edc805",
-        "BRC": "0x3e8",
-        "FBRC": "0x0",
-        "FBalance": "0x0",
-        "balance": "0x56bc75e2d63100000",
-        "ballot": "0x0",
-        "nonce": "0x0",
-        "poll": "0x0",
-        "vote": null
-      }
+	"id": 9,
+	"jsonrpc": "2.0",
+	"result": {
+		"Address": "0xe79fead329b69540142fabd881099c04424cc49f",
+		"BRC": "0x95ed2e302a973e3ce0a1f00",
+		"FBRC": "0x0",
+		"FBalance": "0x0",
+		"balance": "0x95ed2e302a973e3d9ef0024",
+		"ballot": "0x0",
+		"cookieinsummury": "0x0",
+		"last_block_created": {
+			"time": "0x0"
+		},
+		"nonce": "0x3",
+		"poll": "0x0",
+		"vote": null
+	}
 }
 ```
 
 * 参数说明
 ```
-Address     : 账户地址，如：0x042610e447c94ff0824b7aa89fab123930edc805
-BRC         : 账户地址拥有的链币数量
-FBRC        : 账户地址被冻结的链币数量
-FBalance    : 账户地址被冻结的燃料币数量
-balance     : 账户地址拥有的燃料币数量
-ballot      : 账户地址可投出的票数
-poll        : 地址如果是竞选地址，则是其他账户投给该账户的票数
-nonce       : 记录交易发送者的次数
-vote        : 记录交易发送者的次数
-BlockReward : 该账户为出块地址时，记录每次出块所收到的手续费
+Address     		: 账户地址，如：0x042610e447c94ff0824b7aa89fab123930edc805
+BRC         		: 账户地址拥有的链币数量
+FBRC        		: 账户地址被冻结的链币数量
+FBalance    		: 账户地址被冻结的燃料币数量
+balance     		: 账户地址拥有的燃料币数量
+ballot      		: 账户地址可投出的票数
+cookieinsummury		: 出块收益
+poll        		: 地址如果是竞选地址，则是其他账户投给该账户的票数
+nonce       		: 记录交易发送者的次数
+vote        		: 记录交易发送者的次数
 ```
 
 ### 获取区块高度
@@ -123,7 +127,7 @@ params : 数组结构，参数列表
                 "baseGas": "0x5f94",
                 "blockHash": "0xd0b053266ccf7c58c7abab01aa953eebe74da491ce926128395f048f37393a33",
                 "blockNumber": "0x11",
-                "data": [
+                "txData": [
                     {
                         "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
                         "to": "0x042610e447c94ff0824b7aa89fab123930edc804",
@@ -349,7 +353,6 @@ params : 数组结构，参数列表
         "gas": "0x138800",
         "gasPrice": "0xd",
         "hash": "0x64537b4a6f0071d2e1d79cb37d0f83bffd2afd86593e081ff74ab70af4d10dfe",
-        "input": "0xf2b1f00294042610e447c94ff0824b7aa89fab123930edc80594042610e447c94ff0824b7aa89fab123930edc8040183989680",
         "nonce": "0x0",
         "to": "0x00000000000000000000000000000000766f7465",
         "transactionIndex": "0x0",
@@ -469,7 +472,6 @@ blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
 hash             : 交易哈希
-input            : 序列化后的值
 nonce            : 交易记录数
 to               : 交易接收人
 transactionIndex : 区块中的交易序号
@@ -763,7 +765,6 @@ params : 数组结构，参数列表
         "gas": "0x138800",
         "gasPrice": "0xd",
         "hash": "0x64537b4a6f0071d2e1d79cb37d0f83bffd2afd86593e081ff74ab70af4d10dfe",
-        "input": "0xf2b1f00294042610e447c94ff0824b7aa89fab123930edc80594042610e447c94ff0824b7aa89fab123930edc8040183989680",
         "nonce": "0x0",
         "to": "0x00000000000000000000000000000000766f7465",
         "transactionIndex": "0x0",
@@ -883,7 +884,6 @@ blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
 hash             : 交易哈希
-input            : 序列化后的值
 nonce            : 交易记录数
 to               : 交易接收人
 transactionIndex : 区块中的交易序号
@@ -894,90 +894,6 @@ txData: 交易内容
              > type : 交易类型
              > xxx_type: 自定义交易类型中的其他类型
 data: 如果此笔交易是合约,那么data字段为合约内容 
-```
-
-### 反序列化交易
-* 请求
-```
-{"jsonrpc":"2.0","method":"brc_inspectTransaction","params":["0xf8958083013880830138809400000000000000000000000000000000766f7465821388b0efaeed0294042610e447c94ff0824b7aa89fab123930edc80594482e491c48d6f6138b181318faa191f71054d0b501011ca0e3505213f8ee07b32de96c883eb0409cd2f3b189ebd956e1c1c1a87085040adaa0710a5bce4733c1b2064e8617108b32e70c0b129ce807084673814789952c6998"],"id":1}
-```
-
-* 指令示例
-```
-curl -d '{"jsonrpc":"2.0","method":"brc_inspectTransaction","params":["0xf8958083013880830138809400000000000000000000000000000000766f7465821388b0efaeed0294042610e447c94ff0824b7aa89fab123930edc80594482e491c48d6f6138b181318faa191f71054d0b501011ca0e3505213f8ee07b32de96c883eb0409cd2f3b189ebd956e1c1c1a87085040adaa0710a5bce4733c1b2064e8617108b32e70c0b129ce807084673814789952c6998"],"id":1}' http://10.0.0.41:18545
-```
-
-* 参数说明
-```
-method : 方法名, 如：brc_inspectTransaction 
-params : 数组结构，参数列表,默认1个元素
-         > 数组下标0 : 交易序列化过后的数据
-```
-
-* 返回结果
-```
-{
-    "id": 1,
-    "jsonrpc": "2.0",
-    "result": {
-        "data": "0xefaeed0294042610e447c94ff0824b7aa89fab123930edc80594482e491c48d6f6138b181318faa191f71054d0b50101",
-        "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
-        "gas": "0x13880",
-        "gasPrice": "0x13880",
-        "hash": "0x81b1330f20e04485a5a0a313533e6fbdf39f1cdb8284d2f19a577bf18b2edaa6",
-        "nonce": "0x0",
-        "r": "0xe3505213f8ee07b32de96c883eb0409cd2f3b189ebd956e1c1c1a87085040ada",
-        "s": "0x710a5bce4733c1b2064e8617108b32e70c0b129ce807084673814789952c6998",
-        "sighash": "0x9a53fa00b03af83b727e1d42f2e3b23782d7354cf1aa3a4e218f215d29127df3",
-        "to": "0x00000000000000000000000000000000766f7465",
-        "v": "0x1",
-        "value": "0x1388"
-    }
-}
-```
-
-* 参数说明
-```
-data    : data字段,序列化后的数据
-from    : 交易发起人地址
-hash    : 交易哈希
-nonce   : 交易记录数
-r       : 交易签名数据
-s       : 交易签名数据
-sighash : 交易签名数据
-v       : 交易签名数据
-to      : 交易接收人地址
-```
-
-### 交易接口
-* 请求
-```
-{"jsonrpc":"2.0","method":"brc_sendRawTransaction","params":["0xf8958083013880830138809400000000000000000000000000000000766f7465821388b0efaeed0294042610e447c94ff0824b7aa89fab123930edc80594482e491c48d6f6138b181318faa191f71054d0b501011ca0e3505213f8ee07b32de96c883eb0409cd2f3b189ebd956e1c1c1a87085040adaa0710a5bce4733c1b2064e8617108b32e70c0b129ce807084673814789952c6998"],"id":1}
-```
-
-* 指令示例
-```
-curl -d '{"jsonrpc":"2.0","method":"brc_sendRawTransaction","params":["0xf8958083013880830138809400000000000000000000000000000000766f7465821388b0efaeed0294042610e447c94ff0824b7aa89fab123930edc80594482e491c48d6f6138b181318faa191f71054d0b501011ca0e3505213f8ee07b32de96c883eb0409cd2f3b189ebd956e1c1c1a87085040adaa0710a5bce4733c1b2064e8617108b32e70c0b129ce807084673814789952c6998"],"id":1}' http://10.0.0.41:18545
-```
-
-* 参数说明
-```
-method : 方法说明，如："brc_sendRawTransaction" 
-params : 数组结构，参数列表 ，默认为1个元素
-         > 数组下标0，交易序列化过后的数据
-```
-
-* 返回结果
-```
-{
-    "id": 1,
-    "jsonrpc": "2.0",
-    "result": "0x81b1330f20e04485a5a0a313533e6fbdf39f1cdb8284d2f19a577bf18b2edaa6"
-}
-```
-* 参数说明
-```
-result : 返回的交易哈希
 ```
 
 ### 获取交易凭证
