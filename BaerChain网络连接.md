@@ -9,7 +9,7 @@
 > (2) config.json 配置的是自己出块账户的私钥,节点id  
 
 #### 2、一般启动命令：
-* ./brcd --config config.json --accountJson accountJson.json -d ../data/data --db-path ../data/db -v 2 --listen 30040 --http_port 8081 --mining 1 --address 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec --node-key 4tAUjwA4guRhYArjiJ9JVf7QTmNLjinc3UfChccJF6tC
+* ./brcd --config ./gensis.json --accountJson ./config.json -d ./data --db-path ./db -v 2 --log-channels  warn error --listen 36575 --http_port 8119 -n 10.0.5.40:8119/pushData  -a d15c70cb560cea42995c9f52858778aa8b08c1c1 -m on
 * 说明
 ```
 -d          : 后面的路径为链信息的保存位置，
@@ -17,58 +17,19 @@
 -v          : 为启动后的日志等级，
 --listen    : 为链数据传输的端口，后面的节点连接就是使用的这个端口，
 --http_port : 为rpc接口使用的端口，发送命令给节点就是通过这个端口，
---mining    : 为是否启动出块，1表示启动，0表示不启动，
---address   : 是自己出块账户的地址，如果当前配置的节点不需要出块，
---node-key  : 链nodeId 私钥，如果不写则使用上次启动的nodeId，如果没有则链随机生成nodeId 
---mining    : [可以不写] 
---address   : [可以不写]
---node-key  : [可以不写] 
-```
-#### 3、获取自己的节点ID
-* 指令
-> curl -d '{"jsonrpc":"2.0","id":19,"method":"admin_nodeInfo","params":[]}' http://10.0.0.41:8081  
-* 结果
-```
-{
-    "id":19,
-    "jsonrpc":"2.0",
-    "result":{
-        "enode":"enode://242150460fb354a98a107fc9c8c08e6376bfdf8880474df52b6676f8e36b0c52ae5a8f1e15e4985cccd14880ba119fccc9ceda37ad58699e980e2ae968305dfd@0.0.0.0:0",
-        "id":"242150460fb354a98a107fc9c8c08e6376bfdf8880474df52b6676f8e36b0c52ae5a8f1e15e4985cccd14880ba119fccc9ceda37ad58699e980e2ae968305dfd",
-        "ip":"0.0.0.0",
-        "listenAddr":"0.0.0.0:0",
-        "name":"brcd/0.9.0/Linux/GNU7.3.0/Debug",
-        "ports":{
-            "discovery":0,
-            "listener":0
-        },
-        "protocols":{
-            "brc":{}
-        }
-    }
-}
-```
-* 说明
-> (1) 需要改动的就是ip地址和rpc端口，换成自己节点的。
-
-> (2) 收到返回的数据里”enode”字段就是请求地址的节点id。
-
-> (3) 注意：enode字段中的ip地址全为0时，需要被其他节点连接时，要把全为0的ip地址，改成对方可以访问的ip地址。
-
-#### 4、连接其它的节点
-
-> curl -d '{"jsonrpc":"2.0","id":9,"method":"admin_addPeer","params":["enode://242150460fb354a98a107fc9c8c08e6376bfdf8880474df52b6676f8e36b0c52ae5a8f1e15e4985cccd14880ba119fccc9ceda37ad58699e980e2ae968305dfd@10.0.0.41:30031"]}' http://10.0.0.41:18122
-
-> 说明：需要把params里改成需要连接的节点id，然后把http后面的ip地址和端口，改成自己节点的ip和自己rpc的端口。  
-
-genesis.json
+-n			: 服务器ip和端口,
+-a   		: 是自己出块账户的地址，如果当前配置的节点不需要出块，
+-m		    : 为是否启动出块.
+``` 
+#### 3、genesis.json 和 config.json
+* genesis.json
 ```json
 {
   "sealEngine":"SHDpos",
   "params": {
     "accountStartNonce": "0x00",
     "networkID": "0x0",
-    "chainID": "0x0",
+    "chainID": "0x1",
     "maximumExtraDataSize": "0x20",
     "tieBreakingGas": false,
     "minGasLimit": "0x1388",
@@ -78,7 +39,7 @@ genesis.json
     "dposVarlitorInterval":1000,
     "dposBlockInterval": 1000
   },
-  "genesis": {
+  "genesis":{
     "nonce": "0x0000000000000042",
     "difficulty": "0x200",
     "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -92,44 +53,49 @@ genesis.json
   "accounts":{
     "000000000067656e657369735661726c69746f72":{
         "genesisVarlitor": [
-            "042610e447c94ff0824b7aa89fab123930edc805",
-            "e523e7c59a0725afd08bc9751c89eed6f8e16dec"
+            "e79fead329b69540142fabd881099c04424cc49f",
+            "db1874c67cf3628690c795f0553e0e2904b02ffd",
+            "c3eb4d16a99e0a04de3242729a759a45809d2628",
+            "02b3d7c2f9f53f5bbcb3794da5282566f5632b46",
+            "d15c70cb560cea42995c9f52858778aa8b08c1c1",
+            "880bb80005873e49e7a6bb126d3c74315688fd36"
             ]
     },
     "0000000067656e6573697343616e646964617465":{
-        "genesisVarlitor": [
-        ]
+        "genesisVarlitor": []
     },
-    "00000000000000000000000000000000766f7465":{
+    "0x000000000000000000000042616572436861696e":{
         "currency":{
                 "cookies": "0",
                 "fcookie": "2900000000000000",
                 "brc": "2900000000000000"
         }
     },
-    "042610e447c94ff0824b7aa89fab123930edc805":{
+    "e79fead329b69540142fabd881099c04424cc49f":{
         "currency":{
                 "cookies": "2900000000000000",
-                "brc": "580000000000000000000"
+                "brc": "2900000000000000"
         }
     },
-    "e523e7c59a0725afd08bc9751c89eed6f8e16dec":{
+    "db1874c67cf3628690c795f0553e0e2904b02ffd":{
         "currency":{
                 "cookies": "2900000000000000",
-                "brc": "580000000000000000000"
+                "brc": "29000000000000000000"
         }
     },
-    "6e8c3d142894db1e06a026497f6b506c49069908":{
+    "c3eb4d16a99e0a04de3242729a759a45809d2628":{
         "currency":{
                 "cookies": "2900000000000000",
-                "brc": "580000000000000000000"
+                "brc": "29000000000000000000"
         }
     }
 }
 }
 
+
+
 ```
-config.json
+* config.json
 ```json
 {
   "private_key":[
@@ -142,6 +108,10 @@ config.json
     {
         "node_id":"9fb8c2fb7441cae64a2e23e2590e79c931d7b32c647fa4c13d76a3362442d5607854d17e19d900b3cb3a3f50a79ea3119846e7569131cb415b14c6b7d2c3ba1a",
         "host":"10.0.0.41:37400"
+    },
+    {
+        "node_id":"d2880492d135f19bf3d92fb5dd081b13e62646783ed460e7cc327e44fe036dcf04cd6e8132e9e6d90c3110356a403a281ae6c2368f976244d7f3b30ae857ed6a",
+        "host":"10.0.5.228:30001"
     }
   ]
 }
@@ -177,3 +147,4 @@ config.json
                          0000000067656e6573697343616e646964617465这个地址下的genesisVarlitor里存的是备用出块用的地址
 "currency"             : 需要配置的币种。（brc:链币， cookies：燃料币，fcookie：冻结的燃料币数量）
 ```
+
