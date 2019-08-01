@@ -29,9 +29,6 @@ params : 数组结构，参数列表
 		"balance": "0x95ed2e302a973e3d9ef0024",
 		"ballot": "0x0",
 		"cookieinsummury": "0x0",
-		"last_block_created": {
-			"time": "0x0"
-		},
 		"nonce": "0x3",
 		"poll": "0x0",
 		"vote": null
