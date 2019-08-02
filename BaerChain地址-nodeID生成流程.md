@@ -34,7 +34,7 @@ public-key : cd4846e7f5ab2d29e85e033f89cb7000a49bd223ca9fd5df5ef7c162740a7cb1336
 
 * [另行生成私钥方法](https://baike.baidu.com/item/%E6%A4%AD%E5%9C%86%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95/10305582?fr=aladdin)
 
-###指定nodeID流程
+### 指定nodeID流程
 * 在生成地址流程中得到新的私钥和对应公钥
 ```
 private-key: CbnNDpHaahsG6MTGVu4vud5paNsQF58jHGqoxP2f8gEy

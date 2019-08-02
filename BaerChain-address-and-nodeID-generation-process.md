@@ -32,7 +32,7 @@ public-key : cd4846e7f5ab2d29e85e033f89cb7000a49bd223ca9fd5df5ef7c162740a7cb1336
 * The above process generates address and private key methods for reference only, and can be generated separately. Please ensure that the private key is not leaked.
 
 * [Generate a private key method separately](https://en.wikipedia.org/wiki/Elliptic-curve_cryptography)
-###Specify the nodeID flow
+### Specify the nodeID flow
 * Getting new private key and corresponding public key in the process of generating address
 ```
 private-key: CbnNDpHaahsG6MTGVu4vud5paNsQF58jHGqoxP2f8gEy
