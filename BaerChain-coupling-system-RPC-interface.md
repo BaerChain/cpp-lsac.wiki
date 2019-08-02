@@ -191,8 +191,8 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrderForAdd
 method : method name, as brc_getSuccessPendingOrder
 params : array structure, parameter list
          > Array index 0 : The address to query
-         > array index 1 : Time to start the query
-         > Array index 2 : The world of ending queries (must be longer than the time of starting queries)
+         > array index 1 : Time to start the query(Need to be decima)
+         > Array index 2 : The world of ending queries (must be longer than the time of starting queries, need to be decima)
          > Array index 3 : Number of successfully matched transactions queried (Max. 50)
          > array index 4 : block height,-1 is the latest
 ```

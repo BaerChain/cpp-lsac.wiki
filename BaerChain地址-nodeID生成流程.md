@@ -4,14 +4,14 @@
 * 编译brcd
 * 配置genesis.json创世文件
 * 执行程序
->  ./brcd --config /Users/friday/Documents/txt/master/genesis.json -d ./data/data --db-path ./data/db
+>  ./brcd --config ./gensis.json -d ./data --db-path ./db
 
 * 等待程序执行，会有日志输出，具体如下：
 
 > Node ID: enode://fa9ac6d54f551fe390b457cf123f97fcaa179d78265f035af8e73dcdbd6f1860f78b52b87281411e4cdaba140591a5b11956faf7d2cf7341528069374f8a4e41@0.0.0.0:0 listenPort:30041
 
 * 其中  
-> fa9ac6d54f551fe390b457cf123f97fcaa179d78265f035af8e73dcdbd6f1860f78b52b87281411e4cdaba140591a5b11956faf7d2cf7341528069374f8a4e41为NodeID
+> fa9ac6d54f551fe390b457cf123f97fcaa179d78265f035af8e73dcdbd6f1860f78b52b87281411e4cdaba140591a5b11956faf7d2cf7341528069374f8a4e41 为NodeID
 
 
 ### 生成地址流程

@@ -201,8 +201,8 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrderForAdd
 method : [必填]，方法名，如：brc_getSuccessPendingOrderForAddr
 params : [必填]，参数例表，数组结构
 		 > 数组下标0 : 要查询的地址
-		 > 数组下标1 : 开始查询的时间
-		 > 数组下标2 : 结束查询的世间(必须大于开始查询的时间)
+		 > 数组下标1 : 开始查询的时间(需要为十进制)
+		 > 数组下标2 : 结束查询的世间(必须大于开始查询的时间,时间需要为十进制)
 		 > 数组下标3 : 查询的撮合成功的交易数量(最大不能超过50条)
 		 > 数组下标4 : 区块高度，-1表示最新 
 ```
