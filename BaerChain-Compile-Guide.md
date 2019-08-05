@@ -5,39 +5,13 @@
 *   BaerChain requires CMake support and requires cmake3.10 and above
 *   BaerChain requires environment version OS ubuntu18.04, linux version 3.10 or higher
 
-### Compile command
-*	git clone https://github.com/BaerChain/cpp-lsac.git
-*   cd cpp-lsac
-*   mkdir build
-*   cd build
-*   cmake ..
-*   make brcd
+
 
 
 ### Dependence
-#####   Boost 1.65.1 
-
-    apt-get install libboost1.65-all-dev
-
-#####	openssl
-
-	apt-get install libssl-dev
-	
-#####	snappy
-
-	apt-get install libsnappy-dev
-#####   LevelDB
-
-    apt-get install libleveldb-dev
-
-#####	gmp
-	
-	apt-get install libgmp-dev
-	
-#####	scrypt
-	
-	apt-get install libscrypt-dev
-	
+```
+apt-get install -y cmake libboost1.65-all-dev libssl-dev libsnappy-dev libleveldb-dev libgmp-dev libscrypt-dev libjsoncpp-dev libargtable2-dev libcurl4-openssl-dev libhiredis-dev doxygen libmicrohttpd-dev libgflags-dev
+```
 
 #####   Jsonrpccpp 1.1
 
@@ -51,15 +25,6 @@ cd build
 cmake .. && make
 sudo make install
 sudo ldconfig
-```
-*	Dependence
-```
-apt-get install libjsoncpp-dev
-apt-get install libargtable2-dev
-apt-get install libcurl4-openssl-dev
-apt-get install libhiredis-dev
-apt-get install doxygen
-apt-get install libmicrohttpd-dev
 ```
 
 #####   Rocksdb
@@ -76,9 +41,13 @@ cp librocksdb.* /usr/local/lib/
 cd ..
 cp -r include/rocksdb /usr/local/include/
 ```
-*	Dependence
-```
-apt-get install libgflags-dev
-```
+
+### Compile command
+*	git clone https://github.com/BaerChain/cpp-lsac.git
+*   cd cpp-lsac
+*   mkdir build
+*   cd build
+*   cmake ..
+*   make brcd
 
 
