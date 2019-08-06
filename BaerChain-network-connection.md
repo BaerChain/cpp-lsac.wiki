@@ -207,3 +207,8 @@ Optional:
                          The genesisVarlitor under the address 0000000067656e6573697343616e646964617465 is the address for the spare block
 
 "currency"             : set currency.(brc:Chain currency，cookies：Fuel coin，fcookie：Frozen fuel coin)
+```
+#### remarks
+```
+genesis.json file has the highest priority, such as: even if the chainID is set in the code, the chainID of the genesis.json file configuration is still prevailing
+```

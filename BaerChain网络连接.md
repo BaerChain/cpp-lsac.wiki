@@ -206,4 +206,8 @@ Optional:
                          0000000067656e6573697343616e646964617465这个地址下的genesisVarlitor里存的是备用出块用的地址
 "currency"             : 需要配置的币种。（brc:链币， cookies：燃料币，fcookie：冻结的燃料币数量）
 ```
+#### 备注
+```
+创世文件genesis.json的优先级最高,如:即使在代码中设置了chainID,仍然以genesis.json文件配置的chainID,为准
+```
 
