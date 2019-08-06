@@ -198,9 +198,9 @@ data     : Detailed data of pending orders
                                    (3)When placing orders at the market price(that is, when m_buy_type is 0), 
                                       there should be corresponding orders in the trading pool that can be stamped and succeed.
                                       Otherwise, the check cannot be passed and the order cannot be placed
-           > m_num        : The number of purchases and sales (cookies) (the number is 8-digit precision, that is, 1 cookie is 100000000)
-           > m_price      : When m_buy_type is 1, the unit price for buying and selling each cookie (the unit price is 8-bit precision, that is, the unit price is 100000000)
-                            When m_buy_type is 0, it is the total price of buying and selling cookies (the total price is the unit price multiplied by the quantity, when the transaction is initiated, it is 10000000000000000)
+           > m_num        : The number of purchases and sales (cookies) (the number is 8-digit precision, that is, 1 cookie is 100000000;The minimum value of incoming is 10000, which means 0.0001 Cookies; At this point, it is stipulated that the value of m_num must end with four zeros.)
+           > m_price      : When m_buy_type is 1, the unit price for buying and selling each cookie (the unit price is 8-bit precision, that is, the unit price is 100000000;The minimum importable value is 10000, representing 0.0001 of the unit price;At this point, it is specified that the value of m_price must end with four zeros.)
+                            When m_buy_type is 0, it is the total price of buying and selling cookies (the total price is the unit price multiplied by the quantity, when the transaction is initiated, it is 10000000000000000;At this point, it is specified that the value of m_price must end with eight zeros.)
 chainId  : chain's id, consistent with genesis chainId
 nonce    : nonce value, +1 after each execution
 gas      : gas integer for transaction execution
