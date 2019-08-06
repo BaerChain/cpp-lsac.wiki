@@ -1,7 +1,7 @@
 # 更换见证人
    
 ##### 步骤 1.编译项目，在编译目录wallet/update_miner下，找到update_miner可执行程序。 查看帮助。
-###### ./updateminer -h 
+###### ./ updateMiner -h 
 ```
 command line :
   -h [ --help ]            show help message.
@@ -23,7 +23,7 @@ command line :
 * --sign-tx             各个见证人签名完成后，生成交易。
 
 ##### 步骤 2.需要更换的见证人发起请求，生成部分数据。
-###### ./updateminer --from 0x79c13ce532c5e9833b97a72579fcf4f3fb1336b3 --to 0x79c13ce532c5e9833b97a72579fcf4f3fb1336b3 --blockNumber 10 --privateKey DNwHZMx2QHLPfAwrzn5fhbzjagT1skUiKiAbFYiuCir9 --write-file ./change_miner.json
+###### ./ updateMiner --from 0x79c13ce532c5e9833b97a72579fcf4f3fb1336b3 --to 0x79c13ce532c5e9833b97a72579fcf4f3fb1336b3 --blockNumber 10 --privateKey DNwHZMx2QHLPfAwrzn5fhbzjagT1skUiKiAbFYiuCir9 --write-file ./change_miner.json
 ```$xslt
 {
 	"blockNumber" : 10,
@@ -41,7 +41,7 @@ command line :
 * to                    更换后的地址
 
 ##### 步骤 3.把上面change_miner.json发送给其他见证人。其他见证人收到数据，确认发起人的签名是否正确，并签名。生成以下数据。
-###### ./updateminer --txJson ./change_miner.json --privateKey keys --write-file ./change_miner.json
+###### ./ updateMiner --txJson ./change_miner.json --privateKey keys --write-file ./change_miner.json
 ```$xslt
 {
 	"blockNumber" : 10,
@@ -95,7 +95,7 @@ command line :
 
 ##### 步骤 6.发起交易，生成交易数据。
 
-###### ./updateMiner --sign-tx ./change_miner.json --privateKey DNwHZMx2QHLPfAwrzn5fhbzjagT1skUiKiAbFYiuCir9
+###### ./ updateMiner --sign-tx ./change_miner.json --privateKey DNwHZMx2QHLPfAwrzn5fhbzjagT1skUiKiAbFYiuCir9
 ```$xslt
 result: 
 {

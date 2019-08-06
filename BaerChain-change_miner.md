@@ -1,7 +1,7 @@
 # change miner
    
 ##### step 1.build project，In the build directory wallet/update_miner, found update_miner Executable program.
-###### ./updateminer -h 
+###### ./ updateMiner -h 
 ```
 command line :
   -h [ --help ]            show help message.
@@ -16,7 +16,7 @@ command line :
 ```
 
 ##### step 2.The witness who needs to be replaced initiates a request to generate partial data.
-###### ./updateminer --from 0x79c13ce532c5e9833b97a72579fcf4f3fb1336b3 --to 0x79c13ce532c5e9833b97a72579fcf4f3fb1336b3 --blockNumber 10 --privateKey DNwHZMx2QHLPfAwrzn5fhbzjagT1skUiKiAbFYiuCir9 --write-file ./change_miner.json
+###### ./ updateMiner --from 0x79c13ce532c5e9833b97a72579fcf4f3fb1336b3 --to 0x79c13ce532c5e9833b97a72579fcf4f3fb1336b3 --blockNumber 10 --privateKey DNwHZMx2QHLPfAwrzn5fhbzjagT1skUiKiAbFYiuCir9 --write-file ./change_miner.json
 ```$xslt
 {
 	"blockNumber" : 10,
@@ -34,7 +34,7 @@ command line :
 * to                    Replaced address.
 
 ##### step 3.Send change_miner.json above to other witnesses. Other witnesses receive data confirming that the sponsor's signature is correct and signed. Generate the following data.
-###### ./updateminer --txJson ./change_miner.json --privateKey keys --write-file ./change_miner.json
+###### ./ updateMiner --txJson ./change_miner.json --privateKey keys --write-file ./change_miner.json
 ```$xslt
 {
 	"blockNumber" : 10,
@@ -88,7 +88,7 @@ command line :
 
 ##### step 6.Initiate a transaction to generate transaction data.
 
-###### ./updateMiner --sign-tx ./change_miner.json --privateKey DNwHZMx2QHLPfAwrzn5fhbzjagT1skUiKiAbFYiuCir9
+###### ./ updateMiner --sign-tx ./change_miner.json --privateKey DNwHZMx2QHLPfAwrzn5fhbzjagT1skUiKiAbFYiuCir9
 ```$xslt
 result: 
 {
