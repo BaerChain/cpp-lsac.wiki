@@ -936,7 +936,7 @@ params : 数组结构，参数列表，默认为1个元素
 blockHash         : 交易所在块的哈希
 blockNumber       : 交易所在块的编号
 contractAddress   : 部署合约时为合约地址；否则为随机值
-cumulativeGasUsed ：区块累计gas消耗
+cumulativeGasUsed : 区块累计gas消耗
 from              : 交易发送方地址
 logs              : 本次交易生成的日志对象数组
 logsBloom         : bloom过滤器，轻客户端用来快速提取相关日志
@@ -947,7 +947,7 @@ transactionHash   : 交易哈希
 transactionIndex  : 交易在块内的索引序号
 ```
  
-### 新建用户
+### 获取链ID
 * 请求
 ```
 {"jsonrpc":"2.0","id":20,"method":"brc_chainId","params":[]}

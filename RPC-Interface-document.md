@@ -1052,7 +1052,7 @@ transactionHash  : transactionHash
 transactionIndex : the index number of a transaction within a block
 ```
 
-### Creating Users
+### Get the chain ID
 * request
 ```
 {"jsonrpc":"2.0","id":20,"method":"brc_chainId","params":[]}
