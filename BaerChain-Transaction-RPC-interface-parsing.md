@@ -51,7 +51,7 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 		"chainId":"1",
 		"nonce":"0x0",
 		"gas":"0x13880",
-		"gasPrice":"0x1388"
+		"gasPrice":"0x5"
 	}
 
 ```
@@ -99,7 +99,7 @@ keys     : the private key of the from address
 		"chainId":"1",
 		"nonce":"0x0",
 		"gas":"0x13880",
-		"gasPrice":"0x1388"
+		"gasPrice":"0x5"
 	}
 
 ```
@@ -122,7 +122,8 @@ gas      : gas integer for transaction execution
 gasPrice : the gasPrice integer used for each gas payment
 keys     : the private key of the from address
 ```
-
+> Note : When to fills in other addresses and data is not empty, the default to is the contract address to be invoked, and it is generally forbidden to transfer from value (value if it has value) to to value.
+> 		 If value has a value, data also has data in it. Transfer is based on data transfer
 #### 2. request the Json file (transfer2_data.json)
 ```json
 
@@ -134,7 +135,7 @@ keys     : the private key of the from address
 		"chainId":"1",
 		"nonce":"0x1",
 		"gas":"0x13880",
-		"gasPrice":"0x1388"
+		"gasPrice":"0x5"
 	}
 
 ```
@@ -152,7 +153,6 @@ gasPrice : the gasPrice integer used for each gas payment
 keys     : the private key of the from address
 ```
 
-> Note: when to fills in other addresses, and data is not empty, default to is the contract address of the call, and the value of value(if there is value) is transferred from to into to, generally such operation is prohibited
 
 ### About the exchange
 #### Pending transaction, request Json file (pending_data.json)
@@ -176,7 +176,7 @@ keys     : the private key of the from address
 		"chainId":"1",
 		"nonce":"0x00",
 		"gas":"0x13880",
-		"gasPrice":"0x1388"
+		"gasPrice":"0x5"
 	}
 
 ```
@@ -225,7 +225,7 @@ keys     : private key of pending single address
 		"chainId":"1",
 		"nonce":"0x00",
 		"gas":"0x13880",
-		"gasPrice":"0x1388"
+		"gasPrice":"0x5"
 	}
 
 ```

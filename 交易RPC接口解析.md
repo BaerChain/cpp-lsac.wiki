@@ -39,7 +39,7 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 		"to":"0x00000000000000000000000000000000766f7465",
-		"value":"0x1388",
+		"value":"0",
 		"data":[
 			{
 				"type":1,
@@ -52,7 +52,7 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 		"chainId":"1",
 		"nonce":"0x0",
 		"gas":"0x13880",
-		"gasPrice":"0x1388"
+		"gasPrice":"0x5"
 	}
 ```
 * [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
@@ -89,7 +89,7 @@ keys     : from地址的私钥
 		"data":[
 			{
 				"type":2,
-				"m_from":"",
+				"m_from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 				"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
 				"m_transcation_type":1,
 				"m_transcation_numbers":"0x1"
@@ -98,7 +98,7 @@ keys     : from地址的私钥
 		"chainId":"1",
 		"nonce":"0x0",
 		"gas":"0x13880",
-		"gasPrice":"0x1388"
+		"gasPrice":"0x5"
 	   }
 
 ```
@@ -122,6 +122,9 @@ gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : from地址的私钥 
 ```
 > 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
+>      如果value有数值,data里面也有数据,转账则以data数据的转账为准
+	   
+	 
 
 #### 方式2：请求Json文件(transfer2_data.json)
 ```json
@@ -134,7 +137,7 @@ keys     : from地址的私钥
 		"chainId":"1",
 		"nonce":"0x1",
 		"gas":"0x13880",
-		"gasPrice":"0x1388"
+		"gasPrice":"0x5"
 	}
 
 
@@ -182,7 +185,7 @@ keys     : from地址的私钥
 		"chainId":"1",
 		"nonce":"0x00",
 		"gas":"0x13880",
-		"gasPrice":"0x1388"
+		"gasPrice":"0x5"
 	}
 ```
 * [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
@@ -229,7 +232,7 @@ keys     : 挂单地址私钥
 		"chainId":"1",
 		"nonce":"0x0",
 		"gas":"0x13880",
-		"gasPrice":"0x1388"
+		"gasPrice":"0x5"
 	}
 
 ```
@@ -272,7 +275,7 @@ keys     : 撤单地址私钥
 		"chainId":"1",
 		"nonce":"0x0",
 		"gas":"0x13880",
-		"gasPrice":"0x1388"
+		"gasPrice":"0x5"
 	}
 ```
 * [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
