@@ -17,7 +17,7 @@ params : array structure, parameter list
          > array index 1 : Get the account balance of the latest block (default: -1)
 ```
 
-* results
+* results 1
 ```
 {
 	"id": 9,
@@ -36,6 +36,31 @@ params : array structure, parameter list
 	}
 }
 ```
+* results 2
+```
+{
+	"id": 22,
+	"jsonrpc": "2.0",
+	"result": {
+		"Address": "0xe79fead329b69540142fabd881099c04424cc49f",
+		"BRC": "0xa0ddd70e38900",
+		"FBRC": "0x0",
+		"FBalance": "0x0",
+		"balance": "0xa4d88dd7129ac",
+		"ballot": "0x1869e",
+		"cookieinsummury": "0x681654",
+		"nonce": "0x18",
+		"poll": "0x1",
+		"vote": [{
+			"Address": "0xe79fead329b69540142fabd881099c04424cc49f",
+			"vote_num": "0x1"
+		}, {
+			"Address": "0xdb1874c67cf3628690c795f0553e0e2904b02ffd",
+			"vote_num": "0x2"
+		}]
+	}
+}
+
 * parameter description
 ```
 Address     		: account Address, such as: 0 x042610e447c94ff0824b7aa89fab123930edc805
@@ -47,7 +72,11 @@ ballot      		: number of votes in a ballot from an account address
 cookieinsummury		: block profit
 poll        		: if the address is a campaign address, it is the number of votes cast for that account by another account
 nonce       		: the number of times the transaction sender is recorded
-vote        		: record the number of times a transaction was sent
+vote        		: voteing situation
+			> for null to say no vote
+			> Where data is available, which addresses are recorded for voting
+				> Address	: record the address of the voted person
+				> vote_num  : Number of votes recorded for the voter
 ```
 
 ### Get block height

@@ -16,7 +16,7 @@ params : 数组结构，参数列表
          > 数组下标0 : 账户地址，如：0xffe917db507e44e0a050227708f6af7ecf21790c
          > 数组下标1 : 获取最新区块的账户余额（默认为：-1）
 ```
-* 返回结果
+* 返回结果1
 ```
 {
 	"id": 9,
@@ -35,6 +35,31 @@ params : 数组结构，参数列表
 	}
 }
 ```
+* 返回结果2
+```
+{
+	"id": 22,
+	"jsonrpc": "2.0",
+	"result": {
+		"Address": "0xe79fead329b69540142fabd881099c04424cc49f",
+		"BRC": "0xa0ddd70e38900",
+		"FBRC": "0x0",
+		"FBalance": "0x0",
+		"balance": "0xa4d88dd7129ac",
+		"ballot": "0x1869e",
+		"cookieinsummury": "0x681654",
+		"nonce": "0x18",
+		"poll": "0x1",
+		"vote": [{
+			"Address": "0xe79fead329b69540142fabd881099c04424cc49f",
+			"vote_num": "0x1"
+		}, {
+			"Address": "0xdb1874c67cf3628690c795f0553e0e2904b02ffd",
+			"vote_num": "0x2"
+		}]
+	}
+}
+```
 
 * 参数说明
 ```
@@ -47,7 +72,11 @@ ballot      		: 账户地址可投出的票数
 cookieinsummury		: 出块收益
 poll        		: 地址如果是竞选地址，则是其他账户投给该账户的票数
 nonce       		: 记录交易发送者的次数
-vote        		: 记录交易发送者的次数
+vote        		: 投票情况
+			> 为null表示没有被投票
+			> 有数据,则记录给哪些地址投了票
+				> Address	: 记录被投票者地址
+				> vote_num  : 记录给被投票者投的票数
 ```
 
 ### 获取区块高度
