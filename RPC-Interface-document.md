@@ -524,7 +524,8 @@ uncles           : uncle block
 > Note: Data is the binary file of the contract at this time, that is, the input data of the deployment contract.
 
 
-* 6: 如果是执行合约
+* 6: If the contract is executed
+
 ```
 {
 	"id": 17,
