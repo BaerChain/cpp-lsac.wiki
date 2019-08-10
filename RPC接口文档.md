@@ -564,18 +564,18 @@ params : 数组结构，参数列表
 
 * 参数说明
 ```
-baseGas			 : gas基础数量
+baseGas		: gas基础数量
 blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
-gas				 : gas传入数量
-gasPrice		 : 单价
+gas			: gas传入数量
+gasPrice		: 单价
 hash             : 交易哈希
 nonce            : 交易记录数
 to               : 交易接收人
 transactionIndex : 区块中的交易序号
-data			 : 如果此笔交易是合约,那么data字段为合约内容;若为空则为上述方式的一种转账交易
-txData			 : 各交易的实际内容
+data			: 如果此笔交易是合约,那么data字段为合约内容;若为空则为上述方式的一种转账交易
+txData			: 各交易的实际内容
 ```
 ### 通过区块哈希查询区块
 * 请求
