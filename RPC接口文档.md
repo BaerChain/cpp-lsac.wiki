@@ -23,10 +23,10 @@ params : 数组结构，参数列表
 	"jsonrpc": "2.0",
 	"result": {
 		"Address": "0xe79fead329b69540142fabd881099c04424cc49f",
-		"BRC": "0x95ed2e302a973e3ce0a1f00",
+		"BRC": "0xa4d88ddd94000",
 		"FBRC": "0x0",
 		"FBalance": "0x0",
-		"balance": "0x95ed2e302a973e3d9ef0024",
+		"balance": "0xa4d88ddafb848",
 		"ballot": "0x0",
 		"cookieinsummury": "0x0",
 		"nonce": "0x3",
@@ -97,7 +97,7 @@ params : 数组结构，参数列表
          > 数组下标1：指定返回参数是否包含交易信息，默认为：true
 ```
 
-* 返回结果
+* 返回结果1 (本案例为该块有一个转账交易,其他交易以实际为准)
 ```
 {
     "id": 1,
@@ -152,7 +152,7 @@ params : 数组结构，参数列表
 }
 
 ```
-返回结果2
+* 返回结果2 (本案例为该块部署了一个合约,其他交易以实际为准)
 ```
 {
     "id": 1,
@@ -295,26 +295,26 @@ stateRoot        : 状态哈希
 timestamp        : 区块时间戳
 totalDifficulty  : 区块总难度
 transactions     : 区块包含交易
-        > baseGas: 此交易实际消耗的燃料值
-        > blockHash: 此交易所在区块的区块哈希
-        > blockNum: 此交易所在区块的区块高度
-        > txData: 交易内容
-             > from : 自定义交易类型的交易发起人（同外层的from）
-             > to : 自定义交易类型的交易接收人（同外层的to）
-             > number: 自定义交易的交易数量
-             > type : 交易类型
-             > xxx_type: 自定义交易类型中的其他类型
-        > data: 如果此笔交易是合约,那么data字段为合约内容 
-        > from: 交易发起人
-        > gas: 此交易预期给定的燃料值
-        > gasPrice: 此交易实际燃料单价
-        > hash: 此交易的hash值
-        > nonce: 交易发起人的交易数量,每次发起一笔交易nonce+1
-        > v : 交易签名
-        > r : 交易签名
-        > s : 交易签名
-        > to : 交易接收人
-        > value : 交易数量,自定义交易时数量为0
+        > baseGas	: 此交易实际消耗的燃料值
+        > blockHash : 此交易所在区块的区块哈希
+        > blockNum  : 此交易所在区块的区块高度
+        > txData    : 交易内容(本例为转账交易,其他交易以实际为准)
+             > from 	: 自定义交易类型的交易发起人（同外层的from）
+             > to 		: 自定义交易类型的交易接收人（同外层的to）
+             > number	: 自定义交易的交易数量
+             > type 	: 交易类型
+             > xxx_type : 自定义交易类型中的其他类型
+        > data		: 如果此笔交易是合约,那么data字段为合约内容 
+        > from		: 交易发起人
+        > gas		: 此交易预期给定的燃料值
+        > gasPrice	: 此交易实际燃料单价
+        > hash		: 此交易的hash值
+        > nonce		: 交易发起人的交易数量,每次发起一笔交易nonce+1
+        > v 		: 交易签名
+        > r 		: 交易签名
+        > s 		: 交易签名
+        > to 		: 交易接收人
+        > value 	: 交易数量,自定义交易时数量为0
 transactionsRoot : 区块交易总哈希
 uncles           : 区块叔块
 ```
@@ -596,7 +596,7 @@ params : 数组结构，参数列表
          > 数组下标1：指定返回参数是否包含交易信息，默认为：true
 ```
 
-* 返回结果
+* 返回结果1 (本例为转账交易,其他交易以实际返回为准)
 ```
 {
     "id": 1,
@@ -651,7 +651,7 @@ params : 数组结构，参数列表
 }
 
 ```
-返回结果2
+* 返回结果2 (本例为部署合约,其他交易以实际返回为准)
 ```
 {
     "id": 1,
@@ -794,26 +794,26 @@ stateRoot        : 状态哈希
 timestamp        : 区块时间戳
 totalDifficulty  : 区块总难度
 transactions     : 区块包含交易
-        > baseGas: 此交易实际消耗的燃料值
-        > blockHash: 此交易所在区块的区块哈希
-        > blockNum: 此交易所在区块的区块高度
-        > txData: 交易内容
-             > from : 自定义交易类型的交易发起人（同外层的from）
-             > to : 自定义交易类型的交易接收人（同外层的to）
-             > number: 自定义交易的交易数量
-             > type : 交易类型
-             > xxx_type: 自定义交易类型中的其他类型
-        > data: 如果此笔交易是合约,那么data字段为合约内容 
-        > from: 交易发起人
-        > gas: 此交易预期给定的燃料值
-        > gasPrice: 此交易实际燃料单价
-        > hash: 此交易的hash值
-        > nonce: 交易发起人的交易数量,每次发起一笔交易nonce+1
-        > v : 交易签名
-        > r : 交易签名
-        > s : 交易签名
-        > to : 交易接收人
-        > value : 交易数量,自定义交易时数量为0
+        > baseGas   : 此交易实际消耗的燃料值
+        > blockHash : 此交易所在区块的区块哈希
+        > blockNum  : 此交易所在区块的区块高度
+        > txData    : 交易内容
+             > from     : 自定义交易类型的交易发起人（同外层的from）
+             > to       : 自定义交易类型的交易接收人（同外层的to）
+             > number   : 自定义交易的交易数量
+             > type     : 交易类型
+             > xxx_type : 自定义交易类型中的其他类型
+        > data      : 如果此笔交易是合约,那么data字段为合约内容 
+        > from      : 交易发起人
+        > gas       : 此交易预期给定的燃料值
+        > gasPrice  : 此交易实际燃料单价
+        > hash      : 此交易的hash值
+        > nonce     : 交易发起人的交易数量,每次发起一笔交易nonce+1
+        > v         : 交易签名
+        > r         : 交易签名
+        > s         : 交易签名
+        > to        : 交易接收人
+        > value     : 交易数量,自定义交易时数量为0
 transactionsRoot : 区块交易总哈希
 uncles           : 区块叔块
 ```
@@ -843,10 +843,10 @@ curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","pa
 method : 方法名,如：brc_getTransactionByBlockHashAndIndex  or   brc_getTransactionByBlockNumberAndIndex
 params : 数组结构，参数列表
          > 数组下标0：区块高度 or 区块哈希，如： 0x1a7a749eb4d83db06d1797726ba8357afd5d07f962f9631d8623e11389b1052a or 947
-         > 数组下标1：制定区块中第几笔交易，从0开始
+         > 数组下标1：指定区块中第几笔交易，从0开始
 ```
 
-* 返回结果1
+* 返回结果1 (本例为转账交易,其他交易以实际返回为准)
 ```json
 {
     "id": 17,
@@ -877,7 +877,7 @@ params : 数组结构，参数列表
 
 ```
 
-* 返回结果2
+* 返回结果2 (本例为部署合约,其他交易以实际返回为准)
 ```
 {
     "id": 17,
@@ -982,12 +982,12 @@ nonce            : 交易记录数
 to               : 交易接收人
 transactionIndex : 区块中的交易序号
 txData: 交易内容
-             > from : 自定义交易类型的交易发起人（同外层的from）
-             > to : 自定义交易类型的交易接收人（同外层的to）
-             > number: 自定义交易的交易数量
-             > type : 交易类型
-             > xxx_type: 自定义交易类型中的其他类型
-data: 如果此笔交易是合约,那么data字段为合约内容 
+             > from     : 自定义交易类型的交易发起人（同外层的from）
+             > to       : 自定义交易类型的交易接收人（同外层的to）
+             > number   : 自定义交易的交易数量
+             > type     : 交易类型
+             > xxx_type : 自定义交易类型中的其他类型
+data             : 如果此笔交易是合约,那么data字段为合约内容 
 ```
 
 ### 获取交易凭证
@@ -1035,11 +1035,12 @@ blockNumber       : 交易所在块的编号
 contractAddress   : 部署合约时为合约地址；否则为随机值
 cumulativeGasUsed : 区块累计gas消耗
 from              : 交易发送方地址
+gasUsed           : gas消耗
 logs              : 本次交易生成的日志对象数组
 logsBloom         : bloom过滤器，轻客户端用来快速提取相关日志
 stateRoot         : 交易状态根
 status            : 交易状态 1表示成功 0表示失败
-to                : 交易接收方地址，对于合约创建交易该值为null
+to                : 交易接收方地址，对于合约创建交易该值为0
 transactionHash   : 交易哈希
 transactionIndex  : 交易在块内的索引序号
 ```
