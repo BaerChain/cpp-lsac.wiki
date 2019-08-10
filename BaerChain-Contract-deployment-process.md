@@ -4,7 +4,7 @@
 ```
 from     : [40 bytes]  The contract deployer address, or the address of the caller when the contract is executed
 to       : [40 bytes] The deployment contract is filled with zero or null, or the contract address  when the contract is executed
-value    : ignores the value, which is 0 when the contract is deployed and executed
+value    : Number, default 0
 data     : array structure
            > type: a value of 5 indicates the deployment contract, and 6 indicates the invocation contract
            > contract: the hash value of the method signature and encoding parameters, which is the 'input' content when the contract is deployed and executed
@@ -59,7 +59,7 @@ keys     : the private key of the transaction signature, that is, the private ke
     }
 
 ```
-* Place the 'de_data.json' and 'ex_data.json' files in the same directory as the executable cmdWallet file
+
 ### Deploy the contract and execute the contract method
 #### Deployment of contract
 * [remix](http://remix.ethereum.org), the ABI interface and contract binaries are compiled for the web page
@@ -70,43 +70,45 @@ cd cpp-lsac/build
 make cmdWallwt
 ```
 #### Execute the wallet
-* cd build/wallet/cmdWallet ('de_data.json' above and 'ex_data.json' below need to be in this directory)
+* cd build/wallet/cmdWallet ('de_data.json' above and 'ex_data.json' below need to be in this directory or choose your own directory)
 * Sample input instructions (address and port as actually entered)
 ```
 ./cmdWallet -j ./de_data.json -s 10.0.6.122:33050
 ```
 * result
 ```
-{"id":1,"jsonrpc":"2.0","result":"0xe5924bb08cb77290feeae43d3f6d3a96914e387400063d199d218778e2156dbb"}
+{"id":1,"jsonrpc":"2.0","result":"0xb634ab1697c3f9b8dbc37a56cfc11c4b8dd45452cd2a6b734bd6e5b9f448ad99"}
 ```
 #### Query the deployment contract result
 * Query the result for the transaction hash obtained above
 * command
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xe5924bb08cb77290feeae43d3f6d3a96914e387400063d199d218778e2156dbb"],"id":17}' http://10.0.6.122:33050
+curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xb634ab1697c3f9b8dbc37a56cfc11c4b8dd45452cd2a6b734bd6e5b9f448ad99"],"id":17}' http://10.0.6.122:33050
 ```
 * result
 ```
 {
-    "id":17,
-    "jsonrpc":"2.0",
-    "result":{
-        "blockHash":"0x8004de8fe8b8921a40c09e56ba4920bcaa8a32723ae99cfdcc0833e8b095ce72",
-        "blockNumber":244,
-        "contractAddress":"0x2a2f859f2b7d9615e8d72430726310d88a7a07d4",
-        "cumulativeGasUsed":"0x37897",
-        "from":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
-        "gasUsed":"0x37897",
-        "logs":[],
-        "logsBloom":"0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-        "status":"1",
-        "to":"0x0000000000000000000000000000000000000000",
-        "transactionHash":"0xe5924bb08cb77290feeae43d3f6d3a96914e387400063d199d218778e2156dbb",
-        "transactionIndex":0
-}}
+	"id": 1,
+	"jsonrpc": "2.0",
+	"result": {
+		"blockHash": "0xd1722db723bb279c03f473044d4ed0e32244ded6dc352d7aa9b43ac7a9ef5c9d",
+		"blockNumber": 768,
+		"contractAddress": "0xe28c6fea67e1e378509704b9842f809e8f2b3af6",
+		"cumulativeGasUsed": "0x533d9",
+		"from": "0xe79fead329b69540142fabd881099c04424cc49f",
+		"gasUsed": "0x533d9",
+		"logs": [],
+		"logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+		"status": "1",
+		"to": "0x0000000000000000000000000000000000000000",
+		"transactionHash": "0xb634ab1697c3f9b8dbc37a56cfc11c4b8dd45452cd2a6b734bd6e5b9f448ad99",
+		"transactionIndex": 0
+	}
+}
 ```
 #### To execute the contract
-* To get the contract address "contractAddress" : "0 x2a2f859f2b7d9615e8d72430726310d88a7a07d4", used to set the contract execution ex_data. Json to field
+* To get the contract address "contractAddress" : "0xe28c6fea67e1e378509704b9842f809e8f2b3af6", used to set the contract execution ex_data. Json to field
+* The method of executing contract function can execute the same function on the online editor and get the content of input: 0x45653a6d ("contract": "0x45653a6d")
 * command
 ```
 ./cmdWallet -j ./exec_data.json -s 10.0.6.122:33050
@@ -116,48 +118,58 @@ curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xe592
 {
     "id":1,
     "jsonrpc":"2.0",
-    "result":"0x684fa1cbad0138a5176bd1501a6faa983b05bb1d71f9a03e6425421610147d3d"
+    "result":"0x64ac6113595819824bd2a1ac0c97da24d998b6c6338a30e877f7ab460b390790"
 }
 ```
 #### Query execution contract function result (emit event function query command)
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x684fa1cbad0138a5176bd1501a6faa983b05bb1d71f9a03e6425421610147d3d"],"id":17}' http://10.0.6.122:33050
+curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x64ac6113595819824bd2a1ac0c97da24d998b6c6338a30e877f7ab460b390790"],"id":17}' http://10.0.6.122:33050
 ```
 * result
 ```
 {
-    "id":17,
-    "jsonrpc":"2.0",
-    "result":{
-        "blockHash":"0xfc5d9faf7fd12f42f1c575d8cdcba0281bb025ed22633124ece23a3f004e1e8b",
-        "blockNumber":22,
-        "contractAddress":"0x954bdfb68c68fa9f0590089f59184868e61f3254",
-        "cumulativeGasUsed":"0x6d2b",
-        "from":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
-        "gasUsed":"0x6d2b",
-        "logs":[{
-            "address":"0x2a2f859f2b7d9615e8d72430726310d88a7a07d4",
-            "blockHash":"0xfc5d9faf7fd12f42f1c575d8cdcba0281bb025ed22633124ece23a3f004e1e8b",
-            "blockNumber":22,
-            "data":"0x000000000000000000000000000000000000000000000000000000000000000b",
-            "logIndex":0,
-            "polarity":false,
-            "topics":["0x8fdf6ae92aea1ef806935daa8763c1fdeeb79e0e82fb9c903dde9b215c99180f"],
-            "transactionHash":"0x684fa1cbad0138a5176bd1501a6faa983b05bb1d71f9a03e6425421610147d3d",
-            "transactionIndex":0,
-            "type":"mined"
-        }],
-        "logsBloom":"0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000080000000000000000000000000000000000",
-        "status":"1",
-        "to":"0x2a2f859f2b7d9615e8d72430726310d88a7a07d4",
-        "transactionHash":"0x684fa1cbad0138a5176bd1501a6faa983b05bb1d71f9a03e6425421610147d3d",
-        "transactionIndex":0
-}}
+	"id": 1,
+	"jsonrpc": "2.0",
+	"result": {
+		"blockHash": "0xfd2ea19c305ee6c882fbb3f63122ea487e8edce5049f5543198e9f09572bbbe3",
+		"blockNumber": 778,
+		"contractAddress": "0xdb92c4305cbb536233ba72df3d822f7f5ab611c2",
+		"cumulativeGasUsed": "0x5f0b",
+		"from": "0xe79fead329b69540142fabd881099c04424cc49f",
+		"gasUsed": "0x5f0b",
+		"logs": [{
+			"address": "0xe28c6fea67e1e378509704b9842f809e8f2b3af6",
+			"blockHash": "0xfd2ea19c305ee6c882fbb3f63122ea487e8edce5049f5543198e9f09572bbbe3",
+			"blockNumber": 778,
+			"data": "0x000000000000000000000000e79fead329b69540142fabd881099c04424cc49f0000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000c48656c6c6f20576f726c64210000000000000000000000000000000000000000",
+			"logIndex": 0,
+			"polarity": false,
+			"topics": ["0x0df29a50b04a74cb4f41000f60d3d0f03a368c07e08d1ed2989948c1fc7ae508"],
+			"transactionHash": "0x64ac6113595819824bd2a1ac0c97da24d998b6c6338a30e877f7ab460b390790",
+			"transactionIndex": 0,
+			"type": "mined"
+		}],
+		"logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+		"status": "1",
+		"to": "0xe28c6fea67e1e378509704b9842f809e8f2b3af6",
+		"transactionHash": "0x64ac6113595819824bd2a1ac0c97da24d998b6c6338a30e877f7ab460b390790",
+		"transactionIndex": 0
+	}
+}
 ```
 * Query execution contract function result (normal function query command)
 
-`please refer to`
-[brc_call](https://github.com/BaerChain/cpp-lsac/wiki/BearChain:-brc_call-interface-parsing)
+```
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_call","params":[{"from":"e79fead329b69540142fabd881099c04424cc49f","to":"0xe28c6fea67e1e378509704b9842f809e8f2b3af6","data":"0xc15bae84"}, "latest"],"id":1}' http://10.0.5.40:8111
+```
+* result
+```
+{
+	"id": 1,
+	"jsonrpc": "2.0",
+	"result": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000c48656c6c6f20576f726c64210000000000000000000000000000000000000000"
+}
+```
 
 ### ABI coding rules
 * As the example in the official document:
