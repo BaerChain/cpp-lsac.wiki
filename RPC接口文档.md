@@ -448,229 +448,29 @@ params : 数组结构，参数列表
          > 数组下标0：交易hash，默认只有一个参数
 ```
 
-#### 返回结果
-* 1: 如果是转账交易, 根据交易时传入数据的方式不同,如下返回均是正常
+* 返回结果
 
-> 返回结果1(根据交易时传入的数据不同,解析结果如下)
-
-```json
-{
-    "id": 17,
-    "jsonrpc": "2.0",
-    "result": {
-        "baseGas": "0x5f94",
-        "blockHash": "0xd0b053266ccf7c58c7abab01aa953eebe74da491ce926128395f048f37393a33",
-        "blockNumber": "0x11",
-        "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
-        "gas": "0x138800",
-        "gasPrice": "0xd",
-        "hash": "0x64537b4a6f0071d2e1d79cb37d0f83bffd2afd86593e081ff74ab70af4d10dfe",
-        "nonce": "0x0",
-        "to": "0x00000000000000000000000000000000766f7465",
-        "transactionIndex": "0x0",
-        "txData": [
-            {
-                "from": "0x042610e447c94ff0824b7aa89fab123930edc805",
-                "to": "0x042610e447c94ff0824b7aa89fab123930edc804",
-                "transcation_numbers": "0x989680",
-                "transcation_type": "0x2",
-                "type": "0x2"
-            }
-        ],
-        "value": "0x0"
-    }
-}
-
-```
-> 返回结果2
 ```
 {
 	"id": 17,
 	"jsonrpc": "2.0",
 	"result": {
-		"baseGas": "0x5208",
-		"blockHash": "0x79e7356e67c84747cff0ed8c77827a54a6ad07bdfc34267b45529a6f2ed49e35",
-		"blockNumber": "0x239",
-		"data": "",
-		"from": "0xe79fead329b69540142fabd881099c04424cc49f",
-		"gas": "0x13880",
-		"gasPrice": "0x1388",
-		"hash": "0x23bf87bb9bea396be485decff41c1fb780eede4daaec5ad0072a2ca0fc624851",
-		"nonce": "0x2",
-		"to": "0x042610e447c94ff0824b7aa89fab123930edc805",
-		"transactionIndex": "0x0",
-		"value": "0x100000"
-	}
-}
-```
-> 返回结果3 批量转账(此时txData的数据包含批量转账的数据)
-```
-{
-	"id": 17,
-	"jsonrpc": "2.0",
-	"result": {
-		"baseGas": "0x6c20",
-		"blockHash": "0x74e443ee07ebf4fe843d429743f9c0740b4870179c083520eedb001e6a2e74e9",
-		"blockNumber": "0x4c9",
+		"baseGas": "0x5f98",
+		"blockHash": "0x542e115ef0336eeaf3c3d5ea2d1909ff8b51dd33c6703c91507cab00b13426da",
+		"blockNumber": "0x339",
 		"from": "0xe79fead329b69540142fabd881099c04424cc49f",
 		"gas": "0x138080",
 		"gasPrice": "0x5",
-		"hash": "0x6d33501669026aad57330b955e15ec7b7289f4eecb08e8c20afcec5a4bba3e98",
-		"nonce": "0x9",
-		"to": "0x00000000000000000000000000000000766f7465",
-		"transactionIndex": "0x0",
-		"txData": [{
-			"from": "0xe79fead329b69540142fabd881099c04424cc49f",
-			"to": "0x042610e447c94ff0824b7aa89fab123930edc805",
-			"transcation_numbers": "0x10000",
-			"transcation_type": "0x2",
-			"type": "0x2"
-		}, {
-			"from": "0xe79fead329b69540142fabd881099c04424cc49f",
-			"to": "0xeee227766ba28fa6abc9ec8fea0c56188bbd54c5",
-			"transcation_numbers": "0x10000",
-			"transcation_type": "0x2",
-			"type": "0x2"
-		}],
-		"value": "0x0"
-	}
-}
-```
-
-* 2: 如果是vote投票交易
-> 返回结果
-```
-{
-	"id": 17,
-	"jsonrpc": "2.0",
-	"result": {
-		"baseGas": "0x5ec8",
-		"blockHash": "0x16e54426a598e4826c832c846cfea44463f5cb4d5b29a48a25139acec899c75c",
-		"blockNumber": "0x1f4",
-		"from": "0x8421d3e78207fe8df725dc269477a577f007de28",
-		"gas": "0x13880",
-		"gasPrice": "0x5",
-		"hash": "0x891ce6962d43b7f0bd03f7e5fab85d63ae4253f45ce016577d566b99a2ae9776",
-		"nonce": "0xdb",
-		"to": "0x00000000000000000000000000000000766f7465",
-		"transactionIndex": "0x7",
-		"txData": [{
-			"from": "0x8421d3e78207fe8df725dc269477a577f007de28",
-			"to": "0x8421d3e78207fe8df725dc269477a577f007de28",
-			"type": "0x1",
-			"vote_numbers": "0x2",
-			"vote_type": "0x1"
-		}],
-		"value": "0x0"
-	}
-}
-```
-> 备注: 本例为"vote_type":"0x1"意思为买票,"vote_numbers":"0x2"表示本次交易买了2票,具体返回数据以实际交易为准
-
-* 3: 如果是挂单交易
-> 返回结果
-```
-{
-	"id": 17,
-	"jsonrpc": "2.0",
-	"result": {
-		"baseGas": "0x5ad0",
-		"blockHash": "0xb68c1b9f3aabce057d999bd2e1d5eae24e5c2865098897d2d93216035b6a9598",
-		"blockNumber": "0x344",
-		"from": "0x695193772208fb21b8cae0096ddea871d74e82cb",
-		"gas": "0x13880",
-		"gasPrice": "0xd",
-		"hash": "0xf5e7d9d185a2dfdb9b210c8bf4bf6b26cf11103b622bd2cb0733b35e67817c86",
-		"nonce": "0x1c0",
-		"to": "0x00000000000000000000000000000000766f7465",
-		"transactionIndex": "0x2",
-		"txData": [{
-			"buy_type": "0x0",
-			"from": "0x695193772208fb21b8cae0096ddea871d74e82cb",
-			"num": "0x0",
-			"price": "0x5f5e100",
-			"token_type": "0x1",
-			"type": "0x2"
-		}],
-		"value": "0x0"
-	}
-}
-```
-> 备注: 本列为挂单市价("buy_type": "0x0") 买("type":"0x2") cookie("token_type": "0x1"),具体挂单交易情况以实际返回数据为准
-
-* 4: 如果是撤单交易
-> 返回结果
-```
-{
-	"id": 17,
-	"jsonrpc": "2.0",
-	"result": {
-		"baseGas": "0x5c20",
-		"blockHash": "0x78b2428d212a3a3d7cc992d8de3bf4e0b01ec28da0e6558f3748f5fe4fc2d0d5",
-		"blockNumber": "0x722",
-		"from": "0xe79fead329b69540142fabd881099c04424cc49f",
-		"gas": "0x13880",
-		"gasPrice": "0x5",
-		"hash": "0x89bddcfd1f5827bfc88d2621950db22eae7db582ddbb85a81348b9cbb12f9b15",
+		"hash": "0x3c6d96f5fc5cb978e04684532ab9fbdea6e1a8d49f688be31d66f192520e2443",
+		"input": "0xf3b2f10294e79fead329b69540142fabd881099c04424cc49f94d0e89b32875f5a1d68ecbfb3995263adc3439bea01843b9aca00",
 		"nonce": "0xd",
 		"to": "0x00000000000000000000000000000000766f7465",
 		"transactionIndex": "0x0",
-		"txData": [{
-			"hash": "0x7472218948e9dae7ca7f96335af08574d85e7a4dbc33b79d5cc0a515e82257d0",
-			"type": "0x4"
-		}],
 		"value": "0x0"
 	}
 }
 ```
 
-* 5: 如果是部署合约
-> 返回结果
-```
-{
-{
-	"id": 17,
-	"jsonrpc": "2.0",
-	"result": {
-		"baseGas": "0x1f508",
-		"blockHash": "0x1712892b88b0c5334d76465b890ea19f6fda60dcb4729b036a1e3cc982d15a98",
-		"blockNumber": "0x5c",
-		"data": "608060405234801561001057600080fd5b50336000806101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055506040805190810160405280600c81526020017f48656c6c6f20576f726c642100000000000000000000000000000000000000008152506001908051906020019061009c9291906100a2565b50610147565b828054600181600116156101000203166002900490600052602060002090601f016020900481019282601f106100e357805160ff1916838001178555610111565b82800160010185558215610111579182015b828111156101105782518255916020019190600101906100f5565b5b50905061011e9190610122565b5090565b61014491905b80821115610140576000816000905550600101610128565b5090565b90565b61035a806101566000396000f300608060405260043610610057576000357c0100000000000000000000000000000000000000000000000000000000900463ffffffff16806345653a6d1461005c5780638da5cb5b14610073578063c15bae84146100ca575b600080fd5b34801561006857600080fd5b5061007161015a565b005b34801561007f57600080fd5b5061008861026b565b604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200191505060405180910390f35b3480156100d657600080fd5b506100df610290565b6040518080602001828103825283818151815260200191508051906020019080838360005b8381101561011f578082015181840152602081019050610104565b50505050905090810190601f16801561014c5780820380516001836020036101000a031916815260200191505b509250505060405180910390f35b7f0df29a50b04a74cb4f41000f60d3d0f03a368c07e08d1ed2989948c1fc7ae5086000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff166001604051808373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020018060200182810382528381815460018160011615610100020316600290048152602001915080546001816001161561010002031660029004801561025a5780601f1061022f5761010080835404028352916020019161025a565b820191906000526020600020905b81548152906001019060200180831161023d57829003601f168201915b5050935050505060405180910390a1565b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b60018054600181600116156101000203166002900480601f0160208091040260200160405190810160405280929190818152602001828054600181600116156101000203166002900480156103265780601f106102fb57610100808354040283529160200191610326565b820191906000526020600020905b81548152906001019060200180831161030957829003601f168201915b5050505050815600a165627a7a72305820d16c029b297c3c5b55d646346b9631ec5b4d4aa54c3d127b0987060ab15622520029",
-		"from": "0xe79fead329b69540142fabd881099c04424cc49f",
-		"gas": "0x1388000",
-		"gasPrice": "0x5",
-		"hash": "0xe4bcc834daa1dfc2fa071af85deb7fa36c129e623bbbf86785e51c595f328a4c",
-		"nonce": "0x3",
-		"to": null,
-		"transactionIndex": "0x0",
-		"value": "0x0"
-	}
-}
-```
-> 备注:此时data为合约的二进制文件,即部署合约的input数据
-
-* 6: 如果是执行合约
-```
-{
-	"id": 17,
-	"jsonrpc": "2.0",
-	"result": {
-		"baseGas": "0x5318",
-		"blockHash": "0x82c0f8263baaffeee7729d814450c51ed6bd18df1bc032c8ec59a18fd1fb0ff7",
-		"blockNumber": "0x67",
-		"data": "45653a6d",
-		"from": "0xe79fead329b69540142fabd881099c04424cc49f",
-		"gas": "0x138800",
-		"gasPrice": "0x5",
-		"hash": "0xac169bdee78a361a314e6011bc060e25e2ca36f751dee3b6891ea08a77f4315b",
-		"nonce": "0x4",
-		"to": "0x1743fbbfbdb1c83a74b069142d76263ab8e4c611",
-		"transactionIndex": "0x0",
-		"value": "0x0"
-	}
-}
-```
-> 备注:此时data为函数及其参数的序列化数据,即执行合约函数的input数据
 
 
 * 参数说明
@@ -682,11 +482,10 @@ from             : 交易发起人
 gas			: gas传入数量
 gasPrice		: 单价
 hash             : 交易哈希
+input			 : 交易的序列化数据
 nonce            : 交易记录数
 to               : 交易接收人
 transactionIndex : 区块中的交易序号
-data			: 如果此笔交易是合约,那么data字段为合约内容;若为空则为上述方式的一种转账交易
-txData			: 各交易的实际内容
 ```
 ### 通过区块哈希查询区块
 * 请求
