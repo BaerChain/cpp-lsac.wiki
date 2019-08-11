@@ -74,7 +74,7 @@ command line :
 **请求参数说明**
 请求为jsonrpc标准格式，其中：
 * method            接口名 sign_transaction
-* params            交易 json数据，此处使用的是 [转账交易json][转账交易json文件]
+* params            交易 json数据，此处使用的是 [转账交易json][转账交易json文件] 如果要执行其他交易可用其他[交易json]( https://github.com/BaerChain/cpp-lsac/wiki/%E4%BA%A4%E6%98%93RPC%E6%8E%A5%E5%8F%A3%E8%A7%A3%E6%9E%90  "交易json")
 
 [转账交易json文件]: https://github.com/BaerChain/cpp-lsac/wiki/%E4%BA%A4%E6%98%93RPC%E6%8E%A5%E5%8F%A3%E8%A7%A3%E6%9E%90 "转账交易json文件"
 
