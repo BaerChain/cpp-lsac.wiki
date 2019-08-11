@@ -344,14 +344,14 @@ params : Array structure, parameter list
 
 * Parameter Description
 ```
-baseGas        : gas base quantity
+baseGas          : gas base quantity
 blockHash        : block hash
 blockNumber      : block height
 from             : Transaction promoter
-gas             : Afferent quantity
-gasPrice             : Unit price
+gas              : gas number
+gasPrice         : Unit price
 hash             : Transaction hash
-input			 : Serialized data of transactions
+input		: Serialized data of transactions
 nonce            : Number of transactions
 to               : Transaction recipient
 transactionIndex : Transaction number in the block
@@ -503,18 +503,18 @@ params : Array structure, parameter list
 
 * Parameter Description
 ```
-baseGas			 : base gas
+baseGas		: base gas
 blockHash        : block hash
 blockNumber      : block height
 from             : Transaction promoter
-gas				 : gas number
-gasPrice		 : unit price
+gas		: gas number
+gasPrice	: unit price
 hash             : Transaction hash
-input			 : Serialized data for transactions or contracts
+input		: Serialized data for transactions or contracts
 nonce            : Number of transactions
 to               : Transaction recipient
 transactionIndex : Transaction number in the block
-value			 : numerical value 
+value		: numerical value 
 ```
 
 ### Query transaction information based on specified block hash and index
@@ -578,14 +578,7 @@ value			 : numerical value
 ### Get transaction credentials
 * request
 ```
-{
-    "jsonrpc":"2.0",
-    "method":"brc_getTransactionReceipt",
-    "params":[
-        "0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"
-    ],
-    "id":1
-}
+{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"],"id":1}
 ```
 
 * example
