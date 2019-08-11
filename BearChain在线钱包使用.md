@@ -1,6 +1,8 @@
 # 在线钱包
 ##### 步骤 1.编译项目，在编译目录wall/http_wallet下，找到找到http_wallet可执行程序，查看帮助。
-###### ./http_wallet -h
+```
+./http_wallet -h
+```
 ```
 command line :
   -h [ --help ]         show help message.
@@ -15,7 +17,9 @@ command line :
 
 
 ##### 步骤 2.启动在线钱包。
-###### ./httpWallet -p 8081 -s http://39.104.206.147:8127
+```
+./httpWallet -p 8081 -s http://39.104.206.147:8127
+```
  启动完成后程序等待http请求
 
 ------------
@@ -24,7 +28,8 @@ command line :
 ##### 步骤 3.使用在线钱包。
 ###### 1. sign_transaction 签名交易 
 交易签名 返回交易hash 和 交易签名数据，如果有错误这返回响应错误提示
-  **请求 sign_transaction接口**
+
+  请求 sign_transaction接口
   ```
   curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction","params":{ "param":
       {
@@ -76,20 +81,9 @@ command line :
 **响应说明**
 响应结果为标准jsonrpc格式。接口调用结果在字段"result"中
 1. 接口调用成功
-```
-{
-    "id": 1,
-    "jsonrpc": "2.0",
-    "result": {
-        "hash": "0xf15bbca31717a1dac8b828498d46c7d777ffdf4c36267db817211ca17d942775",
-        "isSend": false,
-        "rlp": "0xf8961805831380809400000000000000000000000000000000766f7465820100b4f3b2f10294000000000000000000000000000000000000000094d0e89b32875f5a1d68ecbfb3995263adc3439bea01843b9aca0025a0d4a59dd1601fe286cd7e6f371fcfd384fb2ef5943c53d52f32945fb080c4bb08a05bdb7a6e79e5d1d5e8b85b5e9d231762448f51231148faa6a628c94cd95fda1e"
-    }
-}
-```
-* hash      交易hash
-* rlp       交易rlp数据
-* isSend    是否发送至链
+    * hash      交易hash
+    * rlp       交易rlp数据
+    * isSend    是否发送至链
 
 2.接口调用失败
 * 接口方法名错误
@@ -126,7 +120,7 @@ command line :
 ```
 
 ###### 2. sign_transaction_send 签名交易并发送
- **请求sign_transaction_send接口**
+ 请求sign_transaction_send接口
  ```
  {"jsonrpc":"2.0","id":1,"method":"sign_transaction_send","params":{ "param":{
  	"source":[
@@ -158,10 +152,13 @@ command line :
     "id": 1,
     "jsonrpc": "2.0",
     "result": {
-        "hash": "0xc65590930708d5d74678cce71a658dabe8b4253512b17ed977797e76299e22a8",
-        "isSend": true,
-        "rlp": "0xf8960405831380809400000000000000000000000000000000766f7465820100b4f3b2f10294000000000000000000000000000000000000000094d0e89b32875f5a1d68ecbfb3995263adc3439bea01843b9aca0025a01d2c3bd9f4e6b51fa1d48427905e84d18740d9b85a0ccc9245c0ac3d14a53723a010c59dbed79a648781dc09c5dc020d1525abed5682bb880e841291f506952de5",
-        "sendRet": "{\"id\":1,\"jsonrpc\":\"2.0\",\"result\":\"0xc65590930708d5d74678cce71a658dabe8b4253512b17ed977797e76299e22a8\"}\n"
+        "hash": "0xbb754084f07fdef08953e687c2d5126e7d52f567ffecf396c25b41393d09fe2f",
+        "rlp": "0xf8960505831380809400000000000000000000000000000000766f7465820100b4f3b2f10294000000000000000000000000000000000000000094d0e89b32875f5a1d68ecbfb3995263adc3439bea01843b9aca0025a00e79c03df89e35351463018ab61616019c511738cdb1a06bebcbea68f460f2daa046d15407e39f049bf6efa031ca91606fea2b569edf50b422d7d38532eac5c0e2",
+        "sendRet": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": "0xbb754084f07fdef08953e687c2d5126e7d52f567ffecf396c25b41393d09fe2f"
+        }
     }
 }
 ```
@@ -171,6 +168,11 @@ command line :
 * params            交易 json数据，此处使用的是 [转账交易json][转账交易json文件]
 
 [转账交易json文件]: https://github.com/BaerChain/cpp-lsac/wiki/%E4%BA%A4%E6%98%93RPC%E6%8E%A5%E5%8F%A3%E8%A7%A3%E6%9E%90 "转账交易json文件"
+
+1. 接口调用成功
+    * hash 交易hsah
+    * rlp  交易rlp数据
+    * sendRet   交易成功的返回值(交易hash)
 
 2.接口调用失败
     
