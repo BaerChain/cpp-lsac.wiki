@@ -1,7 +1,7 @@
 # 在线钱包
-##### 步骤 1.编译项目，在编译目录wall/http_wallet下，找到找到http_wallet可执行程序，查看帮助。
+##### 步骤 1.编译项目，在编译目录wall/http_wallet下，找到找到httpWallet可执行程序，查看帮助。
 ```
-./http_wallet -h
+./httpWallet -h
 ```
 ```
 command line :
