@@ -173,7 +173,6 @@ gasPrice : the gasPrice integer used for each gas payment
 keys     : the private key of the from address
 ```
 
-
 * Note: For transfer operation, the accuracy is 8 bits, that is, if one BRC is needed, the value of m_transcation_numbers needs to be filled in: 100000000
 
 
