@@ -343,10 +343,10 @@ baseGas		 : gas基础数量
 blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
-gas		: gas传入数量
-gasPrice	: 单价
+gas		 : gas传入数量
+gasPrice	 : 单价
 hash             : 交易哈希
-input		: 交易的序列化数据
+input		 : 交易的序列化数据
 nonce            : 交易记录数
 to               : 交易接收人
 transactionIndex : 区块中的交易序号
@@ -498,18 +498,18 @@ params : 数组结构，参数列表
 
 * 参数说明
 ```
-baseGas		: 基础gas
+baseGas		 : 基础gas
 blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
-gas		: gas数量
-gasPrice	: 单价
+gas		 : gas数量
+gasPrice	 : 单价
 hash             : 交易哈希
-input		: 交易或合约的序列化数据
+input		 : 交易或合约的序列化数据
 nonce            : 交易记录数
 to               : 交易接收人
 transactionIndex : 区块中的交易序号
-value		: 数值 
+value		 : 数值 
 ```
 
 ### 根据指定区块hash和索引查询交易信息
@@ -557,18 +557,18 @@ params : 数组结构，参数列表
 
 * 参数说明
 ```
-baseGas		: 基础gas
+baseGas		 : 基础gas
 blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
-gas		: gas数量
-gasPrice	: 单价
+gas		 : gas数量
+gasPrice	 : 单价
 hash             : 交易哈希
-input		: 交易或合约的序列化数据
+input		 : 交易或合约的序列化数据
 nonce            : 交易记录数
 to               : 交易接收人
 transactionIndex : 区块中的交易序号
-value		: 数值 
+value		 : 数值 
 ```
 
 ### 获取交易凭证
