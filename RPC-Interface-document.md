@@ -44,12 +44,12 @@ gas  		: Gas number
 gasPrice 	: Unit price
 hash 		: Transaction hash
 nonce 		: Number of transactions initiated by a transaction initiator, one transaction at a time nonce+1
-r 			: Transaction signature
-s 			: Transaction signature
-v 			: Transaction signature
+r 		: Transaction signature
+s 		: Transaction signature
+v 		: Transaction signature
+to 		: Fixed address
 sighash 	: Signature hash
-to 			: Fixed address
-value 		: numerical value
+value 		: Numerical value
 ```
 
 
@@ -157,7 +157,7 @@ curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917d
 method : method name, such as brc_getBalance
 params : array structure, parameter list
          > array index 0 : account address, such as: 0 xffe917db507e44e0a050227708f6af7ecf21790c
-         > array index 1 : Get the account balance of the latest block (default: -1)
+         > array index 1 : Get the account balance (passable value: latest, earliest, pending), default passes: latest
 ```
 
 * results 1
@@ -206,17 +206,17 @@ params : array structure, parameter list
 ```
 * parameter description
 ```
-Address     		: account Address, such as: 0 x042610e447c94ff0824b7aa89fab123930edc805
-BRC         		: number of linked COINS owned by the account address
-FBRC        		: number of blockchain COINS whose account address is frozen
-FBalance    		: the number of fuel COINS whose account address has been frozen
-balance     		: the number of fuel coinsowned by the account address
-ballot      		: number of votes in a ballot from an account address
-cookieinsummury		: block profit
-poll        		: if the address is a campaign address, it is the number of votes cast for that account by another account
-nonce       		: the number of times the transaction sender is recorded
-vote        		: voteing situation
-			> for null to say no vote
+Address     		: Account address, such as: 0 x042610e447c94ff0824b7aa89fab123930edc805
+BRC         		: Number of linked COINS owned by the account address
+FBRC        		: Number of blockchain COINS whose account address is frozen
+FBalance    		: The number of fuel COINS whose account address has been frozen
+balance     		: The number of fuel coinsowned by the account address
+ballot      		: Number of votes in a ballot from an account address
+cookieinsummury		: Block profit
+poll        		: If the address is a campaign address, it is the number of votes cast for that account by another account
+nonce       		: The number of times the transaction sender is recorded
+vote        		: Voteing situation
+			> For null to say no vote
 			> Where data is available, which addresses are recorded for voting
 				> Address	: record the address of the voted person
 				> vote_num  : Number of votes recorded for the voter

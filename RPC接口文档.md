@@ -44,11 +44,11 @@ gas  		: gas数量
 gasPrice 	: 单价
 hash 		: 交易hash
 nonce 		: 交易发起人的交易数量,每次发起一笔交易nonce+1
-r 			: 交易签名
-s 			: 交易签名
-v 			: 交易签名
+r 		: 交易签名
+s 		: 交易签名
+v 		: 交易签名
+to 		: 固定地址
 sighash 	: 签名hash
-to 			: 固定地址
 value 		: 数值
 ```
 
@@ -137,12 +137,12 @@ params : 参数,即需要解析的序列化数据,必须为已经确认的几种
 ### 获取账户信息
 * 请求：
 ```
-{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params：["0xffe917db507e44e0a050227708f6af7ecf21790c","-1"]}
+{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params：["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}
 ```
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","-1"]}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}' http://10.0.0.41:18545
 ```
 
 * 参数说明
@@ -150,7 +150,7 @@ curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917d
 method : 方法名,如：brc_getBalance
 params : 数组结构，参数列表
          > 数组下标0 : 账户地址，如：0xffe917db507e44e0a050227708f6af7ecf21790c
-         > 数组下标1 : 获取最新区块的账户余额（默认为：-1）
+         > 数组下标1 : 获取账户余额（可传入值为:latest,earliest,pending),默认传latest
 ```
 * 返回结果1
 ```
