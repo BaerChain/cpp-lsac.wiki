@@ -117,10 +117,11 @@ params : Parameters, that is, serialized data to be parsed, must be serialized d
 	"result": [{
 		"buy_type": "0x1",
 		"from": "0xe79fead329b69540142fabd881099c04424cc49f",
-		"num": "0x2540be400",
-		"price": "0x2540be400",
+		"num": "0x2710",
+		"pendingorder_type": "0x1",
+		"price": "0x2710",
 		"token_type": "0x1",
-		"type": "0x1"
+		"type": "0x3"
 	}]
 }
 ```

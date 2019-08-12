@@ -111,10 +111,11 @@ params : 参数,即需要解析的序列化数据,必须为已经确认的几种
 	"result": [{
 		"buy_type": "0x1",
 		"from": "0xe79fead329b69540142fabd881099c04424cc49f",
-		"num": "0x2540be400",
-		"price": "0x2540be400",
+		"num": "0x2710",
+		"pendingorder_type": "0x1",
+		"price": "0x2710",
 		"token_type": "0x1",
-		"type": "0x1"
+		"type": "0x3"
 	}]
 }
 ```
