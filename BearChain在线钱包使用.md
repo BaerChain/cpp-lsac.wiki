@@ -1,5 +1,5 @@
-# 在线钱包
-##### 步骤 1.编译项目，在编译目录wall/http_wallet下，找到找到httpWallet可执行程序，查看帮助。
+### 在线钱包
+#### 步骤 1.编译项目，在编译目录wall/http_wallet下，找到找到httpWallet可执行程序，查看帮助。
 ```
 ./httpWallet -h
 ```
@@ -9,14 +9,14 @@ command line :
   -p [ --port ] arg     http listen port.
   -s [ --send ] arg     get the http ip and port, use this option will auto to send rawTransation to http host...
 ```
-##### 参数说明
+#### 参数说明
 * --port              在线钱包http监听端口。默认值为8088。
 * --send            [可选]钱包在签名交易后，将交易发送到改地址的链。如果没有该参数者不会将参数签名交易发出
 
 ------------
 
 
-##### 步骤 2.启动在线钱包。
+#### 步骤 2.启动在线钱包。
 ```
 ./httpWallet -p 8081 -s http://39.104.206.147:8127
 ```
@@ -25,51 +25,44 @@ command line :
 ------------
 
 
-##### 步骤 3.使用在线钱包。
-###### 1. sign_transaction 签名交易 
-交易签名 返回交易hash 和 交易签名数据，如果有错误这返回响应错误提示
+#### 步骤 3.使用在线钱包。
+##### 1. sign_transaction 签名交易 
+* 交易签名 返回交易hash 和 交易签名数据，如果有错误这返回响应错误提示
+* 请求
+```
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"method": "sign_transaction",
+	"params": {
+		"param": {
+			"source": [{
+				"from": "e79fead329b69540142fabd881099c04424cc49f",
+				"to": "0x00000000000000000000000000000000766f7465",
+				"value": "0",
+				"data": [{
+					"type": 2,
+					"m_from": "e79fead329b69540142fabd881099c04424cc49f",
+					"m_to": "d0e89b32875f5a1d68ecbfb3995263adc3439bea",
+					"m_transcation_type": 1,
+					"m_transcation_numbers": "1000000000"
+				}],
+				"chainId": "1",
+				"nonce": "0x18",
+				"gas": "0x138080",
+				"gasPrice": "0x5"
+			}],
+			"keys": ["6vsDoEvshzWJUhY5Aa8xd9WtHwNs9tjmeFq8NnJBST6t"]
+		}
+	}
+}
+```
 
-  请求 sign_transaction接口
-  ```
-  curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction","params":{ "param":
-      {
-  	"source":[
-  	{
-  		"from":"e79fead329b69540142fabd881099c04424cc49f",
-  		"to":"0x00000000000000000000000000000000766f7465",
-  		"value":"0",
-  		"data":[
-  			{
-  			 	"type":2,
-  			    "m_from":"e79fead329b69540142fabd881099c04424cc49f",
-  				"m_to":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
-  				"m_transcation_type":1,
-  				"m_transcation_numbers":"1000000000"
-  			}
-  		],
-  		"chainId":"2",
-  		"nonce":"0x18",
-  		"gas":"0x138080",
-  		"gasPrice":"0x5"
-  	}
-  	],
-  	"keys":[
-  		"6vsDoEvshzWJUhY5Aa8xd9WtHwNs9tjmeFq8NnJBST6t"
-  	]
-  } }}
-  接口响应
-  {
-      "id": 1,
-      "jsonrpc": "2.0",
-      "result": {
-          "hash": "0xf15bbca31717a1dac8b828498d46c7d777ffdf4c36267db817211ca17d942775",
-          "isSend": false,
-          "rlp": "0xf8961805831380809400000000000000000000000000000000766f7465820100b4f3b2f10294000000000000000000000000000000000000000094d0e89b32875f5a1d68ecbfb3995263adc3439bea01843b9aca0025a0d4a59dd1601fe286cd7e6f371fcfd384fb2ef5943c53d52f32945fb080c4bb08a05bdb7a6e79e5d1d5e8b85b5e9d231762448f51231148faa6a628c94cd95fda1e"
-      }
-  }
-  ```  
-  
-    
+* 指令示例
+```
+curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction","params":{ "param":{"source":[{"from":"e79fead329b69540142fabd881099c04424cc49f","to":"0x00000000000000000000000000000000766f7465","value":"0","data":[{"type":2,"m_from":"e79fead329b69540142fabd881099c04424cc49f","m_to":"d0e89b32875f5a1d68ecbfb3995263adc3439bea","m_transcation_type":1,"m_transcation_numbers":"1000000000"}],"chainId":"1","nonce":"0x18","gas":"0x138080","gasPrice":"0x5"}],"keys":["6vsDoEvshzWJUhY5Aa8xd9WtHwNs9tjmeFq8NnJBST6t"]}}}' http://10.0.5.40:8081
+```  
+备注: 注意需要在最外围的{}花括号加上'', 请查看指令的具体使用
 
 **请求参数说明**
 请求为jsonrpc标准格式，其中：
@@ -78,14 +71,27 @@ command line :
 
 [转账交易json文件]: https://github.com/BaerChain/cpp-lsac/wiki/%E4%BA%A4%E6%98%93RPC%E6%8E%A5%E5%8F%A3%E8%A7%A3%E6%9E%90 "转账交易json文件"
 
+* 接口相应
+```
+{
+	"id": 1,
+	"jsonrpc": "2.0",
+	"result": {
+		"hash": "0x581d17a13b5662846947e2bfcaa080cd1cb3a595df287f5db4b44920c76b04bf",
+		"isSend": false,
+		"rlp": "0xf8941805831380809400000000000000000000000000000000766f746580b4f3b2f10294e79fead329b69540142fabd881099c04424cc49f94d0e89b32875f5a1d68ecbfb3995263adc3439bea01843b9aca0026a043725f6ba923e56e3651e4ed1ee53b7f2b7a32a653b3b6a749567a48a7df0f5da03c9041274bb23f636b9f8502825e9ea277f037afec3948ce269c4b1316263417"
+	}
+}
+```
+    
 **响应说明**
 响应结果为标准jsonrpc格式。接口调用结果在字段"result"中
 1. 接口调用成功
     * hash      交易hash
     * rlp       交易rlp数据
-    * isSend    是否发送至链
+    * isSend    是否发送至链,默认返回false,本接口实现数据签名,但不上链
 
-2.接口调用失败
+2. 接口调用失败
 * 接口方法名错误
 ```
 {
@@ -119,49 +125,42 @@ command line :
 }
 ```
 
-###### 2. sign_transaction_send 签名交易并发送
- 请求sign_transaction_send接口
- ```
- {"jsonrpc":"2.0","id":1,"method":"sign_transaction_send","params":{ "param":{
- 	"source":[
- 	{
- 		"from":"e79fead329b69540142fabd881099c04424cc49f",
- 		"to":"0x00000000000000000000000000000000766f7465",
- 		"value":"100",
- 		"data":[
- 			{
- 			 	"type":2,
- 			    "m_from":"",
- 				"m_to":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
- 				"m_transcation_type":1,
- 				"m_transcation_numbers":"1000000000"
- 			}
- 		],
- 		"chainId":"1",
- 		"nonce":"0x4",
- 		"gas":"0x138080",
- 		"gasPrice":"0x5"
- 	}
- 	],
- 	"keys":[
- 		"6vsDoEvshzWJUhY5Aa8xd9WtHwNs9tjmeFq8NnJBST6t"
- 	]
- } }}
-接口响应
+##### 2. sign_transaction_send 签名交易并发送
+* 请求sign_transaction_send接口
+```
 {
-    "id": 1,
-    "jsonrpc": "2.0",
-    "result": {
-        "hash": "0xbb754084f07fdef08953e687c2d5126e7d52f567ffecf396c25b41393d09fe2f",
-        "rlp": "0xf8960505831380809400000000000000000000000000000000766f7465820100b4f3b2f10294000000000000000000000000000000000000000094d0e89b32875f5a1d68ecbfb3995263adc3439bea01843b9aca0025a00e79c03df89e35351463018ab61616019c511738cdb1a06bebcbea68f460f2daa046d15407e39f049bf6efa031ca91606fea2b569edf50b422d7d38532eac5c0e2",
-        "sendRet": {
-            "id": 1,
-            "jsonrpc": "2.0",
-            "result": "0xbb754084f07fdef08953e687c2d5126e7d52f567ffecf396c25b41393d09fe2f"
-        }
-    }
+	"jsonrpc": "2.0",
+	"id": 1,
+	"method": "sign_transaction_send",
+	"params": {
+		"param": {
+			"source": [{
+				"from": "e79fead329b69540142fabd881099c04424cc49f",
+				"to": "0x00000000000000000000000000000000766f7465",
+				"value": "100",
+				"data": [{
+					"type": 2,
+					"m_from": "e79fead329b69540142fabd881099c04424cc49f",
+					"m_to": "d0e89b32875f5a1d68ecbfb3995263adc3439bea",
+					"m_transcation_type": 1,
+					"m_transcation_numbers": "1000000000"
+				}],
+				"chainId": "1",
+				"nonce": "0x0",
+				"gas": "0x138080",
+				"gasPrice": "0x5"
+			}],
+			"keys": ["6vsDoEvshzWJUhY5Aa8xd9WtHwNs9tjmeFq8NnJBST6t"]
+		}
+	}
 }
 ```
+* 指令示例
+```
+curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction_send","params":{ "param":{"source":[{"from":"e79fead329b69540142fabd881099c04424cc49f","to":"0x00000000000000000000000000000000766f7465","value":"100","data":[{"type":2,"m_from":"e79fead329b69540142fabd881099c04424cc49f","m_to":"d0e89b32875f5a1d68ecbfb3995263adc3439bea","m_transcation_type":1,"m_transcation_numbers":"1000000000"}],"chainId":"1","nonce":"0x0","gas":"0x138080","gasPrice":"0x5"}],"keys":["6vsDoEvshzWJUhY5Aa8xd9WtHwNs9tjmeFq8NnJBST6t"]}}}' http://10.0.5.40:8081
+```
+备注: 注意需要在最外围的{}花括号加上'', 请查看指令的具体使用
+
 **请求参数说明**
 请求为jsonrpc标准格式，其中：
 * method            接口名 sign_transaction_send
@@ -169,17 +168,35 @@ command line :
 
 [转账交易json文件]: https://github.com/BaerChain/cpp-lsac/wiki/%E4%BA%A4%E6%98%93RPC%E6%8E%A5%E5%8F%A3%E8%A7%A3%E6%9E%90 "转账交易json文件"
 
+* 接口响应
+```
+{
+	"id": 1,
+	"jsonrpc": "2.0",
+	"result": {
+		"hash": "0x1bf48beac1498752d0b90466e6c237887c7f4caa20a91714b935ae174806f8d1",
+		"rlp": "0xf8968005831380809400000000000000000000000000000000766f7465820100b4f3b2f10294e79fead329b69540142fabd881099c04424cc49f94d0e89b32875f5a1d68ecbfb3995263adc3439bea01843b9aca0025a077abdfc6f0b4730fc1b5833dae5ed145732c9b45b96116960629463145c33feea01415dcff697067ca59bbd0ce65b29266d8da027bcb1829d627d17e816da66cbe",
+		"sendRet": {
+			"id": 1,
+			"jsonrpc": "2.0",
+			"result": "0x1bf48beac1498752d0b90466e6c237887c7f4caa20a91714b935ae174806f8d1"
+		}
+	}
+}
+```
+
+**返回参数说明**
 1. 接口调用成功
     * hash 交易hsah
     * rlp  交易rlp数据
     * sendRet   交易成功的返回值(交易hash)
 
-2.接口调用失败
+2. 接口调用失败
     
    * 接口方法名错误           与sign_transaction接口失败相同
    * 接口参数错误            与sign_transaction接口失败相同
    * 交易json数据错误        与sign_transaction接口失败相同
-   * 签名成功且发送成功但交易失败
+   * 签名成功且发送成功但交易失败(交易nonce错误), 具体错误原因请在"result"[sendRet]["error"]
         ```
         {
             "id": 1,
@@ -199,8 +216,7 @@ command line :
             }
         }
         ```
-        此处是:签名成功且发送成功但交易失败(交易nonce错误)
-        具体错误原因请在"result"["sendRet"]["error"]
+
    * httpWallet 启动参数 --send参数错误，无法将交易发送至链
    ```
    {
