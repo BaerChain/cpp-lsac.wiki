@@ -103,27 +103,7 @@ keys     : the private key of the from address
 	}
 
 ```
-* [You can consult the code for json assembly](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 
-#### Parameter specification
-```
-from     : transfer out account address
-to       : fixed address that cannot be changed
-value    : defaults to 0
-data     : transfer transaction data, array structure
-           > type                  : fixed at 2, indicating transfer transaction
-           > m_from                : null by default
-           > m_to                  : the address to which the transfer is made
-           > m_transcation_type    : the default value is 1, representing transfer
-           > m_transcation_numbers : the amount of transfer, the default is hexadecimal system
-chainId  : chain's id, consistent with genesis chainId
-nonce    : nonce value, +1 after each execution
-gas      : gas integer for transaction execution
-gasPrice : the gasPrice integer used for each gas payment
-keys     : the private key of the from address
-```
-> Note : When to fills in other addresses and data is not empty, the default to is the contract address to be invoked, and it is generally forbidden to transfer from value (value if it has value) to to value.
-> 		 If value has a value, data also has data in it. Transfer is based on data transfer
 #### 2. request the Json file (transfer2_data.json)
 ```json
 
@@ -139,19 +119,64 @@ keys     : the private key of the from address
 	}
 
 ```
+#### 3. Request Json file (transfer3_data.json), batch transfer, this time contains two transfer data, data can not exceed 50 transfer data.
+```
+	{
+		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+		"to":"0x00000000000000000000000000000000766f7465",
+		"value":"0",
+		"data":[
+			{
+				"type":2,
+				"m_from":"e79fead329b69540142fabd881099c04424cc49f",
+				"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
+				"m_transcation_type":1,
+				"m_transcation_numbers":"0x10000"
+			},
+			{
+				"type":2,
+				"m_from":"e79fead329b69540142fabd881099c04424cc49f",
+				"m_to":"eee227766ba28fa6abc9ec8fea0c56188bbd54c5",
+				"m_transcation_type":1,
+				"m_transcation_numbers":"0x10000"
+			}
+		],
+		"chainId":"1",
+		"nonce":"0xf",
+		"gas":"0x138080",
+		"gasPrice":"0x5"
+	}
+```
+```
+Note : > When to fills in other addresses and data is not empty, the default to is the contract address to be invoked,
+			and it is generally forbidden to transfer from value (value if it has value) to to value.
+	   > If value has a value, data also has data in it. Transfer is based on data transfer
+```
+
 * [You can consult the code for json assembly](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
+
 #### Parameter specification
 ```
 from     : transfer out account address
-to       : the address where the transfer is accepted
-value    : transfer amount, in hexadecimal
-data     : transfer transaction data, this method is empty
+to       : fixed address that cannot be changed
+value    : defaults to 0
+data     : transfer transaction data, array structure. If it is transfer mode 2, the transfer will be empty
+           > type                  : fixed at 2, indicating transfer transaction
+           > m_from                : null by default
+           > m_to                  : the address to which the transfer is made
+           > m_transcation_type    : the default value is 1, representing transfer
+           > m_transcation_numbers : the amount of transfer, the default is hexadecimal system
 chainId  : chain's id, consistent with genesis chainId
 nonce    : nonce value, +1 after each execution
 gas      : gas integer for transaction execution
 gasPrice : the gasPrice integer used for each gas payment
 keys     : the private key of the from address
 ```
+
+
+* Note: For transfer operation, the accuracy is 8 bits, that is, if one BRC is needed, the value of m_transcation_numbers needs to be filled in: 100000000
+
+
 
 
 ### About the exchange
