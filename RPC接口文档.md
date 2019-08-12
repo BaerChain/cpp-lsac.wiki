@@ -150,7 +150,7 @@ curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917d
 method : 方法名,如：brc_getBalance
 params : 数组结构，参数列表
          > 数组下标0 : 账户地址，如：0xffe917db507e44e0a050227708f6af7ecf21790c
-         > 数组下标1 : 获取账户余额（可传入值为:latest,earliest,pending),默认传latest
+         > 数组下标1 : 区块情况（可传入值为:latest,earliest,pending),默认传latest,表示最新区块
 ```
 * 返回结果1
 ```
@@ -713,11 +713,11 @@ result : 表示的链ID，十六进制
 ### 查询所有竞选人和对应票数
 * 请求
 ```
-{"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","-1"]}
+{"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}
 ```
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","-1"]}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}' http://10.0.0.41:18545
 ```
 
 * 参数说明
@@ -725,7 +725,7 @@ curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db5
 method : 方法名，如：brc_getVoted
 params : 数组结构，参数列表 
          > 数组下标0 : 账户地址
-         > 数组下标1 : 区块高度,-1表示最新
+         > 数组下标1 : 区块情况（可传入值为:latest,earliest,pending),默认传latest,表示最新区块
 ```
 
 ### 返回结果

@@ -144,12 +144,12 @@ params : Parameters, that is, serialized data to be parsed, must be serialized d
 ### Get account information
 * request：
 ```
-{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params：["0xffe917db507e44e0a050227708f6af7ecf21790c","-1"]}
+{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params：["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}
 ```
 
 * example
 ```
-curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","-1"]}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}' http://10.0.0.41:18545
 ```
 
 * submit parameters
@@ -157,7 +157,7 @@ curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917d
 method : method name, such as brc_getBalance
 params : array structure, parameter list
          > array index 0 : account address, such as: 0 xffe917db507e44e0a050227708f6af7ecf21790c
-         > array index 1 : Get the account balance (passable value: latest, earliest, pending), default passes: latest
+         > array index 1 : Block situation (passable value: latest, earliest, pending), default passes: latest,represents the latest block
 ```
 
 * results 1
@@ -322,10 +322,10 @@ params : Array structure, parameter list
 
 ```
 author           : Block address
-extraData        : extra information
+extraData        : Extra information
 gasLimit         : Block defined fuel limit
 gasUsed          : The amount of fuel actually used by the block
-hash             : hash
+hash             : Hash
 logsBloom        : Brown filter
 miner            : Miner address
 number           : Block height
@@ -351,9 +351,9 @@ transactions     : Block contains transactions
         > r 		: Transaction signature
         > s 		: Transaction signature
         > to 		: Fixed address
-        > value 	: numerical value
+        > value 	: Numerical value
 transactionsRoot 	: Block transaction total hash
-uncles           	: uncle block
+uncles           	: Uncle block
 ```
 
 ### 通过交易哈希查询交易信息
@@ -402,11 +402,11 @@ params : Array structure, parameter list
 
 * Parameter Description
 ```
-baseGas          : gas base quantity
-blockHash        : block hash
-blockNumber      : block height
+baseGas          : Gas base quantity
+blockHash        : Block hash
+blockNumber      : Block height
 from             : Transaction promoter
-gas              : gas number
+gas              : Gas number
 gasPrice         : Unit price
 hash             : Transaction hash
 input		 : Serialized data of transactions
@@ -483,10 +483,10 @@ params : Array structure, parameter list
 
 ```
 author           : Block address
-extraData        : extra information
+extraData        : Extra information
 gasLimit         : Block defined fuel limit
 gasUsed          : The amount of fuel actually used by the block
-hash             : hash
+hash             : Hash
 logsBloom        : Brown filter
 miner            : Miner address
 number           : Block height
@@ -494,7 +494,7 @@ parentHash       : Parent block hash
 receiptsRoot     : Receipt hash
 sha3Uncles       : Uncle block hash
 sign             : Block signature
-size             : block size
+size             : Block size
 stateRoot        : State hash
 timestamp        : Block timestamp
 totalDifficulty  : Total difficulty of the block
@@ -512,9 +512,9 @@ transactions     : Block contains transactions
         > r 		: Transaction signature
         > s 		: Transaction signature
         > to 		: Fixed address
-        > value 	: numerical value
+        > value 	: Numerical value
 transactionsRoot : Block transaction total hash
-uncles           : uncle block
+uncles           : Uncle block
 ```
 
 ### Query transaction information based on specified block height and index
@@ -561,18 +561,18 @@ params : Array structure, parameter list
 
 * Parameter Description
 ```
-baseGas		 : base gas
-blockHash        : block hash
-blockNumber      : block height
+baseGas		 : Base gas
+blockHash        : Block hash
+blockNumber      : Block height
 from             : Transaction promoter
-gas		 : gas number
-gasPrice	 : unit price
+gas		 : Gas number
+gasPrice	 : Unit price
 hash             : Transaction hash
 input		 : Serialized data for transactions or contracts
 nonce            : Number of transactions
-to               : fixed address
+to               : Fixed address
 transactionIndex : Transaction number in the block
-value		 : numerical value 
+value		 : Numerical value 
 ```
 
 ### Query transaction information based on specified block hash and index
@@ -619,18 +619,18 @@ params : Array structure, parameter list
 
 * Parameter Description
 ```
-baseGas		 : base gas
-blockHash        : block hash
-blockNumber      : block height
+baseGas		 : Base gas
+blockHash        : Block hash
+blockNumber      : Block height
 from             : Transaction promoter
-gas		 : gas number
-gasPrice	 : unit price
+gas		 : Gas number
+gasPrice	 : Unit price
 hash             : Transaction hash
 input		 : Serialized data for transactions or contracts
 nonce            : Number of transactions
-to               : fixed address
+to               : Fixed address
 transactionIndex : Transaction number in the block
-value		 : numerical value 
+value		 : Numerical value 
 ```
 
 ### Get transaction credentials
@@ -673,17 +673,17 @@ params : array structure, parameter list, default is 1 element
 ```
 * parameter description
 ```
-blockHash        : the hash in the block on the exchange
-blockNumber      : the blockNumber in the exchange
-contractAddress  : the contractAddress when the contract is deployed; Otherwise, it is a random value
-from             : transaction sender address
-logs             : an array of the log objects generated by the transaction
-logsBloom        : bloom filter, lightweight client for fast extraction of related logs
-stateRoot        : transaction status root
+blockHash        : The hash in the block on the exchange
+blockNumber      : The blockNumber in the exchange
+contractAddress  : The contractAddress when the contract is deployed; Otherwise, it is a random value
+from             : Transaction sender address
+logs             : An array of the log objects generated by the transaction
+logsBloom        : Bloom filter, lightweight client for fast extraction of related logs
+stateRoot        : Transaction status root
 status           : Transaction status 1 indicates success and 0 indicates failure
-to               : the transaction receiver address, which is null for the contract creation transaction
-transactionHash  : transactionHash
-transactionIndex : the index number of a transaction within a block
+to               : The transaction receiver address, which is null for the contract creation transaction
+transactionHash  : TransactionHash
+transactionIndex : The index number of a transaction within a block
 ```
 
 ### Get the chain ID
@@ -719,11 +719,11 @@ result : Represented chain ID, hexadecimal
 ### Query all candidates and their corresponding votes
 * request
 ```
-{"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","-1"]}
+{"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}
 ```
 * example
 ```
-curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","-1"]}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}' http://10.0.0.41:18545
 ```
 
 * parameter description
@@ -731,7 +731,7 @@ curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db5
 method : method name, such as:brc_getVoted
 params : Array structure, parameter list 
          > Array subscript 0: account address
-         > Array subscript 1: block height, -1 represents the latest
+         > Array subscript 1: Block situation (passable value: latest, earliest, pending), default passes: latest,represents the latest block
 ```
 
 * results
