@@ -150,7 +150,7 @@ keys     : from地址的私钥
 
 ```
 备注 ： > 当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中
-			转出value(value如果也有值)的值到to中，一般禁止此种操作
+	转出value(value如果也有值)的值到to中，一般禁止此种操作
        > 如果value有数值,data里面也有数据,转账则以data数据的转账为准
 ```
 
@@ -229,8 +229,10 @@ gas      : 为交易执行提供的 gas 整数
 gasPrice : 用于每一个支付 gas 的 gasPrice 整数
 keys     : 挂单地址私钥
 ```
-> 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
-
+```
+备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，
+	且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
+```
 #### 撤单交易, 请求Json文件(cancel_data.json)
 
 ```json
