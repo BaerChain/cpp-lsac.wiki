@@ -12,7 +12,7 @@
 * [BaerChain-合约部署及执行流程(contract)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%90%88%E7%BA%A6%E9%83%A8%E7%BD%B2%E5%8F%8A%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B)
 * [BaerChain-投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93(vote))
 * [BaerChain-挂单交易(pendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93(pendingOrder))
-* [BaerChain-撤单交易(cancelPendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%92%A4%E5%8D%95%E4%BA%A4%E6%98%93(cancelPendingOrder)
+* [BaerChain-撤单交易(cancelPendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%92%A4%E5%8D%95%E4%BA%A4%E6%98%93(cancelPendingOrder))
 * [BaerChain-转账交易(brcTranscation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation))
 * [BearChain-在线钱包使用](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%9C%A8%E7%BA%BF%E9%92%B1%E5%8C%85%E4%BD%BF%E7%94%A8)
 * [BaerChain-RPC接口文档](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-RPC%E6%8E%A5%E5%8F%A3%E6%96%87%E6%A1%A3)
