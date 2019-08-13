@@ -1,21 +1,21 @@
 ### 根据指定区块高度和索引查询交易信息
 * 请求
 ```
-{"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["947","0"],"id":17}
+{"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["947","0x0"],"id":17}
 
 ```
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["947","0"],"id":17}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["947","0x0"],"id":17}' http://10.0.0.41:18545
 ```
 
 * 参数说明
 ```
 method : 方法名
 params : 数组结构，参数列表
-         > 数组下标0：区块高度 or 区块哈希，如： 0x1a7a749eb4d83db06d1797726ba8357afd5d07f962f9631d8623e11389b1052a or 947
-         > 数组下标1：指定区块中交易序号
+         > 数组下标0：区块高度,10进制
+         > 数组下标1：指定区块中交易序号,16进制
 ```
 
 * 返回结果

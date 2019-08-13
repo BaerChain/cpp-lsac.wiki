@@ -13,7 +13,7 @@ curl -d '{"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["17", true],
 ```
 method : 方法名,如：brc_getBlockByNumber
 params : 数组结构，参数列表
-         > 数组下标0：区块高度，如：17
+         > 数组下标0：区块高度，如：17,10进制
          > 数组下标1：指定返回参数是否包含交易信息，默认为：true
 ```
 

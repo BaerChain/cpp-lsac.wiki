@@ -13,7 +13,7 @@ curl -d '{"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["17", true],
 ```
 method : Method name,such as：brc_getBlockByNumber
 params : Array structure, parameter list
-         > Array subscript 0：block height，such as：17
+         > Array subscript 0：block height，such as：17,decimal system
          > Array subscript 1：Specify whether the return parameter contains transaction information. The default is true
 ```
 

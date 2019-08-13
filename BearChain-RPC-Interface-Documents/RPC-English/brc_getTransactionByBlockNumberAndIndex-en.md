@@ -1,21 +1,21 @@
 ### Query transaction information based on specified block height and index
 * request
 ```
-{"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["947","0"],"id":17}
+{"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["947","0x0"],"id":17}
 
 ```
 
 * Instruction example
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["947","0"],"id":17}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["947","0x0"],"id":17}' http://10.0.0.41:18545
 ```
 
 * Parameter Description
 ```
 method : Method name
 params : Array structure, parameter list
-         > Array subscript 0: block height
-         > Array subscript 1: Transaction Number in Designated Block
+         > Array subscript 0: block height,
+         > Array subscript 1: Transaction Number in Designated Block,Hexadecimal system,Decimal system
 ```
 
 * Return result
