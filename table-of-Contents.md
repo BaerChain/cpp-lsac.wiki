@@ -16,3 +16,4 @@
 * [brc_getPendingOrderPoolForAddr](https://github.com/BaerChain/cpp-lsac/wiki/brc_getPendingOrderPoolForAddr-en)
 * [brc_getSuccessPendingOrder](https://github.com/BaerChain/cpp-lsac/wiki/brc_getSuccessPendingOrder-en)
 * [brc_getSuccessPendingOrderForAddr](https://github.com/BaerChain/cpp-lsac/wiki/brc_getSuccessPendingOrderForAddr-en)
+* [BaerChain Question & Answer](https://github.com/BaerChain/cpp-lsac/wiki/BearChain-QuestionAndAnswer)
