@@ -11,7 +11,7 @@
 * [BaerChain Contract deployment process](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-Contract-deployment-process)
 * [BaerChain-coupling-system-RPC-interface](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-coupling-system-RPC-interface)
 * [RPC-Interface-document](https://github.com/BaerChain/cpp-lsac/wiki/RPC-Interface-document)
-* [Proposal_contract](https://github.com/BaerChain/cpp-lsac/wiki/Proposal_contract)
+* [Proposal_contract](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-Contract-deployment-process)
 * [BaerChain Question & Answer](https://github.com/BaerChain/cpp-lsac/wiki/BearChain-QuestionAndAnswer)
 * [brc_getPendingOrderPool](https://github.com/BaerChain/cpp-lsac/wiki/brc_getPendingOrderPool-en)
 * [brc_getPendingOrderPoolForAddr](https://github.com/BaerChain/cpp-lsac/wiki/brc_getPendingOrderPoolForAddr-en)
