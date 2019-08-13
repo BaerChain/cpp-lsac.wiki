@@ -36,7 +36,7 @@ data     : 类型为string,挂单详细数据
            > m_buy_type   : 类型为int,价格类型(0 : 市价, 1 : 限价) 
                             注 : (1)当m_buy_type为1时，m_num和m_price不能为0
                                  (2)m_type为2,m_buy_type为0，m_num为0，m_pirce不能为0
-				(3)m_type为1,m_buy_type为0，m_num不能为0，m_pirce为0
+				 (3)m_type为1,m_buy_type为0，m_num不能为0，m_pirce为0
                                  (4)以市价挂单时(即m_buy_type为0时)，交易池中需要有能将其戳和成功的对应的单，否则，校检不能通过，导致不能挂单
            > m_num        : 类型为string,16进制,买、卖的数量(cookie) (数量为8位精度，即1颗Cookie为100000000;可传入最小值为10000,表示0.0001颗Cookie;此时规定m_num的值转换为10进制时必须以4个0结尾)
            > m_price      : 类型为string,16进制,当m_buy_type为1时，为买、卖每个cookie的单价（单价为8位精度，即单价1为100000000;可传入最小值为10000,表示单价的0.0001;此时规定m_price的值转换为10进制时必须以4个0结尾）
