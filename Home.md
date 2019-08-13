@@ -36,4 +36,17 @@
 * [brc_getTransactionByBlockHashAndIndex](https://github.com/BaerChain/cpp-lsac/wiki/brc_getTransactionByBlockHashAndIndex-cn)
 * [brc_getTransactionReceipt](https://github.com/BaerChain/cpp-lsac/wiki/brc_getTransactionReceipt-cn)
 * [brc_chainId](https://github.com/BaerChain/cpp-lsac/wiki/brc_chainId-cn)
+* [brc_coinbase](https://github.com/BaerChain/cpp-lsac/wiki/brc_coinbase-cn)
+* [brc_gasPrice](https://github.com/BaerChain/cpp-lsac/wiki/brc_gasPrice-cn)
+* [brc_getBallot](https://github.com/BaerChain/cpp-lsac/wiki/brc_getBallot-cn)
+* [brc_getBlockTransactionCountByNumber](https://github.com/BaerChain/cpp-lsac/wiki/brc_getBlockTransactionCountByNumber-cn)
+* [brc_getElector](https://github.com/BaerChain/cpp-lsac/wiki/brc_getElector-cn)
+* [brc_getObtainVote](https://github.com/BaerChain/cpp-lsac/wiki/brc_getObtainVote-cn)
+* [brc_getTransactionCount](https://github.com/BaerChain/cpp-lsac/wiki/brc_getTransactionCount-cn)
+* [brc_getUncleCountByBlockHash](https://github.com/BaerChain/cpp-lsac/wiki/brc_getUncleCountByBlockHash-cn)
+* [brc_protocolVersion](https://github.com/BaerChain/cpp-lsac/wiki/brc_protocolVersion-cn)
+
+
+
+
 
