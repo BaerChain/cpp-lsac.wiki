@@ -178,6 +178,20 @@ params : Parameters, that is, serialized data to be parsed, must be serialized d
 ```
 
 
+* If the incoming data is incorrect (including both deployment and execution contracts are not resolved), the following error is returned
+```
+{
+	"error": {
+		"code": 0,
+		"data": null,
+		"message": "Invalid data format!"
+	},
+	"id": 1,
+	"jsonrpc": "2.0"
+}
+```
+
+
 ### Get account information
 * request：
 ```
