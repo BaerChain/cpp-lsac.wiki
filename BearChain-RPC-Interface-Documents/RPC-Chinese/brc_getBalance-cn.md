@@ -14,7 +14,7 @@ curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917d
 method : 方法名,如：brc_getBalance
 params : 数组结构，参数列表
          > 数组下标0 : 账户地址，如：0xffe917db507e44e0a050227708f6af7ecf21790c
-         > 数组下标1 : 区块情况（可传入值为:latest,earliest,pending),默认传latest,表示最新区块
+         > 数组下标1 : 区块高度（可传入值为:latest,earliest,pending),默认传latest,表示最新区块
 ```
 * 返回结果1
 ```

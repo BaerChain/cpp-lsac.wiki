@@ -14,7 +14,7 @@ curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917d
 method : method name, such as brc_getBalance
 params : array structure, parameter list
          > array index 0 : account address, such as: 0 xffe917db507e44e0a050227708f6af7ecf21790c
-         > array index 1 : Block situation (passable value: latest, earliest, pending), default passes: latest,represents the latest block
+         > array index 1 : Block height (passable value: latest, earliest, pending), default passes: latest,represents the latest block
 ```
 
 * results 1
