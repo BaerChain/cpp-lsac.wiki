@@ -35,8 +35,9 @@ data     : 类型为string,挂单详细数据
            > m_token_type : 类型为int,币种(1 : cookie)
            > m_buy_type   : 类型为int,价格类型(0 : 市价, 1 : 限价) 
                             注 : (1)当m_buy_type为1时，m_num和m_price不能为0
-                                 (2)当m_buy_type为0时，m_num为0，m_pirce不为为0
-                                 (3)以市价挂单时(即m_buy_type为0时)，交易池中需要有能将其戳和成功的对应的单，否则，校检不能通过，导致不能挂单
+                                 (2)m_type为2,m_buy_type为0，m_num为0，m_pirce不能为0
+								 (3)m_type为1,m_buy_type为0，m_num不能为0，m_pirce为0
+                                 (4)以市价挂单时(即m_buy_type为0时)，交易池中需要有能将其戳和成功的对应的单，否则，校检不能通过，导致不能挂单
            > m_num        : 类型为string,16进制,买、卖的数量(cookie) (数量为8位精度，即1颗Cookie为100000000;可传入最小值为10000,表示0.0001颗Cookie;此时规定m_num的值转换为10进制时必须以4个0结尾)
            > m_price      : 类型为string,16进制,当m_buy_type为1时，为买、卖每个cookie的单价（单价为8位精度，即单价1为100000000;可传入最小值为10000,表示单价的0.0001;此时规定m_price的值转换为10进制时必须以4个0结尾）
                             当m_buy_type为0时，为买、卖cookie的总价（总价为8位精度，发起交易时为100000000,即传入的最小值为100000000;此时规定此时规定m_price的值转换为10进制时必须以8个0结尾）
@@ -221,9 +222,43 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b3287
 	}
 }
 ```
-#### 4. 以市价卖cookie需要查看此时是否有市价的买单,如果没有,则挂单不成功
+#### 4. 以市价卖cookie时,如果此时买盘没有对应的买单,则挂单不成功
+```
+{
+	"from":"e79fead329b69540142fabd881099c04424cc49f",
+	"to":"0x00000000000000000000000000000000766f7465",
+	"value":"0",
+	"data":[
+		{
+			"type":3,
+			"m_from":"e79fead329b69540142fabd881099c04424cc49f",
+			"m_type":1,          (1表示卖)
+			"m_token_type":1,    (1表示cookie)
+			"m_buy_type":0,      (0表示市价)
+			"m_num":"0x5f5e100", (转换为10进制得100000000,8位精度为1,此时表示卖掉1个cookie)
+			"m_price":"0"
+		}
+	],
+	"chainId":"0x1",
+	"nonce":"0x2",
+	"gas":"0x9c40",
+	"gasPrice":"0x5"
+}
+```
+> 备注: 如果此时以市价卖cookie时,如果此时买盘没有对应的买单,则会显示校检不过,没有对应的单,如下:
+```
+{
+	"error": {
+		"code": 0,
+		"data": null,
+		"message": "verifyPendingorder failed :There is no order for the corresponding order pool!"
+	},
+	"id": 1,
+	"jsonrpc": "2.0"
+}
+```
 
-* 备注: 更多撮合挂单交易(pendingOrder)查询接口请查看[BaerChain撮合系统RPC接口](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain%E6%92%AE%E5%90%88%E7%B3%BB%E7%BB%9FRPC%E6%8E%A5%E5%8F%A3)
+#### 更多撮合挂单交易(pendingOrder)查询接口请查看[BaerChain撮合系统RPC接口](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain%E6%92%AE%E5%90%88%E7%B3%BB%E7%BB%9FRPC%E6%8E%A5%E5%8F%A3)
 
 
 
