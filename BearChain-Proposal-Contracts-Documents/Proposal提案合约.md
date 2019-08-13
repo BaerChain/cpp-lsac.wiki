@@ -46,7 +46,7 @@ voteThoughId(uint id, bool isOk)
 ```
 * (5)获取某提案是否通过，赞成票大于反对票，且51个节点超过半数投赞成票(即赞成票大于等于26)
 ```
-isProposalPassed(uint id)
+_isProposalPassed(uint id)
 ```
 * (6)获取某提案的创建时间
 ```
