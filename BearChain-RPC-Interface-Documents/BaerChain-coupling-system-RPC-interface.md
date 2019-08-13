@@ -4,12 +4,12 @@
 *	request
 
 ```
-{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["sell", "BRC", "10","-1"],"id":1}
+{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["sell", "BRC", "10","latest"],"id":1}
 ```
 
 *	Example
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["sell", "BRC", "10","-1"],"id":1}' http://10.0.0.41:18545
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["sell", "BRC", "10","latest"],"id":1}' http://10.0.0.41:18545
 ```
 
 * Parameter description
@@ -19,6 +19,7 @@ Params: [required] parameter list, array structure
         > array index 0 : buy or sell type 
         > array index 1 : currency type：FUEL(in this case, "buy")
         > array index 2 : amount of data, default is 10(in this case, "FUEL")
+		> array index 3 : block hegiht (passable value: latest, earliest, pending), default passes: latest,represents the latest block
 ```
 * results
 ```json
@@ -61,11 +62,11 @@ token_amount     : the number of outstanding transactions(8-bit precision, such 
 ### Gets the matching transaction at the specified address
 * request:
 ```
-{"jsonrpc":"2.0","method":"brc_getPendingOrderPoolForAddr","params":["0xe523e7c59a0725afd08bc9751c89eed6f8e16dec", "10", "-1"],"id":1}
+{"jsonrpc":"2.0","method":"brc_getPendingOrderPoolForAddr","params":["0xe523e7c59a0725afd08bc9751c89eed6f8e16dec", "10", "latest"],"id":1}
 ```
 * Example
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPoolForAddr","params":["0xe523e7c59a0725afd08bc9751c89eed6f8e16dec", "10", "-1"],"id":1}' http://10.0.0.41:18545
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPoolForAddr","params":["0xe523e7c59a0725afd08bc9751c89eed6f8e16dec", "10", "latest"],"id":1}' http://10.0.0.41:18545
 ```
 * Parameter description
 ```
@@ -73,7 +74,7 @@ method : [required], the method name, such as: brc_getPendingOrderPoolForAddr
 params : [required], parameter list, array structure
          > array index 0 : Originator address, such as: 0 xffe917db507e44e0a050227708f6af7ecf21790c
          > array index 1 : data size, default is 10
-         > array index 2 : block height -1 represents the latest
+         > array index 2 : block height (passable value: latest, earliest, pending), default passes: latest,represents the latest block
 ```
 * results
 ```json
@@ -116,18 +117,18 @@ token_amount     : the number of outstanding transactions(8-bit precision, such 
 ### Get the matching transaction that has succeeded
 * request
 ```
-{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "-1"],"id":1}
+{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "latest"],"id":1}
 ```
 * Example
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "-1"],"id":1}' http://10.0.0.41:18545
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "latest"],"id":1}' http://10.0.0.41:18545
 ```
 * parameter description
 ```
 method : method name, as brc_getSuccessPendingOrder
 params : array structure, parameter list
          > Array index 0 : volume, default is 100
-         > array index 1 : block height,-1 is the latest
+         > array index 1 : block height,(passable value: latest, earliest, pending), default passes: latest,represents the latest block
 ```
 * results
 
@@ -180,11 +181,11 @@ price            : the unit price(8-bit precision)
 ### Get transaction whose specified address has been pinched successfully 
 * request
 ```
-{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrderForAddr","params":["0xffe917db507e44e0a050227708f6af7ecf21790c", "1562312503000", "1562312603000", "30", "-1"],"id":1}
+{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrderForAddr","params":["0xffe917db507e44e0a050227708f6af7ecf21790c", "1562312503000", "1562312603000", "30", "latest"],"id":1}
 ```
 * Example
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrderForAddr","params":["0x41ff923c81d7a47f262f9fca7359014cdc19c7f7", "1562312503000", "1562312603000", "30", "-1"],"id":1}' http://10.0.0.41:18545
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrderForAddr","params":["0x41ff923c81d7a47f262f9fca7359014cdc19c7f7", "1562312503000", "1562312603000", "30", "latest"],"id":1}' http://10.0.0.41:18545
 ```
 * parameter description
 ```
@@ -194,7 +195,7 @@ params : array structure, parameter list
          > array index 1 : Time to start the query(Need to be decima)
          > Array index 2 : The world of ending queries (must be longer than the time of starting queries, need to be decima)
          > Array index 3 : Number of successfully matched transactions queried (Max. 50)
-         > array index 4 : block height,-1 is the latest
+         > array index 4 : block height,(passable value: latest, earliest, pending), default passes: latest,represents the latest block
 ```
 * results
 

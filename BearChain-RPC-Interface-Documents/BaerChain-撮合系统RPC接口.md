@@ -4,12 +4,12 @@
 *	请求
 
 ```
-{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["sell", "FUEL", "10","-1"],"id":1}
+{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["sell", "FUEL", "10","latest"],"id":1}
 ```
 
 *	指令示例
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["sell", "FUEL", "10","-1"],"id":1}' http://10.0.0.41:18545
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["sell", "FUEL", "10","latest"],"id":1}' http://10.0.0.41:18545
 ```
 
 
@@ -20,7 +20,7 @@ params : [必填] 参数列表，数组结构
          > 数组下标0 ： 买、卖类型，buy表示买、sell表示卖(本例为"sell")
          > 数组下标1 ： 币种类型，FUEL(Cookie)
          > 数组下标2 ： 数据量，默认为10
-         > 数组下标3 ： 区块高度,-1表示最新
+         > 数组下标3 ： 区块高度,(可传入值为:latest,earliest,pending),默认传latest,表示最新区块
 ```
 
 * 返回结果
@@ -58,8 +58,8 @@ create_time      : 交易发起的时间戳
 order_token_type : 币种类型，FUEL(Cookie)
 order_type       : 买卖类型，buy表示买，sell表示卖
 price            : 单价 (8位精度，如：单价为2，那么则输入200000000)
-source_amount    : 总共挂出数量（8位精度，如：卖2枚Cookie，则是200000000）
-token_amount     : 未成交的数量（8位精度，如：未成交数量为1.8枚，则是180000000）
+source_amount    : 总共挂出数量（8位精度，如：卖2个Cookie，则是200000000）
+token_amount     : 未成交的数量（8位精度，如：未成交数量为1.8个，则是180000000）
 ```
 
 
@@ -67,12 +67,12 @@ token_amount     : 未成交的数量（8位精度，如：未成交数量为1.8
 
 *	请求：
 ```
-{"jsonrpc":"2.0","method":"brc_getPendingOrderPoolForAddr","params":["0xffe917db507e44e0a050227708f6af7ecf21790c", "10", "-1"],"id":1}
+{"jsonrpc":"2.0","method":"brc_getPendingOrderPoolForAddr","params":["0xffe917db507e44e0a050227708f6af7ecf21790c", "10", "latest"],"id":1}
 ```
 
 *	指令示例
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPoolForAddr","params":["0xe523e7c59a0725afd08bc9751c89eed6f8e16dec", "10", "-1"],"id":1}' http://10.0.0.41:18545
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPoolForAddr","params":["0xe523e7c59a0725afd08bc9751c89eed6f8e16dec", "10", "latest"],"id":1}' http://10.0.0.41:18545
 ```
 
 * 参数说明
@@ -81,7 +81,7 @@ method : [必填]，方法名，如：brc_getPendingOrderPoolForAddr
 params : [必填]，参数列表，数组结构
          > 数组下标0 ：发起交易地址，如：0xe523e7c59a0725afd08bc9751c89eed6f8e16dec
          > 数组下标1 ：数据量，默认为10
-         > 数组下标2 ：区块高度，-1表示最新
+         > 数组下标2 ：区块高度，(可传入值为:latest,earliest,pending),默认传latest,表示最新区块
 ```
 *	返回结果
 ```json
@@ -118,20 +118,20 @@ create_time      : 交易发起的时间戳
 order_token_type : 币种类型，FUEL(Cookie)
 order_type       : 买卖类型，buy表示买，sell表示卖
 price            : 单价(8位精度，如：单价为1，那么则输入100000000)
-source_amount    : 总共挂出数量（8位精度，如：卖1枚Cookie，则是100000000）
-token_amount     : 未成交的数量 (8位精度，如：未成交数量为0.8枚，则是80000000）
+source_amount    : 总共挂出数量（8位精度，如：卖1个Cookie，则是100000000）
+token_amount     : 未成交的数量 (8位精度，如：未成交数量为0.8个，则是80000000）
 ```
 
 
 ### 获取已经成功的撮合交易
 *	请求：
 ```
-{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "-1"],"id":1}
+{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "latest"],"id":1}
 ```
 
 *	指令示例
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "-1"],"id":1}' http://10.0.0.41:18545
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "latest"],"id":1}' http://10.0.0.41:18545
 ```
 
 * 参数说明
@@ -139,7 +139,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","par
 method : 方法名，如：brc_getSuccessPendingOrder 
 params : 数组结构，参数列表
          > 数组下标0 : 交易量,默认为100
-         > 数组下标1 : 区块高度,-1表示最新
+         > 数组下标1 : 区块高度,(可传入值为:latest,earliest,pending),默认传latest,表示最新区块
 ```
 
 *	返回结果
@@ -190,11 +190,11 @@ price            : 单价（8位精度）
 ### 获取指定地址已经撮合成功的交易
 *	请求
 ```
-{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrderForAddr","params":["0xffe917db507e44e0a050227708f6af7ecf21790c", "1562312503000", "1562312603000", "30", "-1"],"id":1}
+{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrderForAddr","params":["0xffe917db507e44e0a050227708f6af7ecf21790c", "1562312503000", "1562312603000", "30", "latest"],"id":1}
 ```
 *	指令示例
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrderForAddr","params":["0x41ff923c81d7a47f262f9fca7359014cdc19c7f7", "1562312503000", "1562312603000", "30", "-1"],"id":1}' http://10.0.0.41:18545
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrderForAddr","params":["0x41ff923c81d7a47f262f9fca7359014cdc19c7f7", "1562312503000", "1562312603000", "30", "latest"],"id":1}' http://10.0.0.41:18545
 ```
 *	参数说明
 ```
@@ -204,7 +204,7 @@ params : [必填]，参数例表，数组结构
 		 > 数组下标1 : 开始查询的时间(需要为十进制)
 		 > 数组下标2 : 结束查询的世间(必须大于开始查询的时间,时间需要为十进制)
 		 > 数组下标3 : 查询的撮合成功的交易数量(最大不能超过50条)
-		 > 数组下标4 : 区块高度，-1表示最新 
+		 > 数组下标4 : 区块高度，(可传入值为:latest,earliest,pending),默认传latest,表示最新区块 
 ```
 *	返回结果
 ```
