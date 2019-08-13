@@ -67,9 +67,9 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction","params":{ "param":
 **请求参数说明**
 请求为jsonrpc标准格式，其中：
 * method            接口名 sign_transaction
-* params            交易 json数据，此处使用的是 [转账交易json][转账交易json文件] 如果要执行其他交易可用其他[交易json]( https://github.com/BaerChain/cpp-lsac/wiki/%E4%BA%A4%E6%98%93RPC%E6%8E%A5%E5%8F%A3%E8%A7%A3%E6%9E%90  "交易json")
+* params            交易 json数据，此处使用的是: [转账交易(brcTranscation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation)), 
+					如果要执行其他交易可用其他: [投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93(vote)),[挂单交易(pendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93(pendingOrder))
 
-[转账交易json文件]: https://github.com/BaerChain/cpp-lsac/wiki/%E4%BA%A4%E6%98%93RPC%E6%8E%A5%E5%8F%A3%E8%A7%A3%E6%9E%90 "转账交易json文件"
 
 * 接口相应
 ```
@@ -164,9 +164,7 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction_send","params":{ "pa
 **请求参数说明**
 请求为jsonrpc标准格式，其中：
 * method            接口名 sign_transaction_send
-* params            交易 json数据，此处使用的是 [转账交易json][转账交易json文件]
-
-[转账交易json文件]: https://github.com/BaerChain/cpp-lsac/wiki/%E4%BA%A4%E6%98%93RPC%E6%8E%A5%E5%8F%A3%E8%A7%A3%E6%9E%90 "转账交易json文件"
+* params            交易 json数据，本次使用: [转账交易(brcTranscation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation)),如果要执行其他交易可用其他: [投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93(vote)),[挂单交易(pendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93(pendingOrder))
 
 * 接口响应
 ```
@@ -196,7 +194,7 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction_send","params":{ "pa
    * 接口方法名错误           与sign_transaction接口失败相同
    * 接口参数错误            与sign_transaction接口失败相同
    * 交易json数据错误        与sign_transaction接口失败相同
-   * 签名成功且发送成功但交易失败(交易nonce错误), 具体错误原因请在"result"[sendRet]["error"]
+   * 签名成功且发送成功但交易失败(交易nonce错误), 具体错误原因如下返回的"error"字段
         ```
         {
             "id": 1,
