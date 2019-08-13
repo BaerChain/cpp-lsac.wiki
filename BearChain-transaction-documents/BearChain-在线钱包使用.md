@@ -164,7 +164,7 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction_send","params":{ "pa
 **请求参数说明**
 请求为jsonrpc标准格式，其中：
 * method            接口名 sign_transaction_send
-* params            交易 json数据， [转账交易(brcTranscation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation))
+* params            交易 json数据，本次使用: [转账交易(brcTranscation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation)),如果要执行其他交易可用其他: [投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93(vote)),[挂单交易(pendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93(pendingOrder))
 
 * 接口响应
 ```
