@@ -1,5 +1,5 @@
 ## BaerChain coupling system RPC interface
-### Gets the matching transaction at the specified address
+### brc_getPendingOrderPoolForAddr : Gets the matching transaction at the specified address
 * request:
 ```
 {"jsonrpc":"2.0","method":"brc_getPendingOrderPoolForAddr","params":["0xe523e7c59a0725afd08bc9751c89eed6f8e16dec", "10", "latest"],"id":1}

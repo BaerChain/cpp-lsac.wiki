@@ -1,4 +1,4 @@
-### Get information about the specified block
+### brc_getBlockByNumber : Get information about the specified block
 * request
 ```
 {"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["17", true],"id":1}

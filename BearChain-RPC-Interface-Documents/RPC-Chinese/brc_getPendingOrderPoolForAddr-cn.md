@@ -1,5 +1,5 @@
 ## BaerChain撮合系统RPC接口
-### 获取指定地址的撮合交易
+### brc_getPendingOrderPoolForAddr : 获取指定地址的撮合交易
 
 *	请求：
 ```

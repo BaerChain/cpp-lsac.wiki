@@ -1,4 +1,4 @@
-### 获取指定区块的信息
+### brc_getBlockByNumber : 获取指定区块的信息
 * 请求
 ```
 {"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["17", true],"id":1}

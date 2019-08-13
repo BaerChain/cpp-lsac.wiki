@@ -1,4 +1,4 @@
-### 根据指定区块高度和索引查询交易信息
+### brc_getTransactionByBlockNumberAndIndex : 根据指定区块高度和索引查询交易信息
 * 请求
 ```
 {"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["947","0x0"],"id":17}

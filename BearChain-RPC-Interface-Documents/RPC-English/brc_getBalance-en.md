@@ -1,4 +1,4 @@
-### Get account information
+### brc_getBalance : Get account information
 * request：
 ```
 {"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params：["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}

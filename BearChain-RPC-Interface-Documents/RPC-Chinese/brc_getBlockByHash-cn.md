@@ -1,4 +1,4 @@
-### 通过区块哈希查询区块
+### brc_getBlockByHash : 通过区块哈希查询区块
 * 请求
 ```
 {"jsonrpc":"2.0","method":"brc_getBlockByHash","params":["0x1a7a749eb4d83db06d1797726ba8357afd5d07f962f9631d8623e11389b1052a",true],"id":17}

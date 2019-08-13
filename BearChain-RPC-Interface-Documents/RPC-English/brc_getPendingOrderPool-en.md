@@ -1,5 +1,5 @@
 ## BaerChain coupling system RPC interface
-### Get orders that exist in the trading pool
+### brc_getPendingOrderPool : Get orders that exist in the trading pool
 *	request
 
 ```

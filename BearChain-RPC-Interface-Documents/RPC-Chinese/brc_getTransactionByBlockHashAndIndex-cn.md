@@ -1,4 +1,4 @@
-### 根据指定区块hash和索引查询交易信息
+### brc_getTransactionByBlockHashAndIndex : 根据指定区块hash和索引查询交易信息
 * 请求
 ```
 '{"jsonrpc":"2.0","method":"brc_getTransactionByBlockHashAndIndex","params":["0x30fe211d23791fc810abcc9997a76f5657b77c3d75d490feb72b871443f553f7","0x0"],"id":17}'

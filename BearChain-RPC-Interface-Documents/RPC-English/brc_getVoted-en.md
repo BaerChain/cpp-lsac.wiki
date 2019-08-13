@@ -1,4 +1,4 @@
-### Query all candidates and their corresponding votes
+### brc_getVoted : Query all candidates and their corresponding votes
 * request
 ```
 {"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}

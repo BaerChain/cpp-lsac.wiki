@@ -1,4 +1,4 @@
-### 获取链ID
+### brc_chainId : 获取链ID
 * 请求
 ```
 {"jsonrpc":"2.0","id":20,"method":"brc_chainId","params":[]}

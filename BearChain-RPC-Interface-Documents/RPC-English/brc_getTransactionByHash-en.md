@@ -1,4 +1,4 @@
-### 通过交易哈希查询交易信息
+### brc_getTransactionByHash : Search for transaction information through transaction hash
 * require
 ```
 {"jsonrpc":"2.0","method":"brc_getTransactionByHash","params":["0xab45b5f8b7fc89bcd01dc7b84e90f14286ceafe169245034e0cf456dffee3fe1"],"id":17}

@@ -1,4 +1,4 @@
-### Get block height
+### brc_blockNumber : Get block height
 * request
 ```
 {"jsonrpc":"2.0","method":"brc_blockNumber","params":[],"id":17}

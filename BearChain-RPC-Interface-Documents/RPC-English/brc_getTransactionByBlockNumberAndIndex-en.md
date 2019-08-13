@@ -1,4 +1,4 @@
-### Query transaction information based on specified block height and index
+### brc_getTransactionByBlockNumberAndIndex : Query transaction information based on specified block height and index
 * request
 ```
 {"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["947","0x0"],"id":17}

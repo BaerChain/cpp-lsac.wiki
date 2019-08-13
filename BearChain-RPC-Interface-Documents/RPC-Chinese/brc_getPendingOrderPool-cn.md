@@ -1,5 +1,5 @@
 ## BaerChain撮合系统RPC接口
-### 获取交易池中存在的订单
+### brc_getPendingOrderPool : 获取交易池中存在的订单
 *	请求
 
 ```

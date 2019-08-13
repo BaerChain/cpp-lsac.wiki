@@ -1,5 +1,5 @@
 ## BaerChain coupling system RPC interface
-### Get the matching transaction that has succeeded
+### brc_getSuccessPendingOrder : Get the matching transaction that has succeeded
 * request
 ```
 {"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "latest"],"id":1}

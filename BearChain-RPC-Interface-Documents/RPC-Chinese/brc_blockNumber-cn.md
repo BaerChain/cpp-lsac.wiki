@@ -1,5 +1,5 @@
 
-### 获取区块高度
+### brc_blockNumber : 获取区块高度
 * 请求
 ```
 {"jsonrpc":"2.0","method":"brc_blockNumber","params":[],"id":17}

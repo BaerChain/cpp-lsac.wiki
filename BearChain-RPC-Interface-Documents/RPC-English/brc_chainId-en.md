@@ -1,4 +1,4 @@
-### Get the chain ID
+### brc_chainId : Get the chain ID
 * request
 ```
 {"jsonrpc":"2.0","id":20,"method":"brc_chainId","params":[]}

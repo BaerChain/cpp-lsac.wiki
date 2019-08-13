@@ -1,4 +1,4 @@
-### Get transaction credentials
+### brc_getTransactionReceipt :　Get transaction credentials
 * request
 ```
 {"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"],"id":1}

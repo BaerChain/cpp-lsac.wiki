@@ -1,5 +1,5 @@
 ## BaerChain coupling system RPC interface
-### Get transaction whose specified address has been pinched successfully 
+### brc_getSuccessPendingOrderForAddr : Get transaction whose specified address has been pinched successfully 
 * request
 ```
 {"jsonrpc":"2.0","method":"brc_getSuccessPendingOrderForAddr","params":["0xffe917db507e44e0a050227708f6af7ecf21790c", "1562312503000", "1562312603000", "30", "latest"],"id":1}

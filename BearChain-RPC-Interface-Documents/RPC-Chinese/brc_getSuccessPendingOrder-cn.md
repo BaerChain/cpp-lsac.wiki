@@ -1,5 +1,5 @@
 ## BaerChain撮合系统RPC接口
-### 获取已经成功的撮合交易
+### brc_getPendingOrderPoolForAddr : 获取已经成功的撮合交易
 *	请求：
 ```
 {"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "latest"],"id":1}

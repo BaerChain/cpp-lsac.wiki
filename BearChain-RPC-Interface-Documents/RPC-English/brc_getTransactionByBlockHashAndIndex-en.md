@@ -1,4 +1,4 @@
-### Query transaction information based on specified block hash and index
+### brc_getTransactionByBlockHashAndIndex : Query transaction information based on specified block hash and index
 * request
 ```
 '{"jsonrpc":"2.0","method":"brc_getTransactionByBlockHashAndIndex","params":["0x30fe211d23791fc810abcc9997a76f5657b77c3d75d490feb72b871443f553f7","0"],"id":17}'
