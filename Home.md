@@ -17,3 +17,7 @@
 * [BaerChain-RPC接口文档](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-RPC%E6%8E%A5%E5%8F%A3%E6%96%87%E6%A1%A3)
 * [BaerChain-撮合系统RPC接口](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%92%AE%E5%90%88%E7%B3%BB%E7%BB%9FRPC%E6%8E%A5%E5%8F%A3)
 * [Proposal提案合约](https://github.com/BaerChain/cpp-lsac/wiki/Proposal%E6%8F%90%E6%A1%88%E5%90%88%E7%BA%A6)
+* [brc_getPendingOrderPool](https://github.com/BaerChain/cpp-lsac/wiki/brc_getPendingOrderPool-cn)
+* [brc_getPendingOrderPoolForAddr](https://github.com/BaerChain/cpp-lsac/wiki/brc_getPendingOrderPoolForAddr-cn)
+* [brc_getSuccessPendingOrder](https://github.com/BaerChain/cpp-lsac/wiki/brc_getSuccessPendingOrder-cn)
+* [brc_getSuccessPendingOrderForAddr](https://github.com/BaerChain/cpp-lsac/wiki/brc_getSuccessPendingOrderForAddr-cn)
