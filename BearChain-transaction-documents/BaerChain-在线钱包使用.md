@@ -71,7 +71,7 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction","params":{ "param":
 					如果要执行其他交易可用其他: [投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93(vote)),[挂单交易(pendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93(pendingOrder))
 
 
-* 接口相应
+* 接口响应
 ```
 {
 	"id": 1,
