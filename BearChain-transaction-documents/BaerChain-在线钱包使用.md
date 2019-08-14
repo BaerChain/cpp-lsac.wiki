@@ -39,15 +39,15 @@ command line :
 			"source": [{
 				"from": "e79fead329b69540142fabd881099c04424cc49f",
 				"to": "0x00000000000000000000000000000000766f7465",
-				"value": "0",
+				"value": "0x0",
 				"data": [{
 					"type": 2,
 					"m_from": "e79fead329b69540142fabd881099c04424cc49f",
 					"m_to": "d0e89b32875f5a1d68ecbfb3995263adc3439bea",
 					"m_transcation_type": 1,
-					"m_transcation_numbers": "1000000000"
+					"m_transcation_numbers": "0x5f5e100"
 				}],
-				"chainId": "1",
+				"chainId": "0x1",
 				"nonce": "0x18",
 				"gas": "0x138080",
 				"gasPrice": "0x5"
@@ -60,14 +60,14 @@ command line :
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction","params":{ "param":{"source":[{"from":"e79fead329b69540142fabd881099c04424cc49f","to":"0x00000000000000000000000000000000766f7465","value":"0","data":[{"type":2,"m_from":"e79fead329b69540142fabd881099c04424cc49f","m_to":"d0e89b32875f5a1d68ecbfb3995263adc3439bea","m_transcation_type":1,"m_transcation_numbers":"1000000000"}],"chainId":"1","nonce":"0x18","gas":"0x138080","gasPrice":"0x5"}],"keys":["6vsDoEvshzWJUhY5Aa8xd9WtHwNs9tjmeFq8NnJBST6t"]}}}' http://10.0.5.40:8081
+curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction","params":{ "param":{"source":[{"from":"e79fead329b69540142fabd881099c04424cc49f","to":"0x00000000000000000000000000000000766f7465","value":"0x0","data":[{"type":2,"m_from":"e79fead329b69540142fabd881099c04424cc49f","m_to":"d0e89b32875f5a1d68ecbfb3995263adc3439bea","m_transcation_type":1,"m_transcation_numbers":"0x5f5e100"}],"chainId":"0x1","nonce":"0x18","gas":"0x138080","gasPrice":"0x5"}],"keys":["6vsDoEvshzWJUhY5Aa8xd9WtHwNs9tjmeFq8NnJBST6t"]}}}' http://10.0.5.40:8081
 ```  
 备注: 注意需要在最外围的{}花括号加上'', 请查看指令的具体使用
 
 **请求参数说明**
 请求为jsonrpc标准格式，其中：
 * method            接口名 sign_transaction
-* params            交易 json数据，此处使用的是: [转账交易(brcTranscation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation)), 
+* params            交易 json数据，此处使用的是: [转账交易(brcTranscation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation))可查看详细数据说明,
 					如果要执行其他交易可用其他: [投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93(vote)),[挂单交易(pendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93(pendingOrder))
 
 
@@ -137,15 +137,15 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction","params":{ "param":
 			"source": [{
 				"from": "e79fead329b69540142fabd881099c04424cc49f",
 				"to": "0x00000000000000000000000000000000766f7465",
-				"value": "100",
+				"value": "0",
 				"data": [{
 					"type": 2,
 					"m_from": "e79fead329b69540142fabd881099c04424cc49f",
 					"m_to": "d0e89b32875f5a1d68ecbfb3995263adc3439bea",
 					"m_transcation_type": 1,
-					"m_transcation_numbers": "1000000000"
+					"m_transcation_numbers": "0x5f5e100"
 				}],
-				"chainId": "1",
+				"chainId": "0x1",
 				"nonce": "0x0",
 				"gas": "0x138080",
 				"gasPrice": "0x5"
@@ -157,14 +157,14 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction","params":{ "param":
 ```
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction_send","params":{ "param":{"source":[{"from":"e79fead329b69540142fabd881099c04424cc49f","to":"0x00000000000000000000000000000000766f7465","value":"100","data":[{"type":2,"m_from":"e79fead329b69540142fabd881099c04424cc49f","m_to":"d0e89b32875f5a1d68ecbfb3995263adc3439bea","m_transcation_type":1,"m_transcation_numbers":"1000000000"}],"chainId":"1","nonce":"0x0","gas":"0x138080","gasPrice":"0x5"}],"keys":["6vsDoEvshzWJUhY5Aa8xd9WtHwNs9tjmeFq8NnJBST6t"]}}}' http://10.0.5.40:8081
+curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction_send","params":{ "param":{"source":[{"from":"e79fead329b69540142fabd881099c04424cc49f","to":"0x00000000000000000000000000000000766f7465","value":"0","data":[{"type":2,"m_from":"e79fead329b69540142fabd881099c04424cc49f","m_to":"d0e89b32875f5a1d68ecbfb3995263adc3439bea","m_transcation_type":1,"m_transcation_numbers":"0x5f5e100"}],"chainId":"0x1","nonce":"0x0","gas":"0x138080","gasPrice":"0x5"}],"keys":["6vsDoEvshzWJUhY5Aa8xd9WtHwNs9tjmeFq8NnJBST6t"]}}}' http://10.0.5.40:8081
 ```
 备注: 注意需要在最外围的{}花括号加上'', 请查看指令的具体使用
 
 **请求参数说明**
 请求为jsonrpc标准格式，其中：
 * method            接口名 sign_transaction_send
-* params            交易 json数据，本次使用: [转账交易(brcTranscation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation)),如果要执行其他交易可用其他: [投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93(vote)),[挂单交易(pendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93(pendingOrder))
+* params            交易 json数据，本次使用: [转账交易(brcTranscation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation))可查看详细数据说明,如果要执行其他交易可用其他: [投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93(vote)),[挂单交易(pendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93(pendingOrder))
 
 * 接口响应
 ```
