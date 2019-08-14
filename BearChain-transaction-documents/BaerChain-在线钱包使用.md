@@ -151,7 +151,7 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction","params":{ "param":
 	  "gasPrice": "0x5"
 	}],
 	"keys": ["6vsDoEvshzWJUhY5Aa8xd9WtHwNs9tjmeFq8NnJBST6t"]
-    }
+   }
   }
 }
 ```
@@ -227,3 +227,42 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction_send","params":{ "pa
        }
    }
    ```
+   
+##### new_address : 申请生成地址和私钥
+
+* 请求
+```
+{"jsonrpc":"2.0","method":"new_address","params":["2"],"id":1}
+```
+* 指令示例
+```
+curl -d '{"jsonrpc":"2.0","method":"new_address","params":["2"],"id":1}' http://10.0.5.40:8111
+```
+* 返回结果
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+	"result": [{
+	    "address": "6d9b912d847d146ab00eed2d8e23b1846d2567d4",
+	    "pri-key-base58": "4nQVPAddSi67pNGWJwEo4gbuegn7m8ySXEfBVix8exEk",
+	    "pri-key-bigInt": "3834c1b5a0f75c83ac5a4350af437df828da7d4c3e8a36bd3b69b6292fdcbeb1",
+	    "pub-key": "206a7c04c5d5b06481e758fc559556e990944a6bc09690b95cf740c75f8797b684819aa084d09dd5758f0a75628abb773f2b95355a4ab557725289d49375c43f"
+	},
+	{
+	    "address": "8a9f0ccae769f1b83858cd04d4ae8b0a988a32c0",
+	    "pri-key-base58": "5idSd8sCeP2nqF4TkTiLSpkSSbQAc95zJeo6V8iopPCF",
+	    "pri-key-bigInt": "4618c40693bd1fb8bedfa66f63bc094cc70aff0db0880174cd8e8690d6726f3c",
+	    "pub-key": "c59504eacb630cad69bda4eac556d4625368205f9886416a023b5145fb4e583fbe49b46fb136ad331111e10062f637613ea935f96c8dbb42181ee267b4ddfba8"
+         }
+     ]}
+}
+```
+* 参数说明
+```
+address        : 生成的地址
+pri-key-base58 : base58编码的私钥
+pri-key-bigInt : bigInt编码的私钥
+pub-key        : 公钥
+```   
