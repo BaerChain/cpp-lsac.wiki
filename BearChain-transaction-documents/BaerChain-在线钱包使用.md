@@ -238,6 +238,11 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction_send","params":{ "pa
 ```
 curl -d '{"jsonrpc":"2.0","method":"new_address","params":["2"],"id":1}' http://10.0.5.40:8111
 ```
+* 参数说明
+```
+method : 方法名
+params : 类型string,表示生成地址的数量,本例为2个,具请看返回结果
+```
 * 返回结果
 ```
 {
