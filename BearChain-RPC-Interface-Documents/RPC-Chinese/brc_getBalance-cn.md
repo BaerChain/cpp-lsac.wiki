@@ -22,7 +22,7 @@ params : 数组结构，参数列表
 	"id": 9,
 	"jsonrpc": "2.0",
 	"result": {
-		"Address": "0xe79fead329b69540142fabd881099c04424cc49f",
+		"Address": "0xcccc7a30bf688c060524dfd759fe2627ed3387bc",
 		"BRC": "0xa4d88ddd94000",
 		"FBRC": "0x0",
 		"FBalance": "0x0",
@@ -41,7 +41,7 @@ params : 数组结构，参数列表
 	"id": 22,
 	"jsonrpc": "2.0",
 	"result": {
-		"Address": "0xe79fead329b69540142fabd881099c04424cc49f",
+		"Address": "0xcccc7a30bf688c060524dfd759fe2627ed3387bc",
 		"BRC": "0xa0ddd70e38900",
 		"FBRC": "0x0",
 		"FBalance": "0x0",
@@ -51,7 +51,7 @@ params : 数组结构，参数列表
 		"nonce": "0x18",
 		"poll": "0x1",
 		"vote": [{
-			"Address": "0xe79fead329b69540142fabd881099c04424cc49f",
+			"Address": "0xcccc7a30bf688c060524dfd759fe2627ed3387bc",
 			"vote_num": "0x1"
 		}, {
 			"Address": "0xdb1874c67cf3628690c795f0553e0e2904b02ffd",

@@ -2,11 +2,11 @@
 
 * 请求
 ```
-{"jsonrpc":"2.0","method":"brc_getBallot","params":["e79fead329b69540142fabd881099c04424cc49f", "1814"],"id":1}
+{"jsonrpc":"2.0","method":"brc_getBallot","params":["cccc7a30bf688c060524dfd759fe2627ed3387bc", "1814"],"id":1}
 ```
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getBallot","params":["e79fead329b69540142fabd881099c04424cc49f", "1814"],"id":1}' http://10.0.5.40:8111
+curl -d '{"jsonrpc":"2.0","method":"brc_getBallot","params":["cccc7a30bf688c060524dfd759fe2627ed3387bc", "1814"],"id":1}' http://10.0.5.40:8111
 ```
 
 * 参数说明

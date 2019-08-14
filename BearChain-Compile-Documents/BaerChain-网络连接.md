@@ -118,7 +118,7 @@ Optional:
                 "fcookie": "2900000000000000"
         }
     },
-    "e79fead329b69540142fabd881099c04424cc49f":{
+    "cccc7a30bf688c060524dfd759fe2627ed3387bc":{
         "currency":{
                 "cookies": "2900000000000000",
                 "brc": "2900000000000000"

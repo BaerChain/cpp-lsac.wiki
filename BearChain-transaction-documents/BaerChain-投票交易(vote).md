@@ -64,7 +64,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
   	"jsonrpc": "2.0",
   	"result": {
   	    "electors": [{
-  		"address": "0xe79fead329b69540142fabd881099c04424cc49f",
+  		"address": "0xcccc7a30bf688c060524dfd759fe2627ed3387bc",
   		"vote_num": "0x0"
   	    }, {
   		"address": "0xdb1874c67cf3628690c795f0553e0e2904b02ffd",
@@ -214,7 +214,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
   	"jsonrpc": "2.0",
   	"result": {
   	     "electors": [{
-  		  "address": "0xe79fead329b69540142fabd881099c04424cc49f",
+  		  "address": "0xcccc7a30bf688c060524dfd759fe2627ed3387bc",
   		  "vote_num": "0x0"
   	     }, {
   		  "address": "0xdb1874c67cf3628690c795f0553e0e2904b02ffd",
