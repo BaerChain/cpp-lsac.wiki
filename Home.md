@@ -8,6 +8,8 @@
 * [BaerChain-超级节点安全架构](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%B6%85%E7%BA%A7%E8%8A%82%E7%82%B9%E5%AE%89%E5%85%A8%E6%9E%B6%E6%9E%84)
 * [BaerChain-超级节点指南](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%B6%85%E7%BA%A7%E8%8A%82%E7%82%B9%E6%8C%87%E5%8D%97)
 
+* [BaerChain- 链的编译启动及连接相关详细指南](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain--baer%E9%93%BE%E7%9A%84%E7%BC%96%E8%AF%91%E5%90%AF%E5%8A%A8%E9%93%BE%E6%8E%A5%E7%9B%B8%E5%85%B3%E8%AF%A6%E7%BB%86%E6%8C%87%E5%8D%97)
+
 * [BaerChain-合约部署及执行流程(contract)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%90%88%E7%BA%A6%E9%83%A8%E7%BD%B2%E5%8F%8A%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B)
 * [BaerChain-投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93(vote))
 * [BaerChain-挂单交易(pendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93(pendingOrder))
@@ -18,32 +20,7 @@
 * [BaerChain-撮合系统RPC接口](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%92%AE%E5%90%88%E7%B3%BB%E7%BB%9FRPC%E6%8E%A5%E5%8F%A3)
 * [Proposal-提案合约](https://github.com/BaerChain/cpp-lsac/wiki/Proposal-%E6%8F%90%E6%A1%88%E5%90%88%E7%BA%A6)
 * [BaerChain-常见问题](https://github.com/BaerChain/cpp-lsac/wiki/BearChain-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E7%AD%94%E7%96%91)
-* [brc_getPendingOrderPool](https://github.com/BaerChain/cpp-lsac/wiki/brc_getPendingOrderPool-cn)
-* [brc_getPendingOrderPoolForAddr](https://github.com/BaerChain/cpp-lsac/wiki/brc_getPendingOrderPoolForAddr-cn)
-* [brc_getSuccessPendingOrder](https://github.com/BaerChain/cpp-lsac/wiki/brc_getSuccessPendingOrder-cn)
-* [brc_getSuccessPendingOrderForAddr](https://github.com/BaerChain/cpp-lsac/wiki/brc_getSuccessPendingOrderForAddr-cn)
-* [brc_getVoted](https://github.com/BaerChain/cpp-lsac/wiki/brc_getVoted-cn)
-* [brc_getElector](https://github.com/BaerChain/cpp-lsac/wiki/brc_getElector-cn)
-* [brc_getObtainVote](https://github.com/BaerChain/cpp-lsac/wiki/brc_getObtainVote-cn)
-* [brc_getBallot](https://github.com/BaerChain/cpp-lsac/wiki/brc_getBallot-cn)
-* [brc_sendRawTransaction](https://github.com/BaerChain/cpp-lsac/wiki/brc_sendRawTransaction-cn)
-* [brc_inspectTransaction](https://github.com/BaerChain/cpp-lsac/wiki/brc_inspectTransaction-cn)
-* [brc_getAnalysisData](https://github.com/BaerChain/cpp-lsac/wiki/brc_getAnalysisData-cn)
-* [brc_getBalance](https://github.com/BaerChain/cpp-lsac/wiki/brc_getBalance-cn)
-* [brc_blockNumber](https://github.com/BaerChain/cpp-lsac/wiki/brc_blockNumber-cn)
-* [brc_getBlockByNumber](https://github.com/BaerChain/cpp-lsac/wiki/brc_getBlockByNumber-cn)
-* [brc_getTransactionByHash](https://github.com/BaerChain/cpp-lsac/wiki/brc_getTransactionByHash-cn)
-* [brc_getBlockByHash](https://github.com/BaerChain/cpp-lsac/wiki/brc_getBlockByHash-cn)
-* [brc_getTransactionByBlockNumberAndIndex](https://github.com/BaerChain/cpp-lsac/wiki/brc_getTransactionByBlockNumberAndIndex-cn)
-* [brc_getTransactionByBlockHashAndIndex](https://github.com/BaerChain/cpp-lsac/wiki/brc_getTransactionByBlockHashAndIndex-cn)
-* [brc_getTransactionReceipt](https://github.com/BaerChain/cpp-lsac/wiki/brc_getTransactionReceipt-cn)
-* [brc_chainId](https://github.com/BaerChain/cpp-lsac/wiki/brc_chainId-cn)
-* [brc_coinbase](https://github.com/BaerChain/cpp-lsac/wiki/brc_coinbase-cn)
-* [brc_gasPrice](https://github.com/BaerChain/cpp-lsac/wiki/brc_gasPrice-cn)
-* [brc_getBlockTransactionCountByNumber](https://github.com/BaerChain/cpp-lsac/wiki/brc_getBlockTransactionCountByNumber-cn)
-* [brc_getTransactionCount](https://github.com/BaerChain/cpp-lsac/wiki/brc_getTransactionCount-cn)
-* [brc_getUncleCountByBlockHash](https://github.com/BaerChain/cpp-lsac/wiki/brc_getUncleCountByBlockHash-cn)
-* [brc_protocolVersion](https://github.com/BaerChain/cpp-lsac/wiki/brc_protocolVersion-cn)
+
 
 
 
