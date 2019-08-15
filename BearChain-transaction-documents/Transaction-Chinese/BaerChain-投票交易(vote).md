@@ -22,7 +22,7 @@
    
 <h6 id='mulu1'> </h6>
 
-#### 1. 请求Json文件说明(vote_data.json) [返回目录](#mulu)
+#### 1. 请求Json文件说明(vote_data.json)
 ```json
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
@@ -123,7 +123,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 
 <h6 id='mulu4'> </h6>
 
-> ##### 3.1 买票 [返回目录](#mulu)
+> ##### 3.1 买票
 >   * 若执行1：买10票
 >
 >   * 可用brc_getBalance接口查询买票后自己拥有的票数,以下均为可以此接口
@@ -151,7 +151,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 >   ```
 >  <h6 id='mulu5'> </h6> 
 > 
-> ##### 3.2 卖票	[返回目录](#mulu)
+> ##### 3.2 卖票	
 >   * 若执行2: 卖出1票
 >   
 >   * 查询结果
@@ -175,7 +175,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 > ```
 >  <h6 id='mulu6'> </h6>
 >
-> ##### 3.3 投票	[返回目录](#mulu)
+> ##### 3.3 投票	
 >   * 5：投票3票
 >   * 若执行5: 投票3票
 >
