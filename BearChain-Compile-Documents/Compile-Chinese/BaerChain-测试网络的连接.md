@@ -1,30 +1,12 @@
-# Brcd网络连接
-#### 1、需要的配置文件：
-* genesis.json  
-* config.json  
-> 说明:
+### BearChain 和测试网络的连接
 
-> (1) genesis.json 主要是链的一些配置
+#### 1. 需要文件： genesis.json, config.json 和 执行文件brcd
 
-> (2) config.json 配置的是自己出块账户的私钥,节点id  
+* genesis.json 和 config.json 说明:
+   * (1) genesis.json 创世文件,主要是链的一些配置,以下给出的创世文件为现在测试网的创世文件,需要保持创世文件一致才能组网
+   * (2) config.json  文件主要配置的是自己出块账户的私钥和要链接的节点ID  
 
-#### 2、一般启动命令：
-* ./brcd --config ./genesis.json --accountJson ./config.json -d ./data --db-path ./db -v 2 --log-channels  warn error --listen 36575 --http_port 8119 -a d15c70cb560cea42995c9f52858778aa8b08c1c1 -m on
-* 说明
-```
-required:
--d          : 后面的路径为链信息的保存位置
---db-path   : 为链数据的保存位置
---listen    : 为链数据传输的端口，后面的节点连接就是使用的这个端口
---http_port : 为rpc接口使用的端口，发送命令给节点就是通过这个端口
-
-Optional:
--v          : 为启动后的日志等级
--a   		: 是自己出块账户的地址
--m		  	: 为是否启动出块
-``` 
-#### 3、genesis.json 和 config.json
-* genesis.json
+##### genesis.json
 ```json
 {
   "sealEngine":"SHDpos",
@@ -118,7 +100,7 @@ Optional:
                 "fcookie": "2900000000000000"
         }
     },
-    "cccc7a30bf688c060524dfd759fe2627ed3387bc":{
+    "e79fead329b69540142fabd881099c04424cc49f":{
         "currency":{
                 "cookies": "2900000000000000",
                 "brc": "2900000000000000"
@@ -138,8 +120,43 @@ Optional:
     }
 }
 }
+
+
 ```
-* config.json
+* genesis.json文件的参数说明  
+```
+"sealEngine"           : 共识算法  
+"accountStartNonce"    : 账户起始nonce值  
+"networkID"            : 网络id  
+"chainID"              : 链id  
+"maximumExtraDataSize" : 附加数据的最大字节数 
+"tieBreakingGas"       : 默认为false, 
+"minGasLimit"          : 区块中交易最小消耗  
+"maxGasLimit"          : 区块中交易最大消耗  
+"minimumDifficulty"    : 区块最低难度
+"dposEpochInterval"    ：出块周期持续事件 0:表示永久  
+"dposVarlitorInterval" ：一个出块节点出块时间  
+"dposBlockInterval"    ：出一个块最长时间  
+"genesis"              ：表示里面为创世区块的信息  
+"nonce"                ：随机数，对应创世区块 Nonce 字段  
+"difficulty"           ：难度系数，对应创世区块 Difficulty 字段。搭建私有链时，需要根据情况选择合适的难度值，以便调整出块  
+"mixHash"              ：一个哈希值，对应创世区块的MixDigest字段。和 nonce 值一起证明在区块上已经进行了足够的计算。  
+"author"               ：一个地址，创世区块的生成者的地址  
+"timestamp"            ：UTC时间戳，对应创世区块 Time字段  
+"parentHash"           ：一个hash，创世区块父节点的hash  
+"extraData"            ：额外数据，对应创世区块 Extra 字段  
+"gasLimit"             ：燃料上限，对应创世区块 GasLimit 字段  
+"sign"                 ：签名，创世区块为130位的0  
+"accounts"             ：000000000067656e657369735661726c69746f72这个地址下的genesisVarlitor里存的是出块用的地址
+                         0000000067656e6573697343616e646964617465这个地址下的genesisVarlitor里存的是备用出块用的地址
+"currency"             : 需要配置的币种。（brc:链币， cookies：燃料币，fcookie：冻结的燃料币数量）
+```
+   * 备注
+```
+创世文件genesis.json的优先级最高,如:即使在代码中设置了chainID,仍然以genesis.json文件配置的chainID为准
+```
+
+* config.json文件的参数说明
 ```json
 {
   "private_key":[
@@ -178,36 +195,46 @@ Optional:
 
 ```
 
-#### 附:关于genesis.json字段的说明  
+* config.json文件的参数说明
 ```
-"sealEngine"           : 共识算法  
-"accountStartNonce"    : 账户起始nonce值  
-"networkID"            : 网络id  
-"chainID"              : 链id  
-"maximumExtraDataSize" : 附加数据的最大字节数 
-"tieBreakingGas"       : 默认为false, 
-"minGasLimit"          : 区块中交易最小消耗  
-"maxGasLimit"          : 区块中交易最大消耗  
-"minimumDifficulty"    : 区块最低难度
-"dposEpochInterval"    ：出块周期持续事件 0:表示永久  
-"dposVarlitorInterval" ：一个出块节点出块时间  
-"dposBlockInterval"    ：出一个块最长时间  
-"genesis"              ：表示里面为创世区块的信息  
-"nonce"                ：随机数，对应创世区块 Nonce 字段  
-"difficulty"           ：难度系数，对应创世区块 Difficulty 字段。搭建私有链时，需要根据情况选择合适的难度值，以便调整出块  
-"mixHash"              ：一个哈希值，对应创世区块的MixDigest字段。和 nonce 值一起证明在区块上已经进行了足够的计算。  
-"author"               ：一个地址，创世区块的生成者的地址  
-"timestamp"            ：UTC时间戳，对应创世区块 Time字段  
-"parentHash"           ：一个hash，创世区块父节点的hash  
-"extraData"            ：额外数据，对应创世区块 Extra 字段  
-"gasLimit"             ：燃料上限，对应创世区块 GasLimit 字段  
-"sign"                 ：签名，创世区块为130位的0  
-"accounts"             ：000000000067656e657369735661726c69746f72这个地址下的genesisVarlitor里存的是出块用的地址
-                         0000000067656e6573697343616e646964617465这个地址下的genesisVarlitor里存的是备用出块用的地址
-"currency"             : 需要配置的币种。（brc:链币， cookies：燃料币，fcookie：冻结的燃料币数量）
+private_key : 自己出块地址的私钥
+peer_host   : 链接的节点
+			> node_id : 链接的节点id
+			> host    : 服务器的ip和端口
 ```
-#### 备注
+#### 2. brcd执行文件的准备
+* 请查看[BaerChain-编译指南](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E7%BC%96%E8%AF%91%E6%8C%87%E5%8D%97)得到我们需要的brcd执行文件
+
+
+* 现在我们的执行文件brcd, 创世文件genesis.json, 配置文件config.json都准备就绪(建议放在同意目录下),那么现在开始链接测试网络吧
+
+#### 3. 启动命令：
+* ./brcd --config ./gensis.json --accountJson ./config.json -d ./data --db-path ./db -v 2 --listen 36556 --http_port 8111 -n 10.0.5.40:8111/pushData -a 100c08f22b608c446f19c9f3654bb7b19c67f474 -m on
+
+* 参数说明
 ```
-创世文件genesis.json的优先级最高,如:即使在代码中设置了chainID,仍然以genesis.json文件配置的chainID,为准
-```
+--config      : 此字段表示读取创世文件, ./gensis.json 为创世文件的路径和创世文件
+--accountJson : 此字段表示读取配置文件, ./config.json 为配置文件的路径和配置文件
+-d            : 后面的路径为链信息的保存位置
+--db-path     : 为链数据的保存位置
+-v            : 为启动后的日志等级
+--listen      : 为链数据传输的端口，如果搭建多节点连接的就是这个端口
+--http_port   : 为rpc接口使用的端口，发送命令给节点就是通过这个端口
+-n            : ip和端口
+-a   	      : 是自己出块账户的地址
+-m	      : 为是否启动出块
+``` 
+
+
+
+
+
+
+
+
+
+
+
+
+
 

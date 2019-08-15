@@ -1,6 +1,6 @@
 ### Welcome to the cpp-lsac wiki!
 
-#### [table of Contents for Chinese](https://github.com/BaerChain/cpp-lsac/wiki)
+#### [table of Contents for Chinese](https://github.com/BaerChain/cpp-lsac/wiki"返回上级目录")
 
 ### Document directory
 * [BaerChain Compile Guide](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-Compile-Guide)
