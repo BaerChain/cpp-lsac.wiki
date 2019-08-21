@@ -1,26 +1,28 @@
-#### 撤单交易(cancelPendingOrder)
+## 撤单交易(cancelPendingOrder)
 
 ##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
 ##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%90%84%E7%B1%BB%E4%BA%A4%E6%98%93%E4%BA%A4%E6%98%93%E6%8C%87%E5%8D%97)
 
+
+#### 请求json文件
 ```json
 
-	{
-		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
-		"to":"0x00000000000000000000000000000000766f7465",
-		"value":"0x0",
-		"data":[
-			{
-		 	"type":4,
-			"cancelType":3
-		         "m_hash":"0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238"
-			}
-		],
-		"chainId":"0x1",
-		"nonce":"0x0",
-		"gas":"0x13880",
-		"gasPrice":"0x5"
-	}
+{
+	"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+	"to":"0x00000000000000000000000000000000766f7465",
+	"value":"0x0",
+	"data":[
+		{
+	 	"type":4,
+		"cancelType":3
+	         "m_hash":"0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238"
+		}
+	],
+	"chainId":"0x1",
+	"nonce":"0x0",
+	"gas":"0x13880",
+	"gasPrice":"0x5"
+}
 
 ```
 * [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
