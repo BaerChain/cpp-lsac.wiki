@@ -13,7 +13,7 @@
 
 <h6 id='mulu1'> </h6>
 
-### 1. nodeID生成流程   [返回目录](#mulu)
+#### 1. nodeID生成流程   
 
 * 编译brcd
 * 配置genesis.json创世文件
@@ -31,7 +31,7 @@ Node ID: enode://fa9ac6d54f551fe390b457cf123f97fcaa179d78265f035af8e73dcdbd6f186
 
 <h6 id='mulu2'> </h6>
 
-### 2. 生成地址流程   [返回目录](#mulu)
+#### 2. 生成地址流程   [返回目录](#mulu)
 * 编译目录下执行
 ```
  make cmdWallet
@@ -53,7 +53,7 @@ public-key : cd4846e7f5ab2d29e85e033f89cb7000a49bd223ca9fd5df5ef7c162740a7cb1336
 
 <h6 id='mulu3'> </h6>
 
-### 3. 指定nodeID流程   [返回目录](#mulu)
+#### 3. 指定nodeID流程   [返回目录](#mulu)
 * 在生成地址流程中得到新的私钥和对应公钥
 ```
 private-key: CbnNDpHaahsG6MTGVu4vud5paNsQF58jHGqoxP2f8gEy
