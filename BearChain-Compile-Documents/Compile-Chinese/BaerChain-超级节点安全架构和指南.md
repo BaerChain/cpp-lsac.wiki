@@ -1,4 +1,4 @@
-### BearChain 编译及启动指南
+### BearChain 超级节点安全架构和指南
 
 
 #### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
