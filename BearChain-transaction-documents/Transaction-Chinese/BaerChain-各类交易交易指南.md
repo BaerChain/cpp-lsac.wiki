@@ -1,6 +1,5 @@
 ### BaerChain-各类交易交易及钱包使用指南
 
-
 #### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
 
 * [BaerChain-投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93(vote))
