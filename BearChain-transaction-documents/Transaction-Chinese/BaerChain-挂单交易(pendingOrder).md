@@ -1,5 +1,22 @@
-#### 挂单交易(pendingOrder)
+## 挂单交易(pendingOrder)
+##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
+##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%90%84%E7%B1%BB%E4%BA%A4%E6%98%93%E4%BA%A4%E6%98%93%E6%8C%87%E5%8D%97)
 
+<h6 id='mulu'> </h6>
+
+### 目录
+   * [1. 请求Json文件说明](#mulu1)
+   * [2. 挂单交易(pendingOrder)过程说明](#mulu2)
+      * [2.1 确认余额](#mulu3)
+      * [2.2 市价买cookie](#mulu4)
+      * [2.3 限价买cookie](#mulu5)
+      * [2.4 限价卖cookie](#mulu6)
+      * [2.5 市价卖cookie](#mulu7)
+
+
+<h6 id='mulu1'> </h6>
+
+### 1. 请求Json文件说明   [返回目录](#mulu)
 ```json
 {
 	"from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
@@ -24,6 +41,7 @@
 ```
 * [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 * params参数说明
+   * 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
 ```
 from     ：类型为string,挂单交易(pendingOrder)发起地址
 to       ：类型为string,固定地址，不能更改
@@ -47,41 +65,48 @@ nonce    : 类型为string,16进制,nonce值,每次执行后+1
 gas      : 类型为string,16进制,为交易执行提供的 gas 整数
 gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整数
 ```
-* 说明
 
+<h6 id='mulu2'> </h6>   
+   
+### 2. 挂单交易(pendingOrder)过程说明   [返回目录](#mulu)
 
-```
-备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，
-	且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
-```
-#### 挂单交易(pendingOrder)测试
+<h6 id='mulu3'> </h6>
 
-##### 1. d0e89b32875f5a1d68ecbfb3995263adc3439bea以市价买cookie
-* 查询余额指令
-```
-curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b32875f5a1d68ecbfb3995263adc3439bea","latest"]}'  10.0.5.40:8111
-```
+#### 2.1 确认余额    [返回目录](#mulu)
+
+* 说明: 查询地址余额,确认余额是否能够进行挂单交易
+    * 地址d0e89b32875f5a1d68ecbfb3995263adc3439bea以市价买cookie
+	
+* 指令
+	```
+	curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b32875f5a1d68ecbfb3995263adc3439bea","latest"]}'  10.0.5.40:8111
+	```
 * 返回结果
-```
-{
-	"id": 9,
-	"jsonrpc": "2.0",
-	"result": {
-		"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
-		"BRC": "0x2e90edd000",(转为10进制为200000000000,因为为8为精度,所以有2000个BRC)
-		"FBRC": "0x0",
-		"FBalance": "0x0",
-		"balance": "0x0", (可以看见cookie为0)
-		"ballot": "0x0",
-		"cookieinsummury": "0x0",
-		"nonce": "0x0",
-		"poll": "0x0",
-		"vote": null
+	```
+	{
+		"id": 9,
+		"jsonrpc": "2.0",
+		"result": {
+			"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
+			"BRC": "0x2e90edd000",(转为10进制为200000000000,因为为8为精度,所以有2000个BRC)
+			"FBRC": "0x0",
+			"FBalance": "0x0",
+			"balance": "0x0", (可以看见cookie为0)
+			"ballot": "0x0",
+			"cookieinsummury": "0x0",
+			"nonce": "0x0",
+			"poll": "0x0",
+			"vote": null
+		}
 	}
-}
-```
-* 说明: 当没有cookie的时候,可以用此种方式挂单买cookie,挂单撮合成功后会自动扣消耗的gas
+	```
+* 备注: 当前没有cookie的时候,可以用 市价买cookie 的方式挂单买cookie,挂单撮合成功后会自动扣出消耗的gas
 
+
+<h6 id='mulu4'> </h6> 
+
+#### 2.2 市价买cookie  [返回目录](#mulu)
+   * 地址d0e89b32875f5a1d68ecbfb3995263adc3439bea以市价买cookie
 ```
 {
 	"from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
@@ -128,7 +153,10 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b3287
 ```
 * 此时,我们有足够的BRC和cookie了,那么再测试限价买cookie
 
-#### 2. d0e89b32875f5a1d68ecbfb3995263adc3439bea以限价买cookie
+<h6 id='mulu5'> </h6> 
+
+#### 2.3 限价买cookie  [返回目录](#mulu)
+   * 地址d0e89b32875f5a1d68ecbfb3995263adc3439bea以限价买cookie
 ```
 {
     "from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
@@ -178,7 +206,10 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b3287
 }
 ```
 
-#### 3. d0e89b32875f5a1d68ecbfb3995263adc3439bea以限价卖cookie
+<h6 id='mulu6'> </h6> 
+
+#### 2.4 限价卖cookie    [返回目录](#mulu)
+   * 地址d0e89b32875f5a1d68ecbfb3995263adc3439bea以限价卖cookie
 ```
 {
 	"from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
@@ -222,7 +253,11 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b3287
 	}
 }
 ```
-#### 4. 以市价卖cookie时,如果此时买盘没有对应的买单,则挂单不成功
+
+<h6 id='mulu7'> </h6> 
+
+#### 2.5 市价卖cookie    [返回目录](#mulu)
+   * 以市价卖cookie时,如果此时买盘没有对应的买单,则挂单不成功
 ```
 {
 	"from":"cccc7a30bf688c060524dfd759fe2627ed3387bc",
@@ -259,6 +294,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b3287
 ```
 
 #### 更多撮合挂单交易(pendingOrder)查询接口请查看[BaerChain撮合系统RPC接口](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain%E6%92%AE%E5%90%88%E7%B3%BB%E7%BB%9FRPC%E6%8E%A5%E5%8F%A3)
+
 
 
 
