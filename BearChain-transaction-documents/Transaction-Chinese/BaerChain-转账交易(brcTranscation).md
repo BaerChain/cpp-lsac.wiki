@@ -1,5 +1,17 @@
-### 关于转账交易(brcTranscation)
-#### 方式1：请求Json文件(transfer1_data.json)
+## 关于转账交易(brcTranscation)
+
+<h6 id='mulu'> </h6>
+
+### 目录
+   * [1. 转账方式1](#mulu1) 
+   * [2. 转账方式2](#mulu2)
+   * [3. 转账方式3](#mulu3)
+      * [参数说明](#mulu4)
+
+<h6 id='mulu1'> </h6>
+
+#### 1. 转账方式1   
+   * 请求Json文件(transfer1_data.json)
 ```json
 
 	{
@@ -23,7 +35,10 @@
 
 ```
 
-#### 方式2：请求Json文件(transfer2_data.json)
+<h6 id='mulu2'> </h6>
+
+#### 2. 转账方式2    [返回目录](#mulu)
+   * 请求Json文件(transfer2_data.json)
 ```json
 
 	{
@@ -39,7 +54,11 @@
 
 
 ```
-#### 方式3：请求Json文件(transfer3_data.json),批量转账,本次为包含2个转账数据,data中最多不能超过50个转账数据
+
+<h6 id='mulu3'> </h6>
+
+#### 转账方式3   [返回目录](#mulu)
+   * 请求Json文件(transfer3_data.json),批量转账,本次为包含2个转账数据,data中最多不能超过50个转账数据
 ```
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
@@ -76,7 +95,9 @@
 
 * [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 
-* params参数说明
+<h6 id='mulu4'> </h6>
+
+* params参数说明    [返回目录](#mulu)
 ```
 from     : 类型为string,brcTranscation交易发起地址
 to       : 类型为string,固定地址，不能更改
@@ -94,4 +115,5 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 ```
 
 * 说明 : 对于转账操作,精度为8位精度,即如果需要转1个BRC,则为100000000,转为16进制为:0x5f5e100,即m_transcation_numbers的值需要填:"0x5f5e100"
+
 
