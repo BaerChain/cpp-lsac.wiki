@@ -1,10 +1,28 @@
-### BaerChain私有网络的搭建及启动
-#### 1. 需要的配置文件： genesis.json, config.json 和执行文件brcd 
-* genesis.json 和 config.json 说明:
-   * (1) genesis.json 创世文件,主要是链的一些配置
-   * (2) config.json  文件主要配置的是自己出块账户的私钥  
+## BaerChain私有网络的搭建及启动
 
-##### genesis.json
+##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
+##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain--baer%E9%93%BE%E7%9A%84%E7%BC%96%E8%AF%91%E5%90%AF%E5%8A%A8%E9%93%BE%E6%8E%A5%E7%9B%B8%E5%85%B3%E8%AF%A6%E7%BB%86%E6%8C%87%E5%8D%97)
+
+<h6 id='mulu'> </h6>
+
+### 目录
+   * [1 需求文件](#mulu1)
+      * [1.1 genesis.json文件及参数说明](#mulu2)
+      * [1.2 config.json文件及参数说明](#mulu3)
+      * [1.3 brcd执行文件](#mulu4)
+   * [2. 链启动指令](#mulu5)
+
+
+
+<h6 id='mulu1'> </h6>
+
+### 1. 需要的配置文件   
+   * 需要文件 genesis.json, config.json 和执行文件brcd 
+
+<h6 id='mulu2'> </h6>
+
+#### 1.1 genesis.json文件   [返回目录](#mulu)
+   * genesis.json 创世文件,主要是链的一些配置
 ```json
 {
   "sealEngine":"SHDpos",
@@ -59,7 +77,8 @@
 }
 ```
 
-* genesis.json文件的参数说明  
+
+* genesis.json文件参数说明   [返回目录](#mulu)
 ```
 "sealEngine"           : 共识算法  
 "accountStartNonce"    : 账户起始nonce值  
@@ -92,7 +111,12 @@
 创世文件genesis.json的优先级最高,如:即使在代码中设置了chainID,仍然以genesis.json文件配置的chainID为准
 ```
 
-##### config.json
+<h6 id='mulu3'> </h6>
+
+##### 1.2 config.json文件 [返回目录](#mulu)
+
+* config.json  文件主要配置的是自己出块账户的私钥 
+
 ```json
 {
   "private_key":[ 
@@ -110,12 +134,16 @@ private_key : 自己出块地址的私钥
 peer_host   : 链接的节点,此时可以不用加内容
 ```
 
-#### 2. brcd执行文件的准备
+<h6 id='mulu4'> </h6>
+
+#### 1.3 brcd执行文件的准备   config.json  文件主要配置的是自己出块账户的私钥 
 * 请查看[BaerChain-编译指南](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E7%BC%96%E8%AF%91%E6%8C%87%E5%8D%97)得到我们需要的brcd执行文件
 
-* 现在我们的执行文件brcd, 创世文件genesis.json, 配置文件config.json都准备就绪(建议放在同意目录下),那么现在开始搭建我们的私链吧
+* 现在我们的执行文件brcd, 创世文件genesis.json, 配置文件config.json都准备就绪(建议放在同一目录下),现在开始搭建私链
 
-#### 3. 启动命令：
+<h6 id='mulu5'> </h6>
+
+#### 3. 链启动指令  [返回目录](#mulu)
 * ./brcd --private 1111111 --config ./gensis.json --accountJson ./config.json -d ./data --db-path ./db -v 2 --listen 36556 --http_port 8111 -a 100c08f22b608c446f19c9f3654bb7b19c67f474 -m on
 
 * 参数说明
@@ -131,6 +159,7 @@ peer_host   : 链接的节点,此时可以不用加内容
 -a   	      : 是自己出块账户的地址
 -m	      : 为是否启动出块
 ``` 
-   * 此时可以看见链已经启动起来了,可通过ifconfig命令查看自己的服务器ip,如10.0.5.54,加上http_port端口8111,则可通过10.0.5.54:8111请求或者发送数据了
+   * 此时可以看见链已经启动起来了,可通过ifconfig命令查看自己的服务器ip,如10.0.5.54,加上http_port端口8111,则可通过10.0.5.54:8111请求或者发送数据
    * 此时如果时本地主机也可用127.0.0.1:8111
+
 
