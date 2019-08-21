@@ -5,7 +5,7 @@
 
 <h6 id='mulu'> </h6>
 
-### 目录
+### [目录]()
    * [1. 环境要求](#mulu1)
    * [2. 安装cpp-lsac所需依赖库](#mulu2)
    * [3. Jsonrpccpp 下载及安装](#mulu3)
@@ -62,8 +62,8 @@ cp -r include/rocksdb /usr/local/include/
 ```
 <h6 id='mulu5'> </h6>
 
-#### 5. 上述工作准备好后,就可以下载源码进行编辑了
-* brcd执行文件的编译流程
+#### 5. 源码编译
+* 上述工作准备好后,就可以下载源码进行编辑, brcd执行文件的编译流程如下
 ```
 git clone https://github.com/BaerChain/cpp-lsac.git
 cd cpp-lsac
