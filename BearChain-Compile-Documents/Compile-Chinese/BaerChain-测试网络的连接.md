@@ -1,4 +1,4 @@
-## BearChain 和测试网络的连接
+## BearChain 测试网络的连接
 
 ##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
 ##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain--baer%E9%93%BE%E7%9A%84%E7%BC%96%E8%AF%91%E5%90%AF%E5%8A%A8%E9%93%BE%E6%8E%A5%E7%9B%B8%E5%85%B3%E8%AF%A6%E7%BB%86%E6%8C%87%E5%8D%97)
@@ -232,7 +232,7 @@ peer_host   : 链接的节点
 * 请查看[BaerChain-编译指南](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E7%BC%96%E8%AF%91%E6%8C%87%E5%8D%97)得到我们需要的brcd执行文件
 
 
-* 现在我们的执行文件brcd, 创世文件genesis.json, 配置文件config.json都准备就绪(建议放在同意目录下),那么现在开始链接测试网络吧
+* 现在我们的执行文件brcd, 创世文件genesis.json, 配置文件config.json都准备就完成建议放在同一目录下),开始链接测试网络
 
 <h6 id='mulu7'> </h6>
 
