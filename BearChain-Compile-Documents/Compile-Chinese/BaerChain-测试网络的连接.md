@@ -30,7 +30,7 @@
   "sealEngine":"SHDpos",
   "params": {
     "accountStartNonce": "0x00",
-    "networkID": "0x0",
+    "networkID": "0x1",
     "chainID": "0x1",
     "maximumExtraDataSize": "0x20",
     "tieBreakingGas": false,
@@ -139,6 +139,7 @@
 }
 }
 
+
 ```
 
 <h6 id='mulu3'> </h6>
@@ -190,28 +191,24 @@
             "host":"47.74.235.122:32002"
         },
         {
-            "node_id":"503c5483c7f3d46aa8c533549e0e3c487f8ff99d5f5fe8671633f247748a14e0e26a95799ecf83d0fcfd5b23e32465e5dc385f4a4eec98643f4f9b448bcd7beb",
-            "host":"47.88.224.2:32002"
+            "node_id":"2c0ffccd18a14ee2095aa9bc1677b242c183b2ea1c86ba63cd7d7ecda84bf8a8a93405639a8d358f4869a5929910901359879d4fc8c1e026d2099956d2df96df",
+            "host":"47.74.245.3:32002"
         },
         {
-            "node_id":"369663d51facf80a6412f6d8a98c86308d114a62f8b3b23b16dbad50830d0a3e3cadd3008e698f9dd2fee2f82b6c49f716c18cbce21864d3d48b48afdf45145e",
-            "host":"47.75.202.54:32002"
+            "node_id":"ca4290a090538812454a5c44c8640bc08a62f1c40f1b14acf924edf2c73ed54d5e0d859601cee1c6e1ced29813ef7809f1c792375618173da81b80542e08ebce",
+            "host":"8.209.64.180:32002"
         },
         {
-            "node_id":"0b600670e6c67971d172d465629e1c4cb4deadd4752e96b6b7b280898411fbe7a9832b1edf50d6942c71ed25cf67310c5a9a7057595a122f8ccc57222bb0a6be",
-            "host":"47.254.235.52:32002"
+            "node_id":"d3a07a7b2793290c97ae0214fd0fd059a0539451d3488bd2c4115f923bf717d82fa21b99f043287eb2223f93aac3272fbeca23d50b9be4cf33a5d8063e5091d8",
+            "host":"8.208.12.53:32002"
         },
         {
-            "node_id":"52963ce0ffb095e883662f8916a0f5e2a18693093d2c9458244e832ca912a043c99bc51f4e24e3c28f325652675d6f87b8caa16d538a2fa043f4aaca6cb1aeea",
-            "host":"47.89.185.62:32002"
+            "node_id":"5d14bfa3bf9149045e965c4867f6b7528b0c97f064f8781e6848ce7f569609811c3ad9f601273be554c309d2697724983f10b71b3b4e676e06d10b0e777c301a",
+            "host":"161.117.89.51:32002"
         },
         {
-            "node_id":"525c117a7bb20bd5cd173024a88bf2a0abbb117b6ba423a4455ff74f36a4a075c99b5db46b36c237ba1856a863a59aab322485f702cf9d9874ec3d9d04e3a405",
-            "host":"47.90.211.41:32002"
-        },
-        {
-            "node_id":"a3f7b3431985556ab06ee1c51537957480f714fc210958cbae207d89bda7d42461d36b2e55667f1b28479bcd812761aab42e194c29d87dedf7d9aabbd670e5dc",
-            "host":"47.90.251.107:32002"
+            "node_id":"1bc206647eec4003cead974aa8582aaa92a2b0335da6131bdc8f84de60d429ac8f4702be67d2f571d7daa3c2a680b1ee427fb463aea391f9a6bf56151a7314bf",
+            "host":"161.117.89.191:32002"
         }
   ]
 }
@@ -240,10 +237,11 @@ peer_host   : 链接的节点
 <h6 id='mulu7'> </h6>
 
 #### 2. 启动指令   [返回目录](#mulu)
-* ./brcd --config ./gensis.json --accountJson ./config.json -d ./data --db-path ./db -v 2 --listen 36556 --http_port 8111 -n 10.0.5.40:8111/pushData -a 100c08f22b608c446f19c9f3654bb7b19c67f474 -m on
+* ./brcd --private test1 --config ./gensis.json --accountJson ./config.json -d ./data --db-path ./db -v 2 --listen 36556 --http_port 8111
 
 * 参数说明
 ```
+--private     : 固定为tese1
 --config      : 此字段表示读取创世文件, ./gensis.json 为创世文件的路径和创世文件
 --accountJson : 此字段表示读取配置文件, ./config.json 为配置文件的路径和配置文件
 -d            : 后面的路径为链信息的保存位置
@@ -251,9 +249,6 @@ peer_host   : 链接的节点
 -v            : 为启动后的日志等级
 --listen      : 为链数据传输的端口，如果搭建多节点连接的就是这个端口
 --http_port   : 为rpc接口使用的端口，发送命令给节点就是通过这个端口
--n            : ip和端口
--a   	      : 是自己出块账户的地址
--m	      : 为是否启动出块
 ``` 
 
 
