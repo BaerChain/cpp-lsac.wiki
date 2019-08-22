@@ -1,4 +1,7 @@
-### 添加提案及对其进行投票说明
+## 添加提案及对其进行投票说明
+
+##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
+##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%90%88%E7%BA%A6)
 
 #### 存储结构
 *	提案结构
