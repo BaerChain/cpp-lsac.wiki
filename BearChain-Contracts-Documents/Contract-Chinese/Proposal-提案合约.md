@@ -3,7 +3,16 @@
 ##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
 ##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%90%88%E7%BA%A6)
 
-#### 存储结构
+<h6 id='mulu'> </h6>
+
+### [目录]()
+#### [1 存储结构](#mulu1)
+#### [2 功能实现](#mulu2)
+
+<h6 id='mulu1'> </h6>
+
+#### 存储结构   [返回目录](#mulu)
+
 *	提案结构
 ```
 struct Proposals {
@@ -30,7 +39,9 @@ mapping (address => mapping(uint => bool)) isVote; 		   	某地址是否对某�
 mapping (address => bool) isVoteAuthority;				某地址是否有投票和提案权限
 ```   
 
-### 功能实现
+<h6 id='mulu2'> </h6>
+
+#### 功能实现   [返回目录](#mulu)
 * (1)授权给某地址投票和提案权限
 ```
 giveAuthorityToVote(address voter) 
