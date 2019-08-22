@@ -1,21 +1,32 @@
-### 部署合约前准备
-#### 按照如下示例，完成部署以及执行合约的Json文件
-* 参数解析
-```
-from     : [40个字节] 部署合约时为合约部署者地址，执行合约时为调用合约者的地址
-to       : [40个字节] 部署合约时填0或者空，执行合约时为合约地址
-value    : 数值,默认为0
-data     : 数组结构
-           > type     : 数值为5表示部署合约，数值为6表示调用合约
-           > contract :  方法签名和编码参数的哈希值，即部署合约和执行合约时的input的内容
-chainId  : 链ID，需和创世chainId一致
-nonce    : 每次部署和执行合约后需要+1
-gas      : 为交易执行提供的 gas 整数
-gasPrice : 用于每一个支付 gas 的 gasPrice 整数
-keys     : 交易签名的私钥，即部署合约时为部署合约者私钥，调用合约时为调用合约者私钥
-```
+## 合约部署与执行
 
-* 部署合约Json文件de_data.json
+##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
+##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%90%88%E7%BA%A6)
+
+<h6 id='mulu'> </h6>
+
+### [目录]()
+#### [1 部署合约](#mulu1)
+* [1.1 部署合约Json文件](#mulu1)
+* [1.2 参数说明](#mulu2)
+#### [2 执行合约](#mulu3)
+* [1.1 执行合约json文件](#mulu3)
+* [1.2 参数说明](#mulu4)
+#### [3 部署合约和执行合约方法](#mulu5)
+* [3.1 部署合约方法](#mulu5)
+   * [3.1.1 执行钱包](#mulu6)
+   * [3.1.2 查询部署合约结果](#mulu7)
+* [3.2 执行合约方法](#mulu8)
+   * [3.2.1 查询函数执行结果](#mulu9)
+   * [3.2.2 查询普通函数执行结果](#mulu10)
+#### [4 附，ABI 编码规则](#mulu11)
+
+
+<h6 id='mulu1'> </h6>
+
+#### 1. 部署合约  [返回目录](#mulu)
+
+* 1.1 合约Json文件de_data.json
 ```json
     {
       "from": "cccc7a30bf688c060524dfd759fe2627ed3387bc", 
@@ -34,7 +45,28 @@ keys     : 交易签名的私钥，即部署合约时为部署合约者私钥，
    }
 
 ```
-* 调用合约Json文件ex_data.json
+
+<h6 id='mulu2'> </h6>
+
+* 1.2 参数说明   [返回目录](#mulu)
+```
+from     : [40个字节] 部署合约时为合约部署者地址，执行合约时为调用合约者的地址
+to       : [40个字节] 部署合约时填0或者空，执行合约时为合约地址
+value    : 数值,默认为0
+data     : 数组结构
+           > type     : 数值为5表示部署合约，数值为6表示调用合约
+           > contract :  方法签名和编码参数的哈希值，即部署合约和执行合约时的input的内容
+chainId  : 链ID，需和创世chainId一致
+nonce    : 每次部署和执行合约后需要+1
+gas      : 为交易执行提供的 gas 整数
+gasPrice : 用于每一个支付 gas 的 gasPrice 整数
+keys     : 交易签名的私钥，即部署合约时为部署合约者私钥，调用合约时为调用合约者私钥
+```
+
+<h6 id='mulu3'> </h6>
+
+#### 2 执行合约   [返回目录](#mulu)
+*  2.1 调用合约Json文件ex_data.json
 ```json
     {
       "from": "cccc7a30bf688c060524dfd759fe2627ed3387bc",
@@ -54,38 +86,50 @@ keys     : 交易签名的私钥，即部署合约时为部署合约者私钥，
 
 ```
 
-### 部署合约和执行合约方法
-#### 部署合约
-* 可在[remix](http://remix.ethereum.org)，网页编译得到ABI接口和合约的二进制代码
-* 部署编译好的合约，复制input的内容并替换上述de_data.json文件中contract的内容
-* 编译钱包命令
-```
-cd cpp-lsac/build
-make cmdWallwt
-```
-#### 执行钱包
-* 进入build/wallet/cmdWallet (上述de_data.json及下述ex_data.json可放在此目录下,或者自己选择存放目录)
-* 输入指令示例(地址和端口请按照实际输入)
-```
-./cmdWallet -j ./de_data.json -s 10.0.6.122:33050
-```
-* 结果
-```
-{
-    "id":1,
-    "jsonrpc":"2.0",
-    "result":"0xb634ab1697c3f9b8dbc37a56cfc11c4b8dd45452cd2a6b734bd6e5b9f448ad99"
-}
-```
-#### 查询部署合约结果
-* 用上述中得到的交易hash查询result
-* 指令
-```
-curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xb634ab1697c3f9b8dbc37a56cfc11c4b8dd45452cd2a6b734bd6e5b9f448ad99"],"id":17}' http://10.0.6.122:33050
-```
-* 结果
-```
-{
+<h6 id='mulu4'> </h6>
+
+* 2.2 参数说明同部署合约   [参数说明](#mulu2)
+
+
+<h6 id='mulu5'> </h6>
+
+#### 3 部署合约和执行合约方法
+* 3.1 部署合约方法  [返回目录](#mulu)
+   * 可在[remix](http://remix.ethereum.org)，网页编译得到ABI接口和合约的二进制代码
+   * 部署编译好的合约，复制input的内容并替换上述de_data.json文件中contract的内容
+   * 编译钱包命令
+      ```
+      cd cpp-lsac/build
+      make cmdWallwt
+      ```
+<h6 id='mulu6'> </h6>
+
+* 3.1.1 执行钱包   [返回目录](#mulu)
+   * 进入build/wallet/cmdWallet (上述de_data.json及下述ex_data.json可放在此目录下,或者自己选择存放目录)
+   * 输入指令示例(地址和端口请按照实际输入)
+      ```
+      ./cmdWallet -j ./de_data.json -s 10.0.6.122:33050
+      ```
+   * 返回结果
+      ```
+      {
+          "id":1,
+          "jsonrpc":"2.0",
+          "result":"0xb634ab1697c3f9b8dbc37a56cfc11c4b8dd45452cd2a6b734bd6e5b9f448ad99"
+      }
+      ```
+
+<h6 id='mulu7'> </h6>
+
+* 3.1.2 查询部署合约结果 [返回目录](#mulu)
+   * 用上述中得到的交易hash查询result
+   * 指令
+      ```
+      curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xb634ab1697c3f9b8dbc37a56cfc11c4b8dd45452cd2a6b734bd6e5b9f448ad99"],"id":17}' http://10.0.6.122:33050
+      ```
+   * 结果
+   ```
+   {
 	"id": 1,
 	"jsonrpc": "2.0",
 	"result": {
@@ -101,14 +145,19 @@ curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xb634
 		"to": "0x0000000000000000000000000000000000000000",
 		"transactionHash": "0xb634ab1697c3f9b8dbc37a56cfc11c4b8dd45452cd2a6b734bd6e5b9f448ad99",
 		"transactionIndex": 0
-	}
-}
+	  }
+   }
 
-```
-#### 执行合约
-* 将得到的合约地址"contractAddress":"0xe28c6fea67e1e378509704b9842f809e8f2b3af6",用于设置执行合约ex_data.json的to字段
+   ```
+
+<h6 id='mulu8'> </h6>
+
+#### 3.2 执行合约   [返回目录](#mulu)
+* 将上述得到的合约地址"contractAddress":"0xe28c6fea67e1e378509704b9842f809e8f2b3af6",用于设置执行合约ex_data.json的to字段
 * 执行合约函数的方法可在在线编辑器上执行相同的函数，得到input的内容：0x45653a6d("contract":"0x45653a6d"),也可参照下述 [
 附，ABI 编码规则] 方法
+
+
 * 发送执行合约指令
 ```
 ./cmdWallet -j ./exec_data.json -s 10.0.6.122:33050
@@ -121,7 +170,11 @@ curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xb634
     "result":"0x64ac6113595819824bd2a1ac0c97da24d998b6c6338a30e877f7ab460b390790"
 }
 ```
-#### 查询执行合约函数结果(发出事件函数查询指令)
+
+<h6 id='mulu9'> </h6>
+
+#### 3.2.1 查询函数执行结果  [返回目录](/h6)
+*  查询执行合约函数结果(发出事件函数查询指令)
 ```
 curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x64ac6113595819824bd2a1ac0c97da24d998b6c6338a30e877f7ab460b390790"],"id":17}' http://10.0.6.122:33050
 ```
@@ -157,7 +210,11 @@ curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x64ac
 	}
 }
 ```
-#### 查询执行合约函数结果(普通函数查询指令)
+
+<h6 id='mulu10'> </h6>
+
+#### 3.2.2 查询普通函数执行结果   [返回目录](#mulu)
+* 查询执行合约函数结果(普通函数查询指令)
 ```
 curl -X POST --data '{"jsonrpc":"2.0","method":"brc_call","params":[{"from":"cccc7a30bf688c060524dfd759fe2627ed3387bc","to":"0xe28c6fea67e1e378509704b9842f809e8f2b3af6","data":"0xc15bae84"}, "latest"],"id":1}' http://10.0.5.40:8111
 ```
@@ -170,9 +227,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"brc_call","params":[{"from":"ccc
 }
 ```
 
+<h6 id='mulu11'> </h6>
 
-
-### 附，ABI 编码规则
+#### 4 附，ABI 编码规则  [返回目录](#mulu)
 #### 如官方文档中例子：
 ```
 function sam(bytes name, bool z, uint[] data)
@@ -223,6 +280,7 @@ function sam(bytes name, bool z, uint[] data)
 0000000000000000000000000000000000000000000000000000000000000003
 ```
 #### 则以上结果数据作为调用合约Json文件ex_data.json中"contract":"0xefcfe81a"的值（即替换0xefcfe81a）
+
 
 
 
