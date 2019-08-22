@@ -6,9 +6,9 @@
 <h6 id='mulu'> </h6>
 
 ### [目录]()
-* [1. nodeID生成流程](#mulu1)
-* [2. 生成地址流程](#mulu2)
-* [3. 指定nodeID流程](#mulu3)
+#### [1. nodeID生成流程](#mulu1)
+#### [2. 生成地址流程](#mulu2)
+#### [3. 指定nodeID流程](#mulu3)
 
 
 <h6 id='mulu1'> </h6>

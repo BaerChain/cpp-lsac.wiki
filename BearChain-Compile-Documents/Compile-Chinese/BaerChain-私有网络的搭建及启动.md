@@ -6,22 +6,22 @@
 <h6 id='mulu'> </h6>
 
 ### [目录]()
-   * [1 需求文件](#mulu1)
-      * [1.1 genesis.json文件及参数说明](#mulu2)
-      * [1.2 config.json文件及参数说明](#mulu3)
-      * [1.3 brcd执行文件](#mulu4)
-   * [2. 链启动指令](#mulu5)
+#### [1 需求文件](#mulu1)
+   * [1.1 genesis.json文件及参数说明](#mulu2)
+   * [1.2 config.json文件及参数说明](#mulu3)
+   * [1.3 brcd执行文件](#mulu4)
+#### [2. 链启动指令](#mulu5)
 
 
 
 <h6 id='mulu1'> </h6>
 
-### 1. 需要的配置文件   
+#### 1. 需要的配置文件   
    * 需要文件 genesis.json, config.json 和执行文件brcd 
 
 <h6 id='mulu2'> </h6>
 
-#### 1.1 genesis.json文件   [返回目录](#mulu)
+##### 1.1 genesis.json文件   [返回目录](#mulu)
    * genesis.json 创世文件,主要是链的一些配置
 ```json
 {
@@ -136,14 +136,14 @@ peer_host   : 链接的节点,此时可以不用加内容
 
 <h6 id='mulu4'> </h6>
 
-#### 1.3 brcd执行文件的准备   config.json  文件主要配置的是自己出块账户的私钥 
+##### 1.3 brcd执行文件的准备   config.json  文件主要配置的是自己出块账户的私钥 
 * 请查看[BaerChain-编译指南](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E7%BC%96%E8%AF%91%E6%8C%87%E5%8D%97)得到我们需要的brcd执行文件
 
 * 现在我们的执行文件brcd, 创世文件genesis.json, 配置文件config.json都准备就绪(建议放在同一目录下),现在开始搭建私链
 
 <h6 id='mulu5'> </h6>
 
-#### 3. 链启动指令  [返回目录](#mulu)
+#### 2. 链启动指令  [返回目录](#mulu)
 * ./brcd --private 1111111 --config ./gensis.json --accountJson ./config.json -d ./data --db-path ./db -v 2 --listen 36556 --http_port 8111 -a 100c08f22b608c446f19c9f3654bb7b19c67f474 -m on
 
 * 参数说明
