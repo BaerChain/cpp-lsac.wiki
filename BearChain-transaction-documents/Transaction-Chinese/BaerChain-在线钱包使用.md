@@ -1,22 +1,52 @@
-### 在线钱包
-#### 步骤 1.编译项目，在编译目录wall/http_wallet下，找到找到httpWallet可执行程序，查看帮助。
+## 在线钱包
+
+##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
+
+<h6 id='mulu'> </h6>
+
+### [目录]()
+#### [1. 在线钱包编译启动](#mulu1)
+* [1.1 编译项目](#mulu1)
+* [1.2 启动在线钱包](#mulu2)
+#### [2 签名交易(sign_transaction)](#mulu3)
+   * [2.1 请求sign_transaction 数据](#mulu3)
+   * [2.2 指令示例](#mulu4)
+   * [2.3 请求参数说明](#mulu5)
+   * [2.4 接口响应](#mulu6)
+   * [2.5 响应说明](#mulu7)
+#### [3. 签名交易(sign_transaction_send)](#mulu8)
+   * [3.1 请求sign_transaction_send 数据](#mulu8)
+   * [3.2 指令示例](#mulu9)
+   * [3.3 请求参数说明](#mulu10)
+   * [3.4 接口响应](#mulu11)
+   * [3.5 返回参数说明](#mulu12)
+#### [4. 申请生成地址和私钥(new_address)](#mulu13)
+   * [4.1 指令示例](#mulu14)
+   * [4.2 返回结果](#mulu15)
+
+<h6 id='mulu1'> </h6>
+
+#### 1. 在线钱包编译启动 [返回目录](#mulu)
+* 1.1 编译项目
+   * 在编译目录wall/http_wallet下，找到找到httpWallet可执行程序，查看帮助。
 ```
 ./httpWallet -h
 ```
+   * 参数说明
 ```
 command line :
   -h [ --help ]         show help message.
   -p [ --port ] arg     http listen port.
   -s [ --send ] arg     get the http ip and port, use this option will auto to send rawTransation to http host...
 ```
-#### 参数说明
-* --port              在线钱包http监听端口。默认值为8088。
-* --send            [可选]钱包在签名交易后，将交易发送到改地址的链。如果没有该参数者不会将参数签名交易发出
+> --port              在线钱包http监听端口。默认值为8088。
+> --send            [可选]钱包在签名交易后，将交易发送到改地址的链。如果没有该参数者不会将参数签名交易发出
 
 ------------
 
+<h6 id='mulu2'> </h6>
 
-#### 步骤 2.启动在线钱包。
+#### 1.2 启动在线钱包   [返回目录](#mulu)
 ```
 ./httpWallet -p 8081 -s http://39.104.206.147:8127
 ```
@@ -24,11 +54,13 @@ command line :
 
 ------------
 
+<h6 id='mulu3'> </h6>
 
-#### 步骤 3.使用在线钱包。
-##### 1. sign_transaction 签名交易 
-* 交易签名 返回交易hash 和 交易签名数据，如果有错误这返回响应错误提示
+#### 2 使用在线钱包sign_transaction   [返回目录](#mulu)
+* 本指令只签名不上链
+##### 2.1 请求sign_transaction数据   
 * 请求
+   * 交易签名 返回交易hash 和 交易签名数据，如果有错误这返回响应错误提示
 ```
 {
 	"jsonrpc": "2.0",
@@ -58,20 +90,27 @@ command line :
 }
 ```
 
-* 指令示例
+<h6 id='mulu4'> </h6>
+
+##### 2.2 指令示例   [返回目录](#mulu)
 ```
 curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction","params":{ "param":{"source":[{"from":"cccc7a30bf688c060524dfd759fe2627ed3387bc","to":"0x00000000000000000000000000000000766f7465","value":"0x0","data":[{"type":2,"m_from":"cccc7a30bf688c060524dfd759fe2627ed3387bc","m_to":"d0e89b32875f5a1d68ecbfb3995263adc3439bea","m_transcation_type":1,"m_transcation_numbers":"0x5f5e100"}],"chainId":"0x1","nonce":"0x18","gas":"0x138080","gasPrice":"0x5"}],"keys":["AupMRj8bvnTwL5No6aE2LKR8hEa2KUZqGwrYMJAXSYuc"]}}}' http://10.0.5.40:8081
 ```  
 备注: 注意需要在最外围的{}花括号加上'', 请查看指令的具体使用
 
-**请求参数说明**
+<h6 id='mulu5'> </h6>
+
+##### 2.3 请求参数说明 [返回目录](#mulu)
+
 请求为jsonrpc标准格式，其中：
 * method            接口名 sign_transaction
 * params            交易 json数据，此处使用的是: [转账交易(brcTranscation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation))可查看详细数据说明,
 					如果要执行其他交易可用其他: [投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93(vote)),[挂单交易(pendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93(pendingOrder))
 
 
-* 接口响应
+<h6 id='mulu6'> </h6>
+
+##### 2.4 接口响应   [返回目录](#mulu)
 ```
 {
   "id": 1,
@@ -83,16 +122,17 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction","params":{ "param":
   }
 }
 ```
-    
-**响应说明**
-响应结果为标准jsonrpc格式。接口调用结果在字段"result"中
-1. 接口调用成功
-    * hash      交易hash
-    * rlp       交易rlp数据
-    * isSend    是否发送至链,默认返回false,本接口实现数据签名,但不上链
+<h6 id='mulu7'> </h6>
 
-2. 接口调用失败
-* 接口方法名错误
+##### 2.5 响应说明  [返回目录](#mulu)
+> 响应结果为标准jsonrpc格式。接口调用结果在字段"result"中
+* (1). 接口调用成功
+    * hash    :   交易hash
+    * rlp     :   交易rlp数据
+    * isSend  :   是否发送至链,默认返回false,本接口实现数据签名,但不上链
+
+* (2). 接口调用失败
+    * 接口方法名错误
 ```
 {
     "error": {
@@ -103,7 +143,7 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction","params":{ "param":
     "jsonrpc": "2.0"
 }
 ```
-* 接口参数错误
+   * (3). 接口参数错误
 ```
 {
     "error": {
@@ -114,7 +154,7 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction","params":{ "param":
     "jsonrpc": "2.0"
 }
 ```
-* 交易json数据错误
+* (4) 交易json数据错误
 ```
 {
     "id": 1,
@@ -125,8 +165,11 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction","params":{ "param":
 }
 ```
 
-##### 2. sign_transaction_send 签名交易并发送
-* 请求sign_transaction_send接口
+<h6 id='mulu8'> </h6>
+
+#### 3. 签名交易并发送(sign_transaction_send) [返回目录](#mulu)
+* 本指令即签名又上链
+* 3.1 请求sign_transaction_send数据
 ```
 {
   "jsonrpc": "2.0",
@@ -155,18 +198,25 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction","params":{ "param":
   }
 }
 ```
-* 指令示例
+
+<h6 id='mulu9'> </h6>
+
+* 3.2 指令示例  [返回目录](#mulu)
 ```
 curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction_send","params":{ "param":{"source":[{"from":"cccc7a30bf688c060524dfd759fe2627ed3387bc","to":"0x00000000000000000000000000000000766f7465","value":"0","data":[{"type":2,"m_from":"cccc7a30bf688c060524dfd759fe2627ed3387bc","m_to":"d0e89b32875f5a1d68ecbfb3995263adc3439bea","m_transcation_type":1,"m_transcation_numbers":"0x5f5e100"}],"chainId":"0x1","nonce":"0x0","gas":"0x138080","gasPrice":"0x5"}],"keys":["AupMRj8bvnTwL5No6aE2LKR8hEa2KUZqGwrYMJAXSYuc"]}}}' http://10.0.5.40:8081
 ```
 备注: 注意需要在最外围的{}花括号加上'', 请查看指令的具体使用
 
-**请求参数说明**
-请求为jsonrpc标准格式，其中：
-* method            接口名 sign_transaction_send
-* params            交易 json数据，本次使用: [转账交易(brcTranscation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation))可查看详细数据说明,如果要执行其他交易可用其他: [投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93(vote)),[挂单交易(pendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93(pendingOrder))
+<h6 id='mulu10'> </h6>
 
-* 接口响应
+* 3.3请求参数说明  [返回目录](#mulu)
+   * 请求为jsonrpc标准格式，其中：
+   * method            接口名 sign_transaction_send
+   * params            交易 json数据，本次使用: [转账交易(brcTranscation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation))可查看详细数据说明,如果要执行其他交易可用其他: [投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93(vote)),[挂单交易(pendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93(pendingOrder))
+
+<h6 id='mulu11'> </h6>
+
+* 3.4 接口响应  [返回目录](#mulu)
 ```
 {
   "id": 1,
@@ -182,19 +232,20 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction_send","params":{ "pa
   }
 }
 ```
+<h6 id='mulu12'> </h6>
 
-**返回参数说明**
-1. 接口调用成功
-    * hash 交易hsah
-    * rlp  交易rlp数据
-    * sendRet   交易成功的返回值(交易hash)
+* 3.5 返回参数说明   [返回目录](#mulu)
+* (1). 接口调用成功
+   * hash    :   交易hsah
+   * rlp     :   交易rlp数据
+   * sendRet :   交易成功的返回值(交易hash)
 
-2. 接口调用失败
-    
-   * 接口方法名错误           与sign_transaction接口失败相同
-   * 接口参数错误            与sign_transaction接口失败相同
-   * 交易json数据错误        与sign_transaction接口失败相同
+* (2). 接口调用失败   
+   * 接口方法名错误     :        与sign_transaction接口失败相同
+   * 接口参数错误       :            与sign_transaction接口失败相同
+   * 交易json 数据错误  :       与sign_transaction接口失败相同
    * 签名成功且发送成功但交易失败(交易nonce错误), 具体错误原因如下返回的"error"字段
+
         ```
         {
             "id": 1,
@@ -215,7 +266,7 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction_send","params":{ "pa
         }
         ```
 
-   * httpWallet 启动参数 --send参数错误，无法将交易发送至链
+* (3) httpWallet 启动参数 --send参数错误，无法将交易发送至链
    ```
    {
        "id": 1,
@@ -227,14 +278,18 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction_send","params":{ "pa
        }
    }
    ```
-   
-##### new_address : 申请生成地址和私钥
 
+<h6 id='mulu13'> </h6>
+   
+#### 4. 申请生成地址和私钥(new_address) [返回目录](#mulu)
 * 请求
 ```
 {"jsonrpc":"2.0","method":"new_address","params":["2"],"id":1}
 ```
-* 指令示例
+
+<h6 id='mulu14'> </h6>
+
+* 4.1 指令示例 [返回目录](#mulu)
 ```
 curl -d '{"jsonrpc":"2.0","method":"new_address","params":["2"],"id":1}' http://10.0.5.40:8111
 ```
@@ -243,7 +298,10 @@ curl -d '{"jsonrpc":"2.0","method":"new_address","params":["2"],"id":1}' http://
 method : 方法名
 params : 类型string,表示生成地址的数量,本例为2个,具请看返回结果
 ```
-* 返回结果
+
+<h6 id='mulu15'> </h6>
+
+* 4.2 返回结果  [返回目录](#mulu)
 ```
 {
     "id": 1,
@@ -271,3 +329,4 @@ pri-key-base58 : base58编码的私钥
 pri-key-bigInt : bigInt编码的私钥
 pub-key        : 公钥
 ```   
+
