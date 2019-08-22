@@ -1,4 +1,8 @@
+## BaerChain RPC接口文档
+
 <h6 id='mulu'> </h6>
+
+##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
 
 投票|撮合|账户交易|交易数据查询解析|区块信息      
 |:--|:--|:--|:--|:--
