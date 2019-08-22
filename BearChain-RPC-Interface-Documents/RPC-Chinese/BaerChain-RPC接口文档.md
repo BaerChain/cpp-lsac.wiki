@@ -480,7 +480,7 @@ Cookies : 出块人得到的Cookies奖励数量,8位精度,16进制
 ```
 
 
-<h6 id='10'> </h6>
+<h6 id='rpc10'> </h6>
 
 ### brc_getQueryExchangeReward : 查询出块人得到的撮合交易奖励		[返回目录](#mulu)
 * 请求
