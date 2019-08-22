@@ -180,7 +180,7 @@
 <h6 id='mulu4'> </h6>
 
 #### 1.2 config.json文件   [返回目录](#mulu)
-   * 文件主要配置的是自己出块账户的私钥和要链接的节点ID  
+   * 主要为连接的测试网节点的NodeId和IP端口,以下为测试网连接的6个节点  
 ```json
 {
   "private_key":[
@@ -220,7 +220,7 @@
 
 * config.json文件的参数说明   [返回目录](#mulu)
 ```
-private_key : 自己出块地址的私钥
+private_key : 默认为空
 peer_host   : 链接的节点
 			> node_id : 链接的节点id
 			> host    : 服务器的ip和端口
