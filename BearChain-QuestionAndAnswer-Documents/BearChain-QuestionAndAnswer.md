@@ -34,4 +34,4 @@
 
 **Q9**:If only brc, how to initiate transfer
 
-**A**:Only BRC can't transfer directly. At this time, only after the market price order buys cookie, can transfer.
+**A**:Only BRC can't transfer directly. At this time, only after the market price order buys cookie, can transfer

@@ -32,6 +32,6 @@
 
 **A**：详见github文档Baerchain撮合系统RPC接口[文档](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-RPC%E6%8E%A5%E5%8F%A3%E6%96%87%E6%A1%A3)
 
-**Q9**:果只有brc， 如何发起转账
+**Q9**:如果只有brc，如何发起转账
 
-**A**:只有BRC不能直接转账,只有市价挂单买入cookie后,才能进行转账
+**A**:只有brc不能直接转账,此时只有市价挂单买入cookie后,才能进行转账
