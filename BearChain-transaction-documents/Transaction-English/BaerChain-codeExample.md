@@ -38,7 +38,8 @@ func postMsg(msg string, ip string) []byte {
 func main() {
 	// curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["0xc", true],"id":1}' http://127.0.0.1:8171
 	var msg string = `{"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["0x18", true],"id":1}`
-	ip := "http://127.0.0.1:8171"
+	// Ip is the address of the interface of rpc
+    ip := "http://127.0.0.1:8171"
 	recv := postMsg(msg, ip)
 	fmt.Println(string(recv))
 
@@ -80,6 +81,23 @@ func main() {
 					fmt.Println("Batch transfer account is：", ownTx["from"].(string))
 					fmt.Println("Batch transfer to account is：", ownTx["to"].(string))
 					fmt.Println("The amount of the bulk transfer transaction is：", ownTx["transcation_numbers"].(string))
+				} else if ownTx["type"] == "0x1" {
+                    fmt.Println("vote")
+				} else if ownTx["type"] == "0x3" {
+                    fmt.Println("pending order")
+                    if ownTx["token_type"] == "0x1" {
+                        fmt.Println("sell")
+                    } else if ownTx["token_type"] == "0x2" {
+                        fmt.Println("buy")
+                    }
+
+                    if ownTx["buy_type"] == "0x0" {
+                        fmt.Println("market price")
+                    } else if ownTx["buy_type"] == "0x1" {
+                        fmt.Println("limit price")
+                    } 
+				} else if ownTx["type"] == "0x4" {
+                    fmt.Println("cancel order")
 				}
 			}
 		} else {
