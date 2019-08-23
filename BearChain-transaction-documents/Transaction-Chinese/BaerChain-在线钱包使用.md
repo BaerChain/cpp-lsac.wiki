@@ -28,7 +28,10 @@
 
 #### 1. 在线钱包编译启动 [返回目录](#mulu)
 * 1.1 编译项目
-   * 在编译目录wall/http_wallet下，找到找到httpWallet可执行程序，查看帮助。
+	* 在cpp-lsac/build目录下执行如下指令: cmake .. && make 进行编译,如果已经执行过cmake .. 指令,则只需执行: make 指令
+
+    * 在目录cpp-lsac/build/wallet/http_wallet下，找到找到: httpWallet 可执行程序，开始操作
+* 查看帮助:
 ```
 ./httpWallet -h
 ```

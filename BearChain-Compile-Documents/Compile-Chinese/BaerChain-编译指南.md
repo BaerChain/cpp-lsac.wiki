@@ -70,7 +70,7 @@ cd cpp-lsac
 mkdir build
 cd build
 cmake ..
-make brcd
+make
 ```
    * 备注: 编译好的可执行程序在cpp-lsac/build/brcd目录下
    

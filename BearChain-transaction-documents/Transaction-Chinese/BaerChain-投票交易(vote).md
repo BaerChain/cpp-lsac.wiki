@@ -120,6 +120,13 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
     ```
     ./cmdWallet -j ./vote_data.json -s 10.0.6.122:33050
     ```
+   * cmdWallet 执行文件获取
+   ```
+   cd cpp-lsac/build : 进入目录
+   cmake ..          : 执行指令
+   make              : 执行指令   
+   cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdWallet执行文件
+   ```
 
 <h6 id='mulu4'> </h6>
 
