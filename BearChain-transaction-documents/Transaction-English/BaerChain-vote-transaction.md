@@ -1,28 +1,28 @@
-## 投票交易(vote)
+## Vote Transaction
 
-##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
-##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%90%84%E7%B1%BB%E4%BA%A4%E6%98%93%E4%BA%A4%E6%98%93%E6%8C%87%E5%8D%97)
+##### [Return the home directory](https://github.com/BaerChain/cpp-lsac/wiki)
+##### [Return the parent directory](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%90%84%E7%B1%BB%E4%BA%A4%E6%98%93%E4%BA%A4%E6%98%93%E6%8C%87%E5%8D%97)
 
 <h6 id='mulu'> </h6>
 
-### [目录]()
-#### [1. 请求Json文件说明](#mulu1)
-#### [2. vote投票交易说明](#mulu2)
-#### [3. vote交易过程讲解](#mulu3)
-   * [3.1 买票](#mulu4) 
-   * [3.2 卖票](#mulu5)
-   * [3.3 投票](#mulu6)
-   * [3.4 撤消投票](#mulu7)
-#### [ 4. vote过程查询说明](#mulu8)
-   * [4.1 查询候选人集合](#mulu8)
-   * [4.2 查询投票具体情况](#mulu9)
-   * [4.3 查询候选人得票数](#mulu10)
-   * [4.4 查询地址拥有的可投票数](#mulu11)
+### [Directory]()
+#### [1. Request Json file describution](#mulu1)
+#### [2. Voting transaction statement](#mulu2)
+#### [3. Voting transaction process describution](#mulu3)
+   * [3.1 buy tickets](#mulu4) 
+   * [3.2 sell tickets](#mulu5)
+   * [3.3 vote tickets](#mulu6)
+   * [3.4 cancel vote tickets](#mulu7)
+#### [4. Vote process query dshu](#mulu8)
+   * [4.1 Query canditate set](#mulu8)
+   * [4.2 Query the specific situlation of voting](#mulu9)
+   * [4.3 Query the number of votes obtained by candidates](#mulu10)
+   * [4.4 Query voting count](#mulu11)
 
    
 <h6 id='mulu1'> </h6>
 
-#### 1. 请求Json文件说明(vote_data.json)
+#### 1. Request Json file describution(vote_data.json)
 ```json
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
@@ -43,43 +43,43 @@
 		"gasPrice":"0x5"
 	}
 ```
-* [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
-* params参数说明
+* [Viewable code for json assembly](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
+* params describution
 ```
-from     : 类型为string,vote交易发起地址
-to       : 类型为string,固定地址，不能更改
-value    : 类型为string,默认为"0"
-data     : 投票交易数据，数组结构
-           > type           : 类型为int,交易识别号,类型固定为1,表示vote交易
-           > m_from         : 类型为string,vote交易发起地址,与from地址相同
-           > m_to           : 类型为string,接受vote交易的地址
-           > m_vote_type    : 类型为int,说明:
-           		      (1)可选值有(1：买票 2:卖票 5：投票 6：取消投票)
-                              (2)本案例类型为5，表示为指定地址投票
-                              (3)注意:投票操作前需要进行(1:买票操作),以保证自己有票能投
-                              (4)注意:在买票和卖票时m_from和m_to的地址需要相同
-           > m_vote_numbers : 类型为string,票数
-           		      注意:票数以16进制传值,即如果买10票,需要传"0xa" 
-chainId  : 类型为string,16进制,链ID,必须和链创世chainId相同
-nonce    : 类型为string,16进制,nonce值,每次执行后+1
-gas      : 类型为string,16进制,为交易执行提供的 gas 整数
-gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整数  
+from     : Type string, vote transaction initiation address
+to       : Type string, fixed address, cannot be changed
+value    : Type stirng, default to "0x0"
+data     : voting transaction data, array structure
+           > type           : Type int, transaction indentification number, type fixed to 1, representing vote transactions
+           > m_from         : Type string, vote transaction initiation address,  same as "from" address
+           > m_to           : Type string, address to accept vote transaction
+           > m_vote_type    : Type 为int,Note:
+           		      (1)Optinol values(1:buy tickets  2:sell tickets  5：voting tickets  6：cancel voting tickets)
+                              (2) The case type is 5, expressed as a designated address vote
+                              (3) Note: Before voting operation, it is necessary(1:buy tickets) to ensure that you have tickets to vote
+                              (4) Note: The address fo m_from and to should be the same when buying and seling tickets
+           > m_vote_numbers : Type string, number of tickets
+           		      Note: The number of tickets is transferred in hexadecimal system, that is , if you buy 10 tickets, you need to pass "0xa"
+chainId  : Type string, hexadecimal, chain ID, must be the same as chainid of chain genesis
+nonce    : Type string, hexadecimal, nonce value, after each execution +1
+gas      : Type string,hexadecimal, gas integer provided for transaction execution
+gasPrice : Type string, hexadecimal, gasPrice integer for each gas payment
 ```
-* 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
+* Note: When to fills in other addresses and data is not empty, the default to is the contract address to be invoked, and the value of value (value if it has value) transferred from the to to is generally prohibited.
 
   
 <h6 id='mulu2'> </h6>
 
-#### 2. vote投票交易说明	[返回目录](#mulu)
+#### 2.Voting transaction statement [Return directory](#mulu)
 
-* 各用户可以通过花费BRC去购买选票,但只有在候选人集合中的地址才能被投票
+* Users can buy ballots by spending BRC, but only the address in the candidate pool can be voted on.
 
-* 查询候选人集合
-   * 指令
+* Query candidate set
+   * command
 	  ```
 	  curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["latest"]}' http://10.0.6.122:33050
 	  ```
-   * 返回结果,如下,表明此时有6个候选人可以被投票
+   * Returning to the results, as follows, shows that six candidates can vote at this time.
 
 	  ```
 		  {
@@ -111,57 +111,57 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 
 <h6 id='mulu3'> </h6> 
 
-#### 3. vote交易过程讲解	[返回目录](#mulu)
+#### 3. Voting transaction process describution	[Return directory](#mulu)
 
-* 根据实际情况分别执行：(1：买票,  2:卖票,  5：投票 , 6：取消投票)
+* According to the actual situation, they should be executed separately.：(1：buy tickets,  2:sell tickets,  5：voting tickets , 6：cancel vote tickets)
 
-  * 指令
+  * command
 
     ```
     ./cmdWallet -j ./vote_data.json -s 10.0.6.122:33050
     ```
-   * cmdWallet 执行文件获取
+   * cmdWallet execution file acquisition
    ```
-   cd cpp-lsac/build : 进入目录
-   cmake ..          : 执行指令
-   make              : 执行指令   
-   cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdWallet执行文件
+   cd cpp-lsac/build : entry directory
+   cmake ..          : command
+   make              : command   
+   cd cpp-lsac/build/wallet/cmdWallet : In this directory, you can find the cmdWallet execution file that you just compiled.
    ```
 
 <h6 id='mulu4'> </h6>
 
-> ##### 3.1 买票
->   * 若执行1：买10票
+> ##### 3.1 buy tickets
+>   * If execution 1: Buy 10 tickets
 >
->   * 可用brc_getBalance接口查询买票后自己拥有的票数,以下均为可以此接口
+>   * You can use the brc_getBalance interface to query the number of tickets you own after buying tickets. The following are all available with this interface
 >   ```
 >   curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d142894db1e06a026497f6b506c49069908","latest"]}' 10.0.6.122:33050
 >```
->   * 查询结果
+>   * results
 >```
 >   {
 >   	"id": 22,
 >   	"jsonrpc": "2.0",
 >   	"result": {
 >   	    "Address": "0x6e8c3d142894db1e06a026497f6b506c49069908",
->   	    "BRC": "0xa4d87b3d34e00",
+>   	    "BRC": "0xa4d87b3d34e00", (Represents the number of votes you have, which is 10 votes at this time, and if there are no votes, it is "0x0".)
 >   	    "FBRC": "0x0",
 >    	    "FBalance": "0x2710",
 >   	    "balance": "0xa4d88ddd452c0",
->   	    "ballot": "0xa", 	(表示自己拥有的票数,此时为10票,如果无票,则为"0x0")
+>   	    "ballot": "0xa", 	
 >     	    "cookieinsummury": "0x0",
 >   	    "nonce": "0x2",
->   	    "poll": "0x0",("0x0"表示得票数为0票)
+>   	    "poll": "0x0",("0x0" means 0 votes)
 >   	    "vote": null
 >   	}
 >   }
 >   ```
 >  <h6 id='mulu5'> </h6> 
 > 
-> ##### 3.2 卖票	
->   * 若执行2: 卖出1票
+> ##### 3.2 sell tickets
+>   * If execution 2: Sell 1 tickets
 >   
->   * 查询结果
+>   * results
 >   ```
 >   {
 >   	"id": 22,
@@ -172,23 +172,23 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 > 	    "FBRC": "0x0",
 >	    "FBalance": "0x0",
 > 	    "balance": "0xa4d88ddcdc3ec",
-> 	    "ballot": "0x9",(表示自己拥有的票数,此时为9票,表明卖出了1票)
+> 	    "ballot": "0x9",(indicate the number of tickets you have. at this time, it is 9 tickes, indicating that you have sold 1 tickets
 > 	    "cookieinsummury": "0x0",
 > 	    "nonce": "0x3",
-> 	    "poll": "0x0",("0x0"表示得票数为0票)
+> 	    "poll": "0x0",("0x0 means 0 ticket")
 > 	    "vote": null
 >	}
 > 
 > ```
 >  <h6 id='mulu6'> </h6>
 >
-> ##### 3.3 投票	
->   * 5：投票3票
->   * 若执行5: 投票3票
+> ##### 3.3 voting tickets
+>   * 5：voting 3 tickets
+>   * if execution 5: voting 3 tickets
 >
->   * 本次测试中0x6e8c3d142894db1e06a026497f6b506c49069908为候选人地址,本次测试自己给自己投票
+>   * In this test 0x6e8c3d142894db1e06a026497f6b506c49069908 is candidate, vote yourself in this test
 > 
->   * 查询结果
+>   * results
 > 	```
 > 	{
 > 		"id": 22,
@@ -199,13 +199,13 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 > 	  	"FBRC": "0x0",
 > 		    "FBalance": "0x0",
 > 		    "balance": "0xa4d88ddcb885c",
-> 		    "ballot": "0x6",(表示自己拥有的票数,此时为6票,表明投出3票)
+> 		    "ballot": "0x6", (Represents the number of tickets you have, at this time 6 tickets, indicating 3 tickets cast)
 > 		    "cookieinsummury": "0x0",
 > 		    "nonce": "0x4",
-> 		    "poll": "0x3",(得票数,此时为3票,表明被投票3票)	
+> 		    "poll": "0x3",(The numbers votes obtained, at this time, is 3, indicating that three votes were voted on)	
 > 		    "vote":[{
-> 			"Address": "0x6e8c3d142894db1e06a026497f6b506c49069908", (投票地址)
-> 			"vote_num": "0x3" (该地址投的票数)
+> 			"Address": "0x6e8c3d142894db1e06a026497f6b506c49069908", (vote address)
+> 			"vote_num": "0x3" (Number of votes cast at that address)
 >		    }]
 > 		}
 > 	}
@@ -213,9 +213,9 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 > 	
 >  <h6 id='mulu7'> </h6>
 >
-> ##### 3.4 撤消投票	[返回目录](#mulu)
->   * 若执行6,取消1票
->   * 查询结果
+> ##### 3.4 cancel vote tickets	[Return directory](#mulu)
+>   * if execution 6, cancel vote 1 tickets
+>   * results
 > 	```
 > 	{
 > 		"id": 22,
@@ -226,13 +226,13 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 > 		    "FBRC": "0x0",
 > 		    "FBalance": "0x0",
 > 		    "balance": "0xa4d88ddc352a4",
-> 		    "ballot": "0x7",(表示自己拥有的票数,此时为7票,表明撤回1票)
+> 		    "ballot": "0x7",(indicate the number of votes you have, 7 tickets at this time, indicatin the cancel of 1 ticket)
 > 		    "cookieinsummury": "0x0",
 > 		    "nonce": "0x8",
-> 		    "poll": "0x2",(得票数,此时为2票,表明被投票2票)
->		    "vote": [{	  (记录哪些地址给自己投的票数)
-> 			"Address": "0x6e8c3d142894db1e06a026497f6b506c49069908",(投票地址)
->			"vote_num": "0x2" (该地址投的票数)
+> 		    "poll": "0x2",(The number of tickets obtained, at this time, is 2, indicating that 2 tickets were cast)
+>		    "vote": [{	  (Record which address to vote for youeself)
+> 			"Address": "0x6e8c3d142894db1e06a026497f6b506c49069908",(Voting address)
+>			"vote_num": "0x2" (Number of votes cast at that address)
 > 		     }]
 >		}
 > 	}
@@ -241,16 +241,16 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 
 <h6 id='mulu8'> </h6>
 
-#### 4. vote过程查询说明	[返回目录](#mulu)
+#### 4. Vote process query description	[Return directory](#mulu)
 
-#### 4.1 查询候选人集合
-* 指令
-   * 通过上述操作后,再次查询候选人集合,查看变化
+#### 4.1 Query candidate set
+* comand
+   * After doing this, query the candidate set again to see the changes
   ```
   curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["latest"]}' http://10.0.6.122:33050
   ```
 
-* 返回结果
+* results
 
   ```
   {
@@ -274,7 +274,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
   		  "vote_num": "0x0"
   	    }, {
   		  "address": "0x6e8c3d142894db1e06a026497f6b506c49069908",
-  		  "vote_num": "0x2" (可以看到此时改地址已得2票)
+  		  "vote_num": "0x2" (You can see that two tickets have been paid for the change of address at this time)
   	    }]
   	}
   }
@@ -282,15 +282,15 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
   
 <h6 id='mulu9'> </h6>
 
-#### 4.2 查询投票具体情况	[返回目录](#mulu)
+#### 4.2 Query the specific situation of voting	[return directory](#mulu)
 
-* 指令
-   * 查询某地址的投票具体情况
+* command
+   * Query the specific voting situation of an address
   ```
   curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getVoted","params":["0x6e8c3d142894db1e06a026497f6b506c49069908","latest"]}' http://10.0.6.122:33050
   ```
 
-* 返回结果
+* results
 
   ```
   {
@@ -309,20 +309,20 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
   }
   ```
 
-  * 说明 : 地址0x6e8c3d142894db1e06a026497f6b506c49069908给自己(0x6e8c3d142894db1e06a026497f6b506c49069908)投了2票, 给地址0xdb1874c67cf3628690c795f0553e0e2904b02ffd投了1票
+  * Note : Address 0x6e8c3d142894db1e06a026497f6b506c49069908 give itself(0x6e8c3d142894db1e06a026497f6b506c49069908)voted 2 tickets, give address 0xdb1874c67cf3628690c795f0553e0e2904b02ffd voted 1 ticket
 
 
 <h6 id='mulu10'> </h6>
 
-#### 4.3 查询候选人得票数	[返回目录](#mulu)
+#### 4.3 Query the number of votes obtained by candidates [Return directory](#mulu)
 
-* 指令
-   * 查询指定候选人得票数
+* command
+   * Query the number of votes obtained by the nominated candid
   ```
   curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getObtainVote","params":["0x6e8c3d142894db1e06a026497f6b506c49069908","latest"]}' http://10.0.6.122:33050
   ```
 
-* 返回结果
+* results
 
   ```
   {
@@ -335,23 +335,23 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
   }
   ```
 
-  * 说明 : 地址0x6e8c3d142894db1e06a026497f6b506c49069908此时总得票数为2票
+  * Note : at this time, address 0x6e8c3d142894db1e06a026497f6b506c49069908 the total number of votes was 2
 
 
 <h6 id='mulu11'> </h6>
 
-#### 4.4 查询地址拥有的可投票数 [返回目录](#mulu)
+#### 4.4  Query voting count  [Return directory](#mulu)
 
-* 指令
+* command
 ```
 curl -d '{"jsonrpc":"2.0","method":"brc_getBallot","params":["0x6e8c3d142894db1e06a026497f6b506c49069908", "latest"],"id":1}' http://10.0.6.122:33050
 ```
 
-* 返回结果
+* results
 ```
 {
     "id": 1,
     "jsonrpc": "2.0",
-    "result": "0x7" (表明该地址现在拥有7票)
+    "result": "0x7" (indicates that the address now has 7 votes)
 }
 ```
