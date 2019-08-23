@@ -10,7 +10,7 @@
 [brc_getElector](#rpc2)|[brc_getPendingOrderPoolForAddr](#rpc6)|[brc_getQueryExchangeReward](#rpc10)|[brc_inspectTransaction](#rpc21)|[brc_chainId](#rpc15)
 [brc_getObtainVote](#rpc3)|[brc_getSuccessPendingOrder](#rpc7)|[brc_getBalance](#rpc11)|[brc_getBlockDetialByHash](#rpc22)|[brc_protocolVersion](#rpc16)
 [brc_getVoted](#rpc4)|[brc_getSuccessPendingOrderForAddr](#rpc8)|[brc_sendRawTransaction](#rpc12)|[brc_getBlockDetialByNumber](#rpc23)|[brc_gasPrice](#rpc17)
-[]()|[]() |[brc_getTransactionReceidt](#rpc13)|[brc_getTransactionDetialByBlockHashAndIndex](#rpc24)|[brc_coinbase](#rpc18)
+[]()|[]() |[brc_getTransactionReceipt](#rpc13)|[brc_getTransactionDetialByBlockHashAndIndex](#rpc24)|[brc_coinbase](#rpc18)
 []()|[]()|[brc_getTransactionByHash](#rpc31)|[brc_getTransactionDetialByBlockNumberAndIndex](#rpc25)|[brc_getBlockByHash](#rpc19)
 []()|[]()|[brc_getTransactionCount](#rpc32)|[brc_getTransactionDetialByHash](#rpc26)|[brc_getBlockByNumber](#rpc27)
 []()|[]()|[]()|[]()|[brc_getBlockTransactionCountByNumber](#rpc28)
@@ -648,19 +648,19 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 
 <h6 id="rpc13"> </h6>
 
-### brc_getTransactionReceidt : 获取交易凭证		[返回目录](#mulu)
+### brc_getTransactionReceipt : 获取交易凭证		[返回目录](#mulu)
 * 请求：
 ```
-{"jsonrpc":"2.0","method":"brc_getTransactionReceidt","params":["0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"],"id":1}
+{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"],"id":1}
 ```
 
 * 指令示例
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceidt","params":["0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"],"id":1}' http://10.0.0.41:18545
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"],"id":1}' http://10.0.0.41:18545
 ```
 * 参数说明
 ```
-method : 方法名，如：brc_getTransactionReceidt
+method : 方法名，如：brc_getTransactionReceipt
 params : 数组结构，参数列表，默认为1个元素
          数组下标0 : 交易hash
 ```
