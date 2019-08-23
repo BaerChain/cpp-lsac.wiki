@@ -54,9 +54,11 @@ func main() {
 	txCount := len(jsonTx)
 	for i := 0; i < txCount; i++ {
 		tx := jsonTx[i].(map[string]interface{})
-
-		// transaction of data
-		if tx["to"] == "0x00000000000000000000000000000000766f7465" {
+        
+        // "to" is empty to create a contract
+		if tx["to"] == nil {
+			fmt.Println("create contract")
+		} else if tx["to"] == "0x00000000000000000000000000000000766f7465" { // transaction of data
 			// Temporarily call the rpc interface to parse the input content.
 			// curl -d '{"jsonrpc":"2.0","method":"brc_getAnalysisData","params":["0xf864b1f00294e79fead329b69540142fabd881099c04424cc49f94042610e447c94ff0824b7aa89fab123930edc8050183010000b1f00294e79fead329b69540142fabd881099c04424cc49f94eee227766ba28fa6abc9ec8fea0c56188bbd54c50183010000"],"id":1}' http://10.0.5.40:8111
 			var getAnalysisData string = `{"jsonrpc":"2.0","method":"brc_getAnalysisData","params":["` +
@@ -80,25 +82,15 @@ func main() {
 					fmt.Println("The amount of the bulk transfer transaction is：", ownTx["transcation_numbers"].(string))
 				}
 			}
-		}
-
-		// "to" is empty to create a contract
-		if tx["to"] == nil {
-			fmt.Println("create contract")
-		}
-
-		// When "to" is a general account and input has content, it is called contract
-		if tx["to"] != "0x00000000000000000000000000000000766f7465" &&
-			tx["to"] != nil && tx["input"] != "" {
-			fmt.Println("call contract")
-		}
-
-		// When "to" is a general account, it is the original transfer transaction.
-		if tx["to"] != "0x00000000000000000000000000000000766f7465" &&
-			tx["to"] != nil && tx["input"] == "" {
-			fmt.Println("BRC out address is：", tx["from"].(string))
-			fmt.Println("BRC in address is：", tx["to"].(string))
-			fmt.Println("BRC num is：", tx["value"].(string))
+		} else {
+            // value=0，it is called contract
+    		if tx["value"] == "0x0" {
+    			fmt.Println("call contract")
+    		} else { // value!=0，it is the original transfer transaction
+    			fmt.Println("BRC out address is：", tx["from"].(string))
+    			fmt.Println("BRC in address is：", tx["to"].(string))
+    			fmt.Println("BRC num is：", tx["value"].(string))
+    		}
 		}
 	}
 
@@ -131,7 +123,10 @@ func main() {
 		fmt.Println("inspect json unmarshal is faild")
 	}
 	iptResultMap := iptJsonMap["result"].(map[string]interface{})
-	if iptResultMap["to"] == "0x00000000000000000000000000000000766f7465" {
+    // "to" is empty to create a contract
+	if iptResultMap["to"] == nil {
+		fmt.Println("create contract")
+	} else if iptResultMap["to"] == "0x00000000000000000000000000000000766f7465" {
 		// Temporarily call the rpc interface to parse the input content.
 		// curl -d '{"jsonrpc":"2.0","method":"brc_getAnalysisData","params":["0xf864b1f00294e79fead329b69540142fabd881099c04424cc49f94042610e447c94ff0824b7aa89fab123930edc8050183010000b1f00294e79fead329b69540142fabd881099c04424cc49f94eee227766ba28fa6abc9ec8fea0c56188bbd54c50183010000"],"id":1}' http://10.0.5.40:8111
 		var getAnalysisData string = `{"jsonrpc":"2.0","method":"brc_getAnalysisData","params":["` +
@@ -155,24 +150,15 @@ func main() {
 					fmt.Println("The amount of the bulk transfer transaction is：", ownTx["transcation_numbers"].(string))
 			}
 		}
-	}
-	// "to" is empty to create a contract
-	if tx["to"] == nil {
-		fmt.Println("create contract")
-	}
-
-	// When "to" is a general account and input has content, it is called contract
-	if tx["to"] != "0x00000000000000000000000000000000766f7465" &&
-		tx["to"] != nil && tx["input"] != "" {
-		fmt.Println("call contract")
-	}
-
-	// When "to" is a general account, it is the original transfer transaction.
-	if tx["to"] != "0x00000000000000000000000000000000766f7465" &&
-		tx["to"] != nil && tx["input"] == "" {
-		fmt.Println("BRC out address is：", tx["from"].(string))
-		fmt.Println("BRC in address is：", tx["to"].(string))
-		fmt.Println("BRC num is：", tx["value"].(string))
+	} else {
+        // value=0，it is called contract
+    	if iptResultMap["value"] == "0x0" {
+    		fmt.Println("call contract")
+    	} else { // value!=0，it is the original transfer transaction
+    		fmt.Println("BRC out address is：", iptResultMap["from"].(string))
+    		fmt.Println("BRC in address is：", iptResultMap["to"].(string))
+    		fmt.Println("BRC num is：", iptResultMap["value"].(string))
+    	}
 	}
 }
 
