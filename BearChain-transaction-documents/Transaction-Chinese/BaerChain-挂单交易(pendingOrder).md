@@ -54,7 +54,7 @@ data     : 类型为string,挂单详细数据
            > m_token_type : 类型为int,币种(1 : cookie)
            > m_buy_type   : 类型为int,价格类型(0 : 市价, 1 : 限价) 
                             注 : (1)当m_buy_type为1时，m_num和m_price不能为0
-                                 (2)m_type为2,m_buy_type为0，m_num为0，m_pirce不能为0
+                                 (2)m_type为2,m_buy_type 为0，m_num为0，m_pirce不能为0
 				 (3)m_type为1,m_buy_type为0，m_num不能为0，m_pirce为0
                                  (4)以市价挂单时(即m_buy_type为0时)，交易池中需要有能将其撮合成功的对应的单，否则，校检不能通过，导致不能挂单
            > m_num        : 类型为string,16进制,买、卖的数量(cookie) (数量为8位精度，即1颗Cookie为100000000;可传入最小值为10000,表示0.0001颗Cookie;此时规定m_num的值转换为10进制时必须以4个0结尾)
@@ -67,6 +67,9 @@ nonce    : 类型为string,16进制,nonce值,每次执行后+1
 gas      : 类型为string,16进制,为交易执行提供的 gas 整数
 gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整数
 ```
+
+* 备注: 以限价挂单买cookie时, BRC花费的总量 = 买cookie的数量 * 用BRC买的单价 >= 0xe8d4a51000(换为10进制,且8位精度,即10000个BRC)才能进行挂单, 即 BRC = m_num * m_price >= 0xe8d4a51000
+* 备注: 以限价挂单卖cookie时, cookie的花费的总量 = 卖cookie的数量 * 用BRC卖的单价 >= 0xe8d4a51000(换为10进制,且8位精度,即10000个BRC)才能进行挂单, 即 cookie = m_num * m_price >= 0xe8d4a51000
 
 <h6 id='mulu2'> </h6>   
    
@@ -90,7 +93,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 		"jsonrpc": "2.0",
 		"result": {
 			"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
-			"BRC": "0x2e90edd000",(转为10进制为200000000000,因为为8为精度,所以有2000个BRC)
+			"BRC": "0x9184e72a000",(转为10进制为10000000000000,因为为8为精度,所以有100000个BRC)
 			"FBRC": "0x0",
 			"FBalance": "0x0",
 			"balance": "0x0", (可以看见cookie为0)
@@ -134,8 +137,8 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 		"m_token_type":1,     (1表示cookie)
 		"m_buy_type":0,       (0表示市价)
   		"m_num":"0x0",        (此时默认为0)
-		"m_price":"0x5f5e100" (此时m_price表示用于买cookie的BRC总数,转为10进制为100000000,
-                                        因8位精度,可得当前用1个BRC市价去买cookie)
+		"m_price":"0x2540be400" (此时m_price表示用于买cookie的BRC总数,转为10进制为10000000000,
+                                        因8位精度,可得当前用100个BRC市价去买cookie)
 	     }
 	 ],
 	"chainId":"0x1",
@@ -151,11 +154,11 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
     "jsonrpc": "2.0",
     "result": {
 	"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
-	"BRC": "0x2e8af7ef00",  (转为10进制为199900000000,因为为8为精度,所以为1999个BRC,因为上面用了1个BRC去买cookie)
+	"BRC": "0x915fa66bc00",  (转为10进制为9990000000000,因为为8为精度,所以为99900个BRC,因为上面用了100个BRC去买cookie)
 	"FBRC": "0x0",
 	"FBalance": "0x0",
-	"balance": "0x5f29450", (表示cookie的数量,转为10进制为99783760,因为为8为精度,所以扣除gas费用后,
-                                 此时得到0.9978376个cookie,当然由于市价的不同,得到的cookie数量会不同,
+	"balance": "0x253bd0e0c", (表示cookie的数量,转为10进制为9994833420,因为为8为精度,所以扣除gas费用后,
+                                 此时得到99.9483342个cookie,当然由于市价的不同,得到的cookie数量会不同,
                                  具体以实际为准,本次用于测试,以帮助大家了解)
 	"ballot": "0x0",
  	"cookieinsummury": "0x0",
@@ -183,12 +186,12 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 		"m_type":2,           (2表示买)
 		"m_token_type":1,     (1表示cookie)
 		"m_buy_type":1,       (1表示限价)
-		"m_num":"0x5f5e100",  (转换为10进制得100000000,8位精度为1,即表示买1个cookie)
+		"m_num":"0xe8d4a51000",  (转换为10进制得1000000000000,8位精度为1,即表示买10000个cookie)
 		"m_price":"0x5f5e100" (转换为10进制得100000000,8位精度为1,此时表示买cookie的单价是1个BRC)
-                                    > (1)可知此时是限价用BRC去买cookie,买cookie的个数是1个,单价是1个BRC,那么数量乘以单价
-                                         即1 * 1 = 1,说明此时我想花费1个BRC去买1个cookie
-                                    > (2)如果我想买100个cookie单价仍然是1个BRC,那么数量乘以单价,
-                                         即100 * 1 = 100,说明此时我想花费100个BRC去买100个cookie
+                                    > (1)可知此时是限价用BRC去买cookie,买cookie的个数是10000个,单价是1个BRC,那么数量乘以单价
+                                         即10000 * 1 = 10000,说明此时我想花费10000个BRC去买10000个cookie
+                                    > (2)如果我想买1000000个cookie单价仍然是1个BRC,那么数量乘以单价,
+                                         即1000000 * 1 = 1000000,说明此时我想花费1000000个BRC去买1000000个cookie
                                     > (3)如果卖盘有对应的单,则会撮合交易成功,我得到我想要的cookie,别人得到需要的BRC,
                                          当然,具体以实际需求为主,本测试便于于帮助大家理解  
  	}
@@ -206,11 +209,11 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 	"jsonrpc": "2.0",
 	"result": {
 		"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
-		"BRC": "0x2e85020e00", (转换为10进制为199800000000,因8位精度,可知现在有1998个BRC)
+		"BRC": "0x82d25c1ac00", (转换为10进制为8990000000000,因8位精度,可知现在有89900个BRC)
 		"FBRC": "0x0",
 		"FBalance": "0x0",
-		"balance": "0xbe52490",(转换为10进制为199566480,因8位精度,可知现在有1.99566480个cookie,
-                                        表明刚才限价买了1个cookie)
+		"balance": "0xeb0a922a48",(转换为10进制为1009494665800,因8位精度,可知现在有10094.946658个cookie,
+                                        表明刚才限价买了10000个cookie)
 		"ballot": "0x0",
 		"cookieinsummury": "0x0",
 		"nonce": "0x2",
@@ -236,7 +239,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 		"m_type":1,           (1表示卖)
 		"m_token_type":1,     (1表示cookie)
 		"m_buy_type":1,       (1表示限价)
-		"m_num":"0x5f5e100",  (转换为10进制得100000000,8位精度为1,此时表示卖掉1个cookie)
+		"m_num":"0xe8d4a51000",  (转换为10进制得100000000,8位精度为1,此时表示卖掉10000个cookie)
 		"m_price":"0x5f5e100" (转换为10进制得100000000,8位精度为1,此时表示卖掉1个cookie的单价为1个BRC)
 	    }
 	],
@@ -253,12 +256,12 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 	"jsonrpc": "2.0",
 	"result": {
 		"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
-		"BRC": "0x2e85020e00", (转换为10进制为199800000000,因8位精度,可知现在有1998个BRC)
+		"BRC": "0x82d25c1ac00", (转换为10进制为8990000000000,因8位精度,可知现在有89900个BRC)
 		"FBRC": "0x0",
-		"FBalance": "0x5f5e100",(转换为10进制得100000000,8位精度为1,FBalance表示此时冻结了1个cookie,因为刚才测试
-                                         挂单限价去卖了1个cookie,但并没有被交易,还在卖盘上,所以这个cookie被冻结直到交易成功
+		"FBalance": "0xe8d4a51000",(转换为10进制得1000000000000,8位精度为1,FBalance表示此时冻结了10000个cookie,因为刚才测试
+                                         挂单限价去卖了10000个cookie,但并没有被交易,还在卖盘上,所以这个cookie被冻结直到交易成功
                                          或者自己撤单)
-		"balance": "0x5ecb620",(转换为10进制得99399200,8位精度为0.993992个cookie,因为刚才有1个cookie拿去卖了,由上述可知)
+		"balance": "0x235ea8b84",(转换为10进制得9494498180,8位精度为94.9449818个cookie,因为刚才有10000个cookie拿去卖了,由上述可知)
 		"ballot": "0x0",
  		"cookieinsummury": "0x0",
 		"nonce": "0x3",
@@ -284,7 +287,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 			"m_type":1,          (1表示卖)
 			"m_token_type":1,    (1表示cookie)
 			"m_buy_type":0,      (0表示市价)
-			"m_num":"0x5f5e100", (转换为10进制得100000000,8位精度为1,此时表示卖掉1个cookie)
+			"m_num":"0x3b9aca00", (转换为10进制得100000000,8位精度为1,此时表示卖掉1个cookie)
 			"m_price":"0"
 		}
 	],
