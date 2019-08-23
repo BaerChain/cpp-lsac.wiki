@@ -31,3 +31,7 @@
 **Q8**：How to check your own unmatched order？
 
 **A**：See the [wiki](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-coupling-system-RPC-interface "wiki") Baerchain Coupling system RPC interface for details.
+
+**Q9**:If only brc, how to initiate transfer
+
+**A**:Only BRC can't transfer directly. At this time, only after the market price order buys cookie, can transfer.
