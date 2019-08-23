@@ -17,6 +17,7 @@
 <h6 id='mulu1'> </h6>
 
 ### 1. 请求Json文件说明   [返回目录](#mulu)
+* pendingOrder.json文件说明
 ```json
 {
 	"from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
@@ -107,6 +108,18 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 <h6 id='mulu4'> </h6> 
 
 #### 2.2 市价买cookie  [返回目录](#mulu)
+   * 执行指令示例(4种方式指令相同)
+   ```
+   ../cmdWallet -j ./pendingOrder.json -s 10.0.0.41:36100
+   ```
+   * cmdWallet 执行文件获取
+   ```
+   cd cpp-lsac/build : 进入目录
+   cmake ..          : 执行指令
+   make              : 执行指令   
+   cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdWallet执行文件
+   ```
+
    * 地址d0e89b32875f5a1d68ecbfb3995263adc3439bea以市价买cookie
 ```
 {

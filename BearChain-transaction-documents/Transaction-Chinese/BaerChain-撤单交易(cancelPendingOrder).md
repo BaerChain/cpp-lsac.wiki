@@ -3,8 +3,16 @@
 ##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
 ##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%90%84%E7%B1%BB%E4%BA%A4%E6%98%93%E4%BA%A4%E6%98%93%E6%8C%87%E5%8D%97)
 
+<h6 id='mulu'> </h6>
 
-#### 请求json文件
+### [目录]()
+#### [1. 请求json文件](#mulu1)
+#### [2. 撤单过程说明](#mulu2)
+
+<h6 id='mulu1'> </h6>
+
+#### 1. 请求json文件   [返回目录](#mulu)
+* cancenlOrder.json文件说明
 ```json
 
 {
@@ -41,3 +49,55 @@ gas      : 类型string,16进制,为交易执行提供的 gas 整数
 gasPrice : 类型string,16进制,用于每一个支付 gas 的 gasPrice 整数
 ```
 > 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
+
+
+<h6 id='mulu2'> </h6>
+
+#### 2. 撤单过程说明   [返回目录](#mulu)
+* 确认需要撤单的hash,如:0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238
+   * 执行指令示例
+   ```
+   ../cmdWallet -j ./cancenlOrder.json -s 10.0.0.41:36100
+   ```
+   * cmdWallet 执行文件获取
+   ```
+   cd cpp-lsac/build : 进入目录
+   cmake ..          : 执行指令
+   make              : 执行指令   
+   cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdWallet执行文件
+   ```
+   * 返回结果
+   ```
+   {
+	"id": 1,
+	"jsonrpc": "2.0",
+	"result": "0x0c3e46070929a63b566387be31614dca5449e6136f864c98b5b3e933217f61d2"
+   }
+   ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
