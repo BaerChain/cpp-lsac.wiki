@@ -82,7 +82,7 @@ func main() {
 			}
 		}
 
-		// to为空表?创建合约
+		// to为空表示创建合约
 		if tx["to"] == nil {
 			fmt.Println("创建合约")
 		}
