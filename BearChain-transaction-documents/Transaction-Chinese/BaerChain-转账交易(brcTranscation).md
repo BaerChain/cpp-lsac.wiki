@@ -19,25 +19,31 @@
 #### 1. 转账方式1   
    * 请求Json文件(transfer1_data.json)
 ```json
-
+{
+	"source":[
 	{
-		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+		"from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
 		"to":"0x00000000000000000000000000000000766f7465",
 		"value":"0x0",
 		"data":[
-		    {
+			{
 			"type":2,
-			"m_from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+			"m_from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
 			"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
 			"m_transcation_type":1,
 			"m_transcation_numbers":"0x5f5e100"
-		    }
+			}
 		],
 		"chainId":"0x1",
 		"nonce":"0x0",
 		"gas":"0x13880",
 		"gasPrice":"0x5"
-	   }
+	}
+	],
+	"keys":[
+		"8kZJMg3BfpkD6yzWh84N2ACPZaqWSZof1G23YQ7PD3u6"
+	]
+}
 
 ```
 
@@ -47,16 +53,23 @@
    * 请求Json文件(transfer2_data.json)
 ```json
 
+{
+	"source":[
 	{
-		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
-		"to":"042610e447c94ff0824b7aa89fab123930edc805",
-		"value":"0x5f5e100",
-		"data":[],
-		"chainId":"0x1",
-		"nonce":"0x1",
-		"gas":"0x13880",
-		"gasPrice":"0x5"
+	"from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
+	"to":"042610e447c94ff0824b7aa89fab123930edc805",
+	"value":"0x5f5e100",
+	"data":[],
+	"chainId":"0x1",
+	"nonce":"0x1",
+	"gas":"0x13880",
+	"gasPrice":"0x5"
 	}
+	],
+	"keys":[
+		"8kZJMg3BfpkD6yzWh84N2ACPZaqWSZof1G23YQ7PD3u6"
+	]
+}
 
 
 ```
@@ -66,31 +79,38 @@
 #### 3. 转账方式3   [返回目录](#mulu)
    * 请求Json文件(transfer3_data.json),批量转账,本次为包含2个转账数据,data中最多不能超过50个转账数据
 ```
+{
+	"source":[
 	{
-		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+		"from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
 		"to":"0x00000000000000000000000000000000766f7465",
 		"value":"0x0",
 		"data":[
-		    {
+			{
 			"type":2,
 			"m_from":"cccc7a30bf688c060524dfd759fe2627ed3387bc",
 			"m_to":"042610e447c94ff0824b7aa89fab123930edc805",
 			"m_transcation_type":1,
 			"m_transcation_numbers":"0x5f5e100"
-		    },
-		    {
+			},
+			{
 			"type":2,
 			"m_from":"cccc7a30bf688c060524dfd759fe2627ed3387bc",
 			"m_to":"eee227766ba28fa6abc9ec8fea0c56188bbd54c5",
 			"m_transcation_type":1,
 			"m_transcation_numbers":"0x5f5e100"
-		    }
+			}
 		],
 		"chainId":"0x1",
 		"nonce":"0x2",
 		"gas":"0x138080",
 		"gasPrice":"0x5"
 	}
+	],
+	"keys":[
+		"8kZJMg3BfpkD6yzWh84N2ACPZaqWSZof1G23YQ7PD3u6"
+	]
+}
 ```
 
 ```
@@ -128,7 +148,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 #### 4. 转账过程示例  [返回目录](#mulu)
 * 4.1 转账前查询
 ```
-curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["e523e7c59a0725afd08bc9751c89eed6f8e16dec","-1"]}' 10.0.0.41:36100
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["c6f73c3b14456434c7db388bcb4fd47377c0d738","-1"]}' 10.0.0.41:36100
 ```
 ```
 curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447c94ff0824b7aa89fab123930edc805","-1"]}' 10.0.0.41:36100
@@ -140,7 +160,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
     "jsonrpc":"2.0",
     "result":
     {
-        "Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
+        "Address":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
         "BRC":"0x1f711def073e900000",
         "FBRC":"0x0",
         "FBalance":"0x0",
@@ -172,7 +192,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
     }
 }
 ```
-> 地址：0xe523e7c59a0725afd08bc9751c89eed6f8e16dec的BRC数量为"BRC":"0x1f711def073e900000"
+> 地址：0xc6f73c3b14456434c7db388bcb4fd47377c0d738的BRC数量为"BRC":"0x1f711def073e900000"
 
 > 地址：0x042610e447c94ff0824b7aa89fab123930edc805的BRC数量为"BRC":"0x1f711def073e900000"
 
@@ -206,7 +226,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
     "jsonrpc":"2.0",
     "result":
     {
-        "Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
+        "Address":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
         "BRC":"0x1f711def073e8fffff",
         "FBRC":"0x0",
         "FBalance":"0x0",
@@ -239,7 +259,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
 }
 ```
 
-> 地址：0xe523e7c59a0725afd08bc9751c89eed6f8e16dec的BRC数量为"BRC":"0x1f711def073e8fffff",减少1最小单位BRC,
+> 地址：0xc6f73c3b14456434c7db388bcb4fd47377c0d738的BRC数量为"BRC":"0x1f711def073e8fffff",减少1最小单位BRC,
 
 > 地址：0x042610e447c94ff0824b7aa89fab123930edc805的BRC数量为"BRC":"0x1f711def073e900001",增加1最小单位BRC,
 

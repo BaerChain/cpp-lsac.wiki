@@ -24,14 +24,16 @@
 
 #### 1. 请求Json文件说明(vote_data.json)
 ```json
+{
+	"source":[
 	{
-		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+		"from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
 		"to":"0x00000000000000000000000000000000766f7465",
 		"value":"0x0",
 		"data":[
 		{
 			"type":1,
-			"m_from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
+			"m_from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
 			"m_to":"0x4eb60bfab454b5aaece4e8759e62ed36266fde39",
 			"m_vote_type":5,
 			"m_vote_numbers":"0xa"
@@ -41,7 +43,12 @@
 		"nonce":"0x0",
 		"gas":"0x13880",
 		"gasPrice":"0x5"
-	}
+		}
+		],
+	"keys":[
+		"8kZJMg3BfpkD6yzWh84N2ACPZaqWSZof1G23YQ7PD3u6"
+	]
+}
 ```
 * [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 * params参数说明

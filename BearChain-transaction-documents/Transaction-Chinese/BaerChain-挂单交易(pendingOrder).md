@@ -19,26 +19,31 @@
 ### 1. 请求Json文件说明   [返回目录](#mulu)
 * pendingOrder.json文件说明
 ```json
-{
-	"from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
-	"to":"0x00000000000000000000000000000000766f7465",
-	"value":"0x0",
-	"data":[
-	    {
-		"type":3,
-		"m_from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
-		"m_type":2,
-		"m_token_type":1,
-		"m_buy_type":0,
-  		"m_num":"0x0",
-		"m_price":"0x5f5e100"
-	     }
-	  ],
-	"chainId":"0x1",
-	"nonce":"0x0",
-	"gas":"0x9c40",
-	"gasPrice":"0x5"
-}
+	"source":[
+	{
+		"from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
+		"to":"0x00000000000000000000000000000000766f7465",
+		"value":"0",
+		"data":[
+			{
+				"type":3,
+				"m_from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
+				"m_type":2,
+				"m_token_type":1,
+				"m_buy_type":0,
+				"m_num":"0x0",
+				"m_price":"0xf4240"
+			}
+		],
+		"chainId":"0x5",
+		"nonce":"0x2",
+		"gas":"0x9c40",
+		"gasPrice":"0x5"
+	}
+	],
+	"keys":[
+		"8kZJMg3BfpkD6yzWh84N2ACPZaqWSZof1G23YQ7PD3u6"
+	]
 ```
 * [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 * params参数说明
@@ -80,11 +85,11 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 #### 2.1 确认余额    [返回目录](#mulu)
 
 * 说明: 查询地址余额,确认余额是否能够进行挂单交易
-    * 地址d0e89b32875f5a1d68ecbfb3995263adc3439bea以市价买cookie
+    * 地址c6f73c3b14456434c7db388bcb4fd47377c0d738以市价买cookie
 	
 * 指令
 	```
-	curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b32875f5a1d68ecbfb3995263adc3439bea","latest"]}'  10.0.5.40:8111
+	curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["c6f73c3b14456434c7db388bcb4fd47377c0d738","latest"]}'  10.0.5.40:8111
 	```
 * 返回结果
 	```
@@ -92,7 +97,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 		"id": 9,
 		"jsonrpc": "2.0",
 		"result": {
-			"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
+			"Address": "c6f73c3b14456434c7db388bcb4fd47377c0d738",
 			"BRC": "0x9184e72a000",(转为10进制为10000000000000,因为为8为精度,所以有100000个BRC)
 			"FBRC": "0x0",
 			"FBalance": "0x0",
@@ -123,16 +128,16 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
    cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdWallet执行文件
    ```
 
-   * 地址d0e89b32875f5a1d68ecbfb3995263adc3439bea以市价买cookie
+   * 地址c6f73c3b14456434c7db388bcb4fd47377c0d738以市价买cookie
 ```
 {
-	"from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
+	"from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
 	"to":"0x00000000000000000000000000000000766f7465",
 	"value":"0",
 	"data":[
 	    {
 		"type":3,
-		"m_from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
+		"m_from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
 		"m_type":2,           (2表示买)
 		"m_token_type":1,     (1表示cookie)
 		"m_buy_type":0,       (0表示市价)
@@ -153,7 +158,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
     "id": 9,
     "jsonrpc": "2.0",
     "result": {
-	"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
+	"Address": "c6f73c3b14456434c7db388bcb4fd47377c0d738",
 	"BRC": "0x915fa66bc00",  (转为10进制为9990000000000,因为为8为精度,所以为99900个BRC,因为上面用了100个BRC去买cookie)
 	"FBRC": "0x0",
 	"FBalance": "0x0",
@@ -173,16 +178,16 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 <h6 id='mulu5'> </h6> 
 
 #### 2.3 限价买cookie  [返回目录](#mulu)
-   * 地址d0e89b32875f5a1d68ecbfb3995263adc3439bea以限价买cookie
+   * 地址c6f73c3b14456434c7db388bcb4fd47377c0d738以限价买cookie
 ```
 {
-    "from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
+    "from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
     "to":"0x00000000000000000000000000000000766f7465",
     "value":"0x0",
     "data":[
 	{
 		"type":3,
-		"m_from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
+		"m_from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
 		"m_type":2,           (2表示买)
 		"m_token_type":1,     (1表示cookie)
 		"m_buy_type":1,       (1表示限价)
@@ -208,7 +213,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 	"id": 9,
 	"jsonrpc": "2.0",
 	"result": {
-		"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
+		"Address": "c6f73c3b14456434c7db388bcb4fd47377c0d738",
 		"BRC": "0x82d25c1ac00", (转换为10进制为8990000000000,因8位精度,可知现在有89900个BRC)
 		"FBRC": "0x0",
 		"FBalance": "0x0",
@@ -226,16 +231,16 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 <h6 id='mulu6'> </h6> 
 
 #### 2.4 限价卖cookie    [返回目录](#mulu)
-   * 地址d0e89b32875f5a1d68ecbfb3995263adc3439bea以限价卖cookie
+   * 地址c6f73c3b14456434c7db388bcb4fd47377c0d738以限价卖cookie
 ```
 {
-	"from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
+	"from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
 	"to":"0x00000000000000000000000000000000766f7465",
 	"value":"0x0",
 	"data":[
 	    {
 		"type":3,
-		"m_from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
+		"m_from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
 		"m_type":1,           (1表示卖)
 		"m_token_type":1,     (1表示cookie)
 		"m_buy_type":1,       (1表示限价)
@@ -255,7 +260,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 	"id": 9,
 	"jsonrpc": "2.0",
 	"result": {
-		"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
+		"Address": "c6f73c3b14456434c7db388bcb4fd47377c0d738",
 		"BRC": "0x82d25c1ac00", (转换为10进制为8990000000000,因8位精度,可知现在有89900个BRC)
 		"FBRC": "0x0",
 		"FBalance": "0xe8d4a51000",(转换为10进制得1000000000000,8位精度为1,FBalance表示此时冻结了10000个cookie,因为刚才测试
