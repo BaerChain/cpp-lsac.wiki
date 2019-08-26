@@ -325,6 +325,7 @@ token_amount     : 未成交的数量 (8位精度，如：未成交数量为0.8�
 <h6 id='rpc7'> </h6>
 
 ### brc_getSuccessPendingOrder : 获取已经成功的撮合交易		[返回目录](#mulu)
+* 备注: 本接口暂未开放, 以下示例仅供参考
 *	请求：
 ```
 {"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "latest"],"id":1}
@@ -392,6 +393,7 @@ price            : 单价（8位精度）
 <h6 id='rpc8'> </h6>
 
 ### brc_getSuccessPendingOrderForAddr : 获取指定地址已经撮合成功的交易		[返回目录](#mulu)
+* 本接口暂未开放,以下示例仅供参考
 *	请求
 ```
 {"jsonrpc":"2.0","method":"brc_getSuccessPendingOrderForAddr","params":["0xffe917db507e44e0a050227708f6af7ecf21790c", "1562312503000", "1562312603000", "30", "latest"],"id":1}
