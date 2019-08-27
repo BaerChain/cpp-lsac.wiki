@@ -1,0 +1,66 @@
+## 离线钱包的使用指南
+
+##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
+##### [返回上级目录]
+
+<h6 id='mulu'> </h6>
+
+### [目录]()
+#### [1. 生成地址和私钥方法](#mulu1)
+#### [2. 离线钱包的使用](#mulu2)
+
+
+<h6 id='mulu1'> </h6>
+
+#### 1. 生成地址私钥流程   [返回目录](#mulu)
+* 编译目录下执行 获取cmdWallet 执行文件
+```
+cd cpp-lsac/build : 进入目录
+cmake ..          : 执行指令
+make              : 执行指令   
+cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdWallet执行文件
+
+```
+* 运行
+```
+ ./wallet/cmdWallet/cmdWallet -g 1
+```
+* 程序会随机生成私钥和地址
+```
+private-key: wDnHJb3kRV7YnUojQ6sjYnfbe93vK1YVCHHPV71GAcA
+address    : a49c22485d140e7c725a9d40ce801d19dbb88784
+public-key : cd4846e7f5ab2d29e85e033f89cb7000a49bd223ca9fd5df5ef7c162740a7cb1336006807d5e2b8d1c6760922e7399e8ffd3261a16f4c33dd81a41a31822600f
+```
+* 备注: API 调用 KeyPair::create()接口,然后通过调用 std::random_device 获取随机数,生成公私钥对,前只允许Linux使用; 在特定平台特定版本下,std::random_device 获取的随机数熵值不足,私钥有被预测的危险.
+
+* 以上流程生成地址与私钥方法仅供参考，可以自己另行生成，请务必保证私钥不外泄
+
+* [另行生成私钥方法](https://baike.baidu.com/item/%E6%A4%AD%E5%9C%86%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95/10305582?fr=aladdin)
+
+
+<h6 id='mulu2'> </h6>
+
+#### 2. 离线钱包的使用
+
+* 投票交易请参照: [BaerChain-投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93(vote))
+* 转账交易请参照: [BaerChain-转账交易(brcTranscation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation))
+* 挂单交易请参照: [BaerChain-挂单交易(pendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93(pendingOrder))
+* 撤单交易请参照: [BaerChain-撤单交易(cancelPendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%92%A4%E5%8D%95%E4%BA%A4%E6%98%93(cancelPendingOrder))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
