@@ -4,19 +4,22 @@
 
 ##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
 
-投票|撮合|账户交易|交易数据查询解析|区块信息      
-|:--|:--|:--|:--|:--
-[brc_getBallot](#rpc1)|[brc_getPendingOrderPool](#rpc5)|[brc_getQueryBlockReward](#rpc9)|[brc_getAnalysisData](#rpc20)|[brc_blockNumber](#rpc14)
-[brc_getElector](#rpc2)|[brc_getPendingOrderPoolForAddr](#rpc6)|[brc_getQueryExchangeReward](#rpc10)|[brc_inspectTransaction](#rpc21)|[brc_chainId](#rpc15)
-[brc_getObtainVote](#rpc3)|[brc_getSuccessPendingOrder](#rpc7)|[brc_getBalance](#rpc11)|[brc_getBlockDetialByHash](#rpc22)|[brc_protocolVersion](#rpc16)
-[brc_getVoted](#rpc4)|[brc_getSuccessPendingOrderForAddr](#rpc8)|[brc_sendRawTransaction](#rpc12)|[brc_getBlockDetialByNumber](#rpc23)|[brc_gasPrice](#rpc17)
-[]()|[]() |[brc_getTransactionReceipt](#rpc13)|[brc_getTransactionDetialByBlockHashAndIndex](#rpc24)|[brc_coinbase](#rpc18)
-[]()|[]()|[brc_getTransactionByHash](#rpc31)|[brc_getTransactionDetialByBlockNumberAndIndex](#rpc25)|[brc_getBlockByHash](#rpc19)
-[]()|[]()|[brc_getTransactionCount](#rpc32)|[brc_getTransactionDetialByHash](#rpc26)|[brc_getBlockByNumber](#rpc27)
-[]()|[]()|[]()|[]()|[brc_getBlockTransactionCountByNumber](#rpc28)
-[]()|[]()|[]()|[]()|[brc_getTransactionByBlockHashAndIndex](#rpc29)
-[]()|[]()|[]()|[]()|[brc_getTransactionByBlockNumberAndIndex](#rpc30)
-[]()|[]()|[]()|[]()|[brc_getUncleCountByBlockHash](#rpc33)
+
+投票|撮合|区块信息      
+|:--|:--|:--
+[brc_getBallot](#rpc1)|[brc_getPendingOrderPool](#rpc5)|[brc_blockNumber](#rpc14)
+[brc_getElector](#rpc2)|[brc_getPendingOrderPoolForAddr](#rpc6)|[brc_chainId](#rpc15)
+[brc_getObtainVote](#rpc3)|[brc_getSuccessPendingOrder](#rpc7)|[brc_protocolVersion](#rpc16)
+[brc_getVoted](#rpc4)|[brc_getSuccessPendingOrderForAddr](#rpc8)|[brc_gasPrice](#rpc17)
+账户交易|交易数据查询解析|区块信息 
+[brc_getQueryBlockReward](#rpc9)|[brc_getAnalysisData](#rpc20)|[brc_coinbase](#rpc18)
+[brc_getQueryExchangeReward](#rpc10)|[brc_inspectTransaction](#rpc21)|[brc_getBlockByHash](#rpc19)
+[brc_getBalance](#rpc11)|[brc_getBlockDetialByHash](#rpc22)|[brc_getBlockByNumber](#rpc27)
+[brc_sendRawTransaction](#rpc12)|[brc_getBlockDetialByNumber](#rpc23)|[brc_getBlockTransactionCountByNumber](#rpc28)
+[brc_getTransactionReceipt](#rpc13)|[brc_getTransactionDetialByBlockHashAndIndex](#rpc24)|[brc_getTransactionByBlockHashAndIndex](#rpc29)
+[brc_getTransactionByHash](#rpc31)|[brc_getTransactionDetialByBlockNumberAndIndex](#rpc25)|[brc_getTransactionByBlockNumberAndIndex](#rpc30)
+[brc_getTransactionCount](#rpc32)|[brc_getTransactionDetialByHash](#rpc26)|[brc_getUncleCountByBlockHash](#rpc33)
+
 
 
 <h6 id='rpc1'> </h6>
@@ -617,7 +620,6 @@ vote        		: 投票情况
 ```
 {"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0xf864028504a817c80082520894ffff19f5ada6a28821ce0ed74c605c8c086ceb3501801ba0ccb5aed4e0a76528634f5599142e413e1b4351883daa9f4002c1e059ae93462aa037f3bf1e22de40b8840bb29154e9255370e99f5fc7dbc6948b54612ccfff6060"]}
 ```
-> 注：在所有交易前必须先解锁转出账户
 
 * 指令示例
 ```

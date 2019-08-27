@@ -31,6 +31,7 @@
 	* 在cpp-lsac/build目录下执行如下指令: cmake .. && make 进行编译,如果已经执行过cmake .. 指令,则只需执行: make 指令
 
     * 在目录cpp-lsac/build/wallet/http_wallet下，找到找到: httpWallet 可执行程序，开始操作
+	* 备注: API 调用 KeyPair::create()接口,然后通过调用 std::random_device 获取随机数,生成公私钥对,前只允许Linux使用; 在特定平台特定版本下,std::random_device 获取的随机数熵值不足,私钥有被预测的危险.
 * 查看帮助:
 ```
 ./httpWallet -h
