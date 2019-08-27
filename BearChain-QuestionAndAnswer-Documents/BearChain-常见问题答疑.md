@@ -8,12 +8,12 @@
 
 **A**：按照交易类型收取
 * 如: 
-   * 普通转账(brcTransaction)交易的gas的消耗为: 21000 + data字节数的gas消耗;
-   * 投票(vote)交易的gas消耗为: 26000 + data字节数的gas消耗;
-   * 挂单(pendingOrder)交易的gas消耗为: 31000 + data字节数的gas消耗;
-   * 撤单(cancelOrder)交易的gas消耗为: 23000 + data字节数的gas消耗;
-   * 部署合约(deContract)的gas消耗为: 53000 + data字节数的gas消耗;
-   * 执行合约(exContract)的gas消耗为: 21000 +  data字节数的gas消耗;
+   * 普通转账(brcTransaction)交易的gas的消耗为 : 21000 + data字节数的gas消耗
+   * 投票(vote)交易的gas消耗为                : 26000 + data字节数的gas消耗
+   * 挂单(pendingOrder)交易的gas消耗为        : 31000 + data字节数的gas消耗
+   * 撤单(cancelOrder)交易的gas消耗为         : 23000 + data字节数的gas消耗
+   * 部署合约(deContract)的gas消耗为          : 53000 + data字节数的gas消耗
+   * 执行合约(exContract)的gas消耗为          : 21000 + data字节数的gas消耗
    
 **Q3**：现阶段的BRCSDK有哪些版本
 
