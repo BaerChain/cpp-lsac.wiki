@@ -1122,8 +1122,8 @@ params : 参数,即需要解析的交易数据
 ```
 data 		: 序列化数据
 from 		: 交易发起地址
-gas  		: gas数量
-gasPrice 	: 单价
+gas  		: 此交易预期给定的燃料值
+gasPrice 	: 此交易实际燃料单价
 hash 		: 交易hash
 nonce 		: 交易发起人的交易数量,每次发起一笔交易nonce+1
 r 		: 交易签名
@@ -1420,12 +1420,12 @@ params : 数组结构，参数列表
 
 * 参数说明
 ```
-baseGas		 : 基础gas
+baseGas		 : 此交易实际消耗的燃料值
 blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
-gas		 : gas数量
-gasPrice	 : 单价
+gas		 : 此交易预期给定的燃料值
+gasPrice	 : 此交易实际燃料单价
 hash             : 交易哈希
 input		 : 交易或合约的序列化数据
 nonce            : 交易记录数
@@ -1490,12 +1490,12 @@ params : 数组结构，参数列表
 
 * 参数说明
 ```
-baseGas		 : 基础gas
+baseGas		 : 此交易实际消耗的燃料值
 blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
-gas		 : gas数量
-gasPrice	 : 单价
+gas		 : 此交易预期给定的燃料值
+gasPrice	 : 此交易实际燃料单价
 hash             : 交易哈希
 input		 : 交易或合约的序列化数据
 nonce            : 交易记录数
@@ -1560,12 +1560,12 @@ params : 数组结构，参数列表
 
 * 参数说明
 ```
-baseGas		 : gas基础数量
+baseGas		 : 此交易实际消耗的燃料值
 blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
-gas		 : gas数量
-gasPrice	 : 单价
+gas		 : 此交易预期给定的燃料值
+gasPrice	 : 此交易实际燃料单价
 hash             : 交易哈希
 input		 : 交易的序列化数据
 nonce            : 交易记录数
@@ -1768,12 +1768,12 @@ params : 数组结构，参数列表
 
 * 参数说明
 ```
-baseGas		 : 基础gas
+baseGas		 : 此交易实际消耗的燃料值
 blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
-gas		 : gas数量
-gasPrice	 : 单价
+gas		 : 此交易预期给定的燃料值
+gasPrice	 : 此交易实际燃料单价
 hash             : 交易哈希
 input		 : 交易或合约的序列化数据
 nonce            : 交易记录数
@@ -1830,12 +1830,12 @@ params : 数组结构，参数列表
 
 * 参数说明
 ```
-baseGas		 : 基础gas
+baseGas		 : 此交易实际消耗的燃料值
 blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
-gas		 : gas数量
-gasPrice	 : 单价
+gas		 : 此交易预期给定的燃料值
+gasPrice	 : 此交易实际燃料单价
 hash             : 交易哈希
 input		 : 交易或合约的序列化数据
 nonce            : 交易记录数
@@ -1892,12 +1892,12 @@ params : 数组结构，参数列表
 
 * 参数说明
 ```
-baseGas		 : gas基础数量
+baseGas		 : 此交易实际消耗的燃料值
 blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
-gas		 : gas数量
-gasPrice	 : 单价
+gas		 : 此交易预期给定的燃料值
+gasPrice	 : 此交易实际燃料单价
 hash             : 交易哈希
 input		 : 交易的序列化数据
 nonce            : 交易记录数
