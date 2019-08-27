@@ -1,7 +1,7 @@
 ## 离线钱包的使用指南
 
 ##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
-##### [返回上级目录]
+##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E9%92%B1%E5%8C%85%E7%9A%84%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
 
 <h6 id='mulu'> </h6>
 
@@ -40,7 +40,7 @@ public-key : cd4846e7f5ab2d29e85e033f89cb7000a49bd223ca9fd5df5ef7c162740a7cb1336
 
 <h6 id='mulu2'> </h6>
 
-#### 2. 离线钱包的使用
+#### 2. 离线钱包的使用   [返回目录](#mulu)
 
 * 投票交易请参照: [BaerChain-投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93(vote))
 * 转账交易请参照: [BaerChain-转账交易(brcTranscation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation))
