@@ -57,6 +57,7 @@ chainId  : 类型string,链ID,16进制 必须和链创世chainId相同
 nonce    : 类型string,16进制,nonce值,每次执行后+1
 gas      : 类型string,16进制,为交易执行提供的 gas 整数
 gasPrice : 类型string,16进制,用于每一个支付 gas 的 gasPrice 整数
+keys     : 私钥
 ```
 > 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
 
