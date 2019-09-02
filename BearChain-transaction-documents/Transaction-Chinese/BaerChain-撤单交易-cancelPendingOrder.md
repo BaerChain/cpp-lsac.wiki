@@ -23,7 +23,7 @@
 		"data":[
 			{
 				"type":4,
-				"cancelType":3
+				"cancelType":3,
 		        "m_hash":"0xcc250214abf2dde79907983b860d0dfaa5e54b1a60ce640529eb34471243e2ea"
 			}
 		],
