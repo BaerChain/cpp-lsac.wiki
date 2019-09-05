@@ -227,6 +227,8 @@ peer_host   : 链接的节点
 <h6 id='mulu6'> </h6>
 
 #### 1.3 brcd执行文件说明    [返回目录](#mulu)
+* 获取测试网可用代码进行编译[测试网代码](https://github.com/BaerChain/cpp-lsac/tree/dev/testnet)
+
 * 请查看[BaerChain-编译指南](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E7%BC%96%E8%AF%91%E6%8C%87%E5%8D%97)得到我们需要的brcd执行文件
 
 
