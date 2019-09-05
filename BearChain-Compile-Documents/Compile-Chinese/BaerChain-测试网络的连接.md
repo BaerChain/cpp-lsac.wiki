@@ -230,7 +230,7 @@ peer_host   : 链接的节点
 * 获取测试网可用代码进行编译[测试网代码](https://github.com/BaerChain/cpp-lsac/tree/dev/testnet)
 
 * 请查看[BaerChain-编译指南](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E7%BC%96%E8%AF%91%E6%8C%87%E5%8D%97)得到我们需要的brcd执行文件
-
+   * 注意:在编译指南的: 5. 源码编译 处, 代码连接需要切换的分支(https://github.com/BaerChain/cpp-lsac/tree/dev/testnet)
 
 * 现在我们的执行文件brcd, 创世文件genesis.json, 配置文件config.json都准备就完成建议放在同一目录下),开始链接测试网络
 
