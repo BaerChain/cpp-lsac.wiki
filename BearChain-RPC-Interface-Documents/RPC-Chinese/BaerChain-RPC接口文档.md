@@ -1050,6 +1050,19 @@ params : 参数,即需要解析的序列化数据,必须为已经确认的几种
 }
 ```
 
+* 如果是撤单cancelOrder交易
+```
+{
+	"id": 1,
+	"jsonrpc": "2.0",
+	"result": [{
+        "cancelType": "0x3",				                                
+        "hash": "0x25beb155269a8bcf26e8ef13652f0d5aba21d8bb0ae5584656c54173406a4f17",
+        "type":"0x4"  
+	}]
+}
+```
+
 * 如果是vote交易
 ```
 {
