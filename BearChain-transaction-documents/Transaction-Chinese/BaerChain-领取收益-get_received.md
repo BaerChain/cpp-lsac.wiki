@@ -80,7 +80,7 @@ cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdW
    * 上述json文件字段m_receivingType的值为1,即 "m_receivingType":1
    * 执行指令
      ```
-     ./cmdWallet -j 1-changeMiner.json -s 39.104.206.147:8866
+     ./cmdWallet -j get_received.json -s 39.104.206.147:8866
      ```
    * 返回结果
      ```
