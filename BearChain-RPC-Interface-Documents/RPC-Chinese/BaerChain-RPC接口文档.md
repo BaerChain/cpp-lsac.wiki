@@ -33,7 +33,7 @@
 ```
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getBallot","params":["cccc7a30bf688c060524dfd759fe2627ed3387bc", "latest"],"id":1}' http://10.0.5.40:8111
+curl -d '{"jsonrpc":"2.0","method":"brc_getBallot","params":["cccc7a30bf688c060524dfd759fe2627ed3387bc", "latest"],"id":1}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -70,7 +70,7 @@ result : 当前地址拥有的可投票数
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["latest"]}' http://10.0.5.40:8111
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["latest"]}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -125,7 +125,7 @@ vote_num　: 候选人得票数
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getObtainVote","params":["0x6e8c3d142894db1e06a026497f6b506c49069908","latest"]}' http://10.0.6.122:33050
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getObtainVote","params":["0x6e8c3d142894db1e06a026497f6b506c49069908","latest"]}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -162,7 +162,7 @@ obtain_vote : 该地址总得票数
 ```
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -208,7 +208,7 @@ vote            : 投票数组，显示给哪些地址投票信息
 
 *	指令示例
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["sell", "FUEL", "10","latest"],"id":1}' http://10.0.0.41:18545
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPool","params":["sell", "FUEL", "10","latest"],"id":1}' http://127.0.0.1:8111
 ```
 
 
@@ -273,7 +273,7 @@ token_amount     : 未成交的数量（8位精度，如：未成交数量为1.8
 
 *	指令示例
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPoolForAddr","params":["0xe523e7c59a0725afd08bc9751c89eed6f8e16dec", "10", "latest"],"id":1}' http://10.0.0.41:18545
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPoolForAddr","params":["0xe523e7c59a0725afd08bc9751c89eed6f8e16dec", "10", "latest"],"id":1}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -336,7 +336,7 @@ token_amount     : 未成交的数量 (8位精度，如：未成交数量为0.8�
 
 *	指令示例
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "latest"],"id":1}' http://10.0.0.41:18545
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrder","params":["100", "latest"],"id":1}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -403,7 +403,7 @@ price            : 单价（8位精度）
 ```
 *	指令示例
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrderForAddr","params":["0x41ff923c81d7a47f262f9fca7359014cdc19c7f7", "1562312503000", "1562312603000", "30", "latest"],"id":1}' http://10.0.0.41:18545
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getSuccessPendingOrderForAddr","params":["0x41ff923c81d7a47f262f9fca7359014cdc19c7f7", "1562312503000", "1562312603000", "30", "latest"],"id":1}' http://127.0.0.1:8111
 ```
 *	参数说明
 ```
@@ -461,7 +461,7 @@ price            : 单价(8位精度)
 ```
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getQueryBlockReward","params":["042610e447c94ff0824b7aa89fab123930edc805", "lastest"],"id":1}' http://10.0.5.228:8081
+curl -d '{"jsonrpc":"2.0","method":"brc_getQueryBlockReward","params":["042610e447c94ff0824b7aa89fab123930edc805", "lastest"],"id":1}' http://127.0.0.1:8111
 
 ```
 
@@ -498,7 +498,7 @@ Cookies : 出块人得到的Cookies奖励数量,8位精度,16进制
 ```
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getQueryExchangeReward","params":["042610e447c94ff0824b7aa89fab123930edc805", "lastest"],"id":1}' http://10.0.5.228:8081
+curl -d '{"jsonrpc":"2.0","method":"brc_getQueryExchangeReward","params":["042610e447c94ff0824b7aa89fab123930edc805", "lastest"],"id":1}' http://127.0.0.1:8111
 
 ```
 
@@ -539,7 +539,7 @@ Cookies : 出块人得到的Cookies奖励数量,8位精度,16进制
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -623,7 +623,7 @@ vote        		: 投票情况
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0xf864028504a817c80082520894ffff19f5ada6a28821ce0ed74c605c8c086ceb3501801ba0ccb5aed4e0a76528634f5599142e413e1b4351883daa9f4002c1e059ae93462aa037f3bf1e22de40b8840bb29154e9255370e99f5fc7dbc6948b54612ccfff6060"]}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0xf864028504a817c80082520894ffff19f5ada6a28821ce0ed74c605c8c086ceb3501801ba0ccb5aed4e0a76528634f5599142e413e1b4351883daa9f4002c1e059ae93462aa037f3bf1e22de40b8840bb29154e9255370e99f5fc7dbc6948b54612ccfff6060"]}' http://127.0.0.1:8111
 ```
 * 指令参数说明
 ```
@@ -660,7 +660,7 @@ curl -d '{"jsonrpc":"2.0","id":12,"method":"brc_sendRawTransaction","params":["0
 
 * 指令示例
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"],"id":1}' http://10.0.0.41:18545
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x1b80fdfa871bdb16c4e3a2c28f066984ea073724bfc848cffa510749c5eea954"],"id":1}' http://127.0.0.1:8111
 ```
 * 参数说明
 ```
@@ -717,7 +717,7 @@ transactionIndex  : 交易在块内的索引序号
 ```
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_blockNumber","params":[],"id":17}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","method":"brc_blockNumber","params":[],"id":17}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -749,7 +749,7 @@ result : 当前区块高度
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","id":20,"method":"brc_chainId","params":[]}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","id":20,"method":"brc_chainId","params":[]}' http://127.0.0.1:8111
 ```
 * 参数说明
 ```
@@ -781,7 +781,7 @@ result : 表示的链ID，十六进制
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_protocolVersion","params":[],"id":17}' http://10.0.5.40:8111
+curl -d '{"jsonrpc":"2.0","method":"brc_protocolVersion","params":[],"id":17}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -814,7 +814,7 @@ result : 当前Baer链协议的版本
 ```
 * 指令示例
 ```
- curl -d '{"jsonrpc":"2.0","method":"brc_gasPrice","params":[],"id":17}' http://10.0.5.40:8111
+ curl -d '{"jsonrpc":"2.0","method":"brc_gasPrice","params":[],"id":17}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -850,7 +850,7 @@ result : 最小单位的当前gas价格
 ```
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_coinbase","params":[],"id":17}' http://10.0.5.40:8111
+curl -d '{"jsonrpc":"2.0","method":"brc_coinbase","params":[],"id":17}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -884,7 +884,7 @@ result :  20 bytes - 当前coinbase地址
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getBlockByHash","params":["0x1a7a749eb4d83db06d1797726ba8357afd5d07f962f9631d8623e11389b1052a",true],"id":17}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","method":"brc_getBlockByHash","params":["0x1a7a749eb4d83db06d1797726ba8357afd5d07f962f9631d8623e11389b1052a",true],"id":17}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -990,7 +990,7 @@ uncles           : 区块叔块
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getAnalysisData","params":["0xf864b1f00294cccc7a30bf688c060524dfd759fe2627ed3387bc94042610e447c94ff0824b7aa89fab123930edc8050183010000b1f00294cccc7a30bf688c060524dfd759fe2627ed3387bc94eee227766ba28fa6abc9ec8fea0c56188bbd54c50183010000"],"id":1}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","method":"brc_getAnalysisData","params":["0xf864b1f00294cccc7a30bf688c060524dfd759fe2627ed3387bc94042610e447c94ff0824b7aa89fab123930edc8050183010000b1f00294cccc7a30bf688c060524dfd759fe2627ed3387bc94eee227766ba28fa6abc9ec8fea0c56188bbd54c50183010000"],"id":1}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -1101,7 +1101,7 @@ params : 参数,即需要解析的序列化数据,必须为已经确认的几种
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_inspectTransaction","params":["0xf8968005831388009400000000000000000000000000000000766f746580b6f5b4f30294cccc7a30bf688c060524dfd759fe2627ed3387bc94695193772208fb21b8cae0096ddea871d74e82cb018609184e72a00026a025558263644754242d8488873590512926b53039c8f10676a5454cf38558c783a0772d6e9d8bc0084bf40d022adca0cde6adf4e3b6ee0c2d3667c59659ea187cea"],"id":17}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","method":"brc_inspectTransaction","params":["0xf8968005831388009400000000000000000000000000000000766f746580b6f5b4f30294cccc7a30bf688c060524dfd759fe2627ed3387bc94695193772208fb21b8cae0096ddea871d74e82cb018609184e72a00026a025558263644754242d8488873590512926b53039c8f10676a5454cf38558c783a0772d6e9d8bc0084bf40d022adca0cde6adf4e3b6ee0c2d3667c59659ea187cea"],"id":17}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -1158,7 +1158,7 @@ value 		: 数值
 
 * 指令示例
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getBlockDetialByHash","params":["0xe8fb3338a779656aec4dcc580210fc9d57a8e11a3ec7e50c94aab20d08ffe8e7", true],"id":1}' http://10.0.0.41:18545
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getBlockDetialByHash","params":["0xe8fb3338a779656aec4dcc580210fc9d57a8e11a3ec7e50c94aab20d08ffe8e7", true],"id":1}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -1315,7 +1315,7 @@ uncles           : 区块叔块
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getBlockDetialByNumber","params":["1", true],"id":1}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","method":"brc_getBlockDetialByNumber","params":["1", true],"id":1}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -1475,7 +1475,7 @@ uncles           : 区块叔块
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionDetialByBlockHashAndIndex","params":["0x33577d2f967249f67f06cfa6b1efcddc95d30d3d35f33805a1d55516f1fe41d1", "0x0"],"id":1}' http://10.0.5.40:8111
+curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionDetialByBlockHashAndIndex","params":["0x33577d2f967249f67f06cfa6b1efcddc95d30d3d35f33805a1d55516f1fe41d1", "0x0"],"id":1}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -1587,7 +1587,7 @@ value		 : 数值
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionDetialByBlockNumberAndIndex","params":["3", "0x0"],"id":1}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionDetialByBlockNumberAndIndex","params":["3", "0x0"],"id":1}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -1696,7 +1696,7 @@ value		 : 数值
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionDetialByHash","params":["0x4fd969d4e8347aadc6e7ae05ff105ad03c54712e77ac7dc4b55618e4a1ad9fd1"],"id":1}' http://0.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionDetialByHash","params":["0x4fd969d4e8347aadc6e7ae05ff105ad03c54712e77ac7dc4b55618e4a1ad9fd1"],"id":1}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -1810,7 +1810,7 @@ value		 : 数值
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["17", true],"id":1}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["17", true],"id":1}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -1919,7 +1919,7 @@ uncles           : 区块叔块
 ```
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getBlockTransactionCountByNumber","params":["latest"],"id":1}' http://10.0.5.40:8111
+curl -d '{"jsonrpc":"2.0","method":"brc_getBlockTransactionCountByNumber","params":["latest"],"id":1}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -1955,7 +1955,7 @@ result :  指定块内的交易数量
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByBlockHashAndIndex","params":["0x30fe211d23791fc810abcc9997a76f5657b77c3d75d490feb72b871443f553f7","0x0"],"id":17}' http://10.0.5.40:8111
+curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByBlockHashAndIndex","params":["0x30fe211d23791fc810abcc9997a76f5657b77c3d75d490feb72b871443f553f7","0x0"],"id":17}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -2019,7 +2019,7 @@ value		 : 数值
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["947","0x0"],"id":17}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByBlockNumberAndIndex","params":["947","0x0"],"id":17}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -2080,7 +2080,7 @@ value		 : 数值
 
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByHash","params":["0xab45b5f8b7fc89bcd01dc7b84e90f14286ceafe169245034e0cf456dffee3fe1"],"id":17}' http://10.0.0.41:18545
+curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionByHash","params":["0xab45b5f8b7fc89bcd01dc7b84e90f14286ceafe169245034e0cf456dffee3fe1"],"id":17}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -2143,7 +2143,7 @@ value		 : 数值
 ```
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionCount","params":["cccc7a30bf688c060524dfd759fe2627ed3387bc", "latest"],"id":1}' http://10.0.5.40:8111
+curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionCount","params":["cccc7a30bf688c060524dfd759fe2627ed3387bc", "latest"],"id":1}' http://127.0.0.1:8111
 ```
 
 * 参数说明
@@ -2179,7 +2179,7 @@ result : 指定地址发生的交易数量
 ```
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getUncleCountByBlockHash","params":["0xff532cc5b85e45505c8e85ea29ef58265725a2aebba786bf44424b47a93c24ba"],"id":1}' http://10.0.5.40:8111
+curl -d '{"jsonrpc":"2.0","method":"brc_getUncleCountByBlockHash","params":["0xff532cc5b85e45505c8e85ea29ef58265725a2aebba786bf44424b47a93c24ba"],"id":1}' http://127.0.0.1:8111
 ```
 
 * 参数说明
