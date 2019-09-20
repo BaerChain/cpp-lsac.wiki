@@ -155,7 +155,7 @@ obtain_vote : 该地址总得票数
 
 <h6 id='rpc4'> </h6>
 
-### brc_getVoted : 查询所有竞选人和对应票数		[返回目录](#mulu)
+### brc_getVoted : 查询指定账号被投票的票数		[返回目录](#mulu)
 * 请求
 ```
 {"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}
