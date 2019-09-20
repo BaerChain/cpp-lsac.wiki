@@ -122,7 +122,7 @@ keys     : 交易签名的私钥，即部署合约时为部署合约者私钥，
    * 进入build/wallet/cmdWallet (上述de_data.json及下述ex_data.json可放在此目录下,或者自己选择存放目录)
    * 输入指令示例(地址和端口请按照实际输入)
       ```
-      ./cmdWallet -j ./de_data.json -s 10.0.6.122:33050
+      ./cmdWallet -j ./de_data.json -s 127.0.0.1:8111
       ```
    * 返回结果
       ```
@@ -139,7 +139,7 @@ keys     : 交易签名的私钥，即部署合约时为部署合约者私钥，
    * 用上述中得到的交易hash查询result
    * 指令
       ```
-      curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xb634ab1697c3f9b8dbc37a56cfc11c4b8dd45452cd2a6b734bd6e5b9f448ad99"],"id":17}' http://10.0.6.122:33050
+      curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xb634ab1697c3f9b8dbc37a56cfc11c4b8dd45452cd2a6b734bd6e5b9f448ad99"],"id":17}' http://127.0.0.1:8111
       ```
    * 结果
    ```
@@ -174,7 +174,7 @@ keys     : 交易签名的私钥，即部署合约时为部署合约者私钥，
 
 * 发送执行合约指令
 ```
-./cmdWallet -j ./exec_data.json -s 10.0.6.122:33050
+./cmdWallet -j ./exec_data.json -s 127.0.0.1:8111
 ```
 * 结果
 ```
@@ -190,7 +190,7 @@ keys     : 交易签名的私钥，即部署合约时为部署合约者私钥，
 #### 3.2.1 查询函数执行结果  [返回目录](/h6)
 *  查询执行合约函数结果(发出事件函数查询指令)
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x64ac6113595819824bd2a1ac0c97da24d998b6c6338a30e877f7ab460b390790"],"id":17}' http://10.0.6.122:33050
+curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x64ac6113595819824bd2a1ac0c97da24d998b6c6338a30e877f7ab460b390790"],"id":17}' http://127.0.0.1:8111
 ```
 * 结果
 ```
@@ -230,7 +230,7 @@ curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x64ac
 #### 3.2.2 查询普通函数执行结果   [返回目录](#mulu)
 * 查询执行合约函数结果(普通函数查询指令)
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_call","params":[{"from":"c6f73c3b14456434c7db388bcb4fd47377c0d738","to":"0xe28c6fea67e1e378509704b9842f809e8f2b3af6","data":"0xc15bae84"}, "latest"],"id":1}' http://10.0.5.40:8111
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_call","params":[{"from":"c6f73c3b14456434c7db388bcb4fd47377c0d738","to":"0xe28c6fea67e1e378509704b9842f809e8f2b3af6","data":"0xc15bae84"}, "latest"],"id":1}' http://127.0.0.1:8111
 ```
 * 结果
 ```
