@@ -457,11 +457,11 @@ price            : 单价(8位精度)
          
 * 请求
 ```
-{"jsonrpc":"2.0","method":"brc_getQueryBlockReward","params":["042610e447c94ff0824b7aa89fab123930edc805", "lastest"],"id":1}
+{"jsonrpc":"2.0","method":"brc_getQueryBlockReward","params":["042610e447c94ff0824b7aa89fab123930edc805", "latest"],"id":1}
 ```
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getQueryBlockReward","params":["042610e447c94ff0824b7aa89fab123930edc805", "lastest"],"id":1}' http://127.0.0.1:8111
+curl -d '{"jsonrpc":"2.0","method":"brc_getQueryBlockReward","params":["042610e447c94ff0824b7aa89fab123930edc805", "latest"],"id":1}' http://127.0.0.1:8111
 
 ```
 
@@ -494,11 +494,11 @@ Cookies : 出块人得到的Cookies奖励数量,8位精度,16进制
 ### brc_getQueryExchangeReward : 查询出块人得到的撮合交易奖励		[返回目录](#mulu)
 * 请求
 ```
-{"jsonrpc":"2.0","method":"brc_getQueryExchangeReward","params":["042610e447c94ff0824b7aa89fab123930edc805", "lastest"],"id":1}
+{"jsonrpc":"2.0","method":"brc_getQueryExchangeReward","params":["042610e447c94ff0824b7aa89fab123930edc805", "latest"],"id":1}
 ```
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getQueryExchangeReward","params":["042610e447c94ff0824b7aa89fab123930edc805", "lastest"],"id":1}' http://127.0.0.1:8111
+curl -d '{"jsonrpc":"2.0","method":"brc_getQueryExchangeReward","params":["042610e447c94ff0824b7aa89fab123930edc805", "latest"],"id":1}' http://127.0.0.1:8111
 
 ```
 
