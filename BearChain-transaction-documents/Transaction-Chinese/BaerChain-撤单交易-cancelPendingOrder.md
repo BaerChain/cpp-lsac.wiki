@@ -63,7 +63,7 @@ gasPrice : 类型string,16进制,用于每一个支付 gas 的 gasPrice 整数
 * 确认需要撤单的hash,如:0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238
    * 执行指令示例
    ```
-   ../cmdWallet -j ./cancenlOrder.json -s 10.0.0.41:36100
+   ../cmdWallet -j ./cancenlOrder.json -s 127.0.0.1:36100
    ```
    * cmdWallet 执行文件获取
    ```

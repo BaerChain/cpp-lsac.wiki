@@ -89,7 +89,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 	
 * 指令
 	```
-	curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["c6f73c3b14456434c7db388bcb4fd47377c0d738","latest"]}'  10.0.5.40:8111
+	curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["c6f73c3b14456434c7db388bcb4fd47377c0d738","latest"]}'  127.0.0.1:8111
 	```
 * 返回结果
 	```
@@ -118,7 +118,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 #### 2.2 市价买cookie  [返回目录](#mulu)
    * 执行指令示例(4种方式指令相同)
    ```
-   ../cmdWallet -j ./pendingOrder.json -s 10.0.0.41:36100
+   ../cmdWallet -j ./pendingOrder.json -s 127.0.0.1:8111
    ```
    * cmdWallet 执行文件获取
    ```

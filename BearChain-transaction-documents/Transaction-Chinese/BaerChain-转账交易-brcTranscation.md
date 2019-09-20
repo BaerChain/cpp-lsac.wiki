@@ -148,10 +148,10 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 #### 4. 转账过程示例  [返回目录](#mulu)
 * 4.1 转账前查询
 ```
-curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["c6f73c3b14456434c7db388bcb4fd47377c0d738","-1"]}' 10.0.0.41:36100
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["c6f73c3b14456434c7db388bcb4fd47377c0d738","-1"]}' 127.0.0.1:36100
 ```
 ```
-curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447c94ff0824b7aa89fab123930edc805","-1"]}' 10.0.0.41:36100
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447c94ff0824b7aa89fab123930edc805","-1"]}' 127.0.0.1:36100
 ```
 * 查询结果
 ```
@@ -203,7 +203,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447
 
    * 执行指令示例(3种方法指令相同)
    ```
-   ../cmdWallet -j ./1_transfer_data.json -s 10.0.0.41:36100
+   ../cmdWallet -j ./1_transfer_data.json -s 127.0.0.1:36100
    ```
    * cmdWallet 执行文件获取
    ```

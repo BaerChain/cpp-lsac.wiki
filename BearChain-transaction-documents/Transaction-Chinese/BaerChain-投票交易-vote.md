@@ -84,7 +84,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 * 查询候选人集合
    * 指令
 	  ```
-	  curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["latest"]}' http://10.0.6.122:33050
+	  curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["latest"]}' http://127.0.0.1:33050
 	  ```
    * 返回结果,如下,表明此时有6个候选人可以被投票
 
@@ -125,7 +125,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
   * 指令
 
     ```
-    ./cmdWallet -j ./vote_data.json -s 10.0.6.122:33050
+    ./cmdWallet -j ./vote_data.json -s 127.0.0.1:33050
     ```
    * cmdWallet 执行文件获取
    ```
@@ -142,7 +142,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 >
 >   * 可用brc_getBalance接口查询买票后自己拥有的票数,以下均为可以此接口
 >   ```
->   curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d142894db1e06a026497f6b506c49069908","latest"]}' 10.0.6.122:33050
+>   curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["6e8c3d142894db1e06a026497f6b506c49069908","latest"]}' 127.0.0.1:33050
 >```
 >   * 查询结果
 >```
@@ -254,7 +254,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 * 指令
    * 通过上述操作后,再次查询候选人集合,查看变化
   ```
-  curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["latest"]}' http://10.0.6.122:33050
+  curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getElector","params":["latest"]}' http://127.0.0.1:33050
   ```
 
 * 返回结果
@@ -294,7 +294,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 * 指令
    * 查询某地址的投票具体情况
   ```
-  curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getVoted","params":["0x6e8c3d142894db1e06a026497f6b506c49069908","latest"]}' http://10.0.6.122:33050
+  curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getVoted","params":["0x6e8c3d142894db1e06a026497f6b506c49069908","latest"]}' http://127.0.0.1:33050
   ```
 
 * 返回结果
@@ -326,7 +326,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 * 指令
    * 查询指定候选人得票数
   ```
-  curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getObtainVote","params":["0x6e8c3d142894db1e06a026497f6b506c49069908","latest"]}' http://10.0.6.122:33050
+  curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getObtainVote","params":["0x6e8c3d142894db1e06a026497f6b506c49069908","latest"]}' http://127.0.0.1:33050
   ```
 
 * 返回结果
@@ -351,7 +351,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 
 * 指令
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_getBallot","params":["0x6e8c3d142894db1e06a026497f6b506c49069908", "latest"],"id":1}' http://10.0.6.122:33050
+curl -d '{"jsonrpc":"2.0","method":"brc_getBallot","params":["0x6e8c3d142894db1e06a026497f6b506c49069908", "latest"],"id":1}' http://127.0.0.1:33050
 ```
 
 * 返回结果
