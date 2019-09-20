@@ -106,18 +106,18 @@ func main() {
                     } else if ownTx["pendingorder_type"] == "0x2" {
                         fmt.Println("买")
                     }
-					if ownTx["token_type"] == "0x1" {
-						fmt.Println("cookie")
-					}
+		    if ownTx["token_type"] == "0x1" {
+			fmt.Println("cookie")
+		    }
                     if ownTx["buy_type"] == "0x0" {
                         fmt.Println("市价")
                     } else if ownTx["buy_type"] == "0x1" {
                         fmt.Println("限价")
                     } 
-				} else if ownTx["type"] == "0x4" {
+		} else if ownTx["type"] == "0x4" {
                     fmt.Println("撤单")
-				}
-			}
+		}
+		}
 		} else {
             // value为0时，就为调用合约
     		if tx["value"] == "0x0" {
@@ -294,4 +294,5 @@ func main() {
 	}
 }
 ```
+
 
