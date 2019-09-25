@@ -178,7 +178,7 @@
 <h6 id='mulu4'> </h6>
 
 #### 1.2 config.json文件   [返回目录](#mulu)
-   * 主要为连接的测试网节点的NodeId和IP端口,以下为测试网连接的6个节点  
+   * 主要为连接的测试网节点的NodeId和IP端口,以下为测试网连接的节点  
 ```json
 {
   "private_key":[
