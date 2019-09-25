@@ -217,12 +217,12 @@ peer_host   : 链接的节点
 <h6 id='mulu7'> </h6>
 
 #### 2. 启动指令   [返回目录](#mulu)
-* ./brcd --private test1 --config ./gensis.json --accountJson ./config.json -d ./data --db-path ./db -v 2 --listen 36556 --http_port 8111
+* ./brcd --private test1 --config ./genesis.json --accountJson ./config.json -d ./data --db-path ./db -v 2 --listen 36556 --http_port 8111
 
 * 参数说明
 ```
 --private     : 固定为tese1
---config      : 此字段表示读取创世文件, ./gensis.json 为创世文件的路径和创世文件
+--config      : 此字段表示读取创世文件, ./genesis.json 为创世文件的路径和创世文件
 --accountJson : 此字段表示读取配置文件, ./config.json 为配置文件的路径和配置文件
 -d            : 后面的路径为链信息的保存位置
 --db-path     : 为链数据的保存位置
