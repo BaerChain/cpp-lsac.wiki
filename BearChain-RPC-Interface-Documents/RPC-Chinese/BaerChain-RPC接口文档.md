@@ -19,7 +19,6 @@
 [brc_getTransactionReceipt](#rpc13)|[brc_getTransactionDetialByBlockHashAndIndex](#rpc24)|[brc_getTransactionByBlockHashAndIndex](#rpc29)
 [brc_getTransactionByHash](#rpc31)|[brc_getTransactionDetialByBlockNumberAndIndex](#rpc25)|[brc_getTransactionByBlockNumberAndIndex](#rpc30)
 [brc_getTransactionCount](#rpc32)|[brc_getTransactionDetialByHash](#rpc26)|[brc_getUncleCountByBlockHash](#rpc33)
-[brc_estimateGasUsed](#rpc34)| |
 
 
 
@@ -2203,62 +2202,7 @@ result : 返回指定块的叔伯数量
 ```
 
 
-<h6 id='rpc34'> </h6>
 
-### brc_estimateGasUsed : 预估交易需要支付的gas数量	[返回目录](#mulu)
-* 说明： 本接口预估交易需要支付的gas数量，然后你可用此数量乘以你给的gasPrice，就可以得到你需要支付的手续费用
-* 请求
-```
-{"jsonrpc":"2.0","method":"brc_estimateGasUsed","params":[{"from":"","to":"","value":"","data":""}],"id":17}
-```
-* 指令示例
-```
-curl -d '{"jsonrpc":"2.0","method":"brc_estimateGasUsed","params":[{"from":"0x695193772208fb21b8cae0096ddea871d74e82cb","to":"0x00000000000000000000000000000000766f7465","value":"0x0","data":"0xf1b0ef0294695193772208fb21b8cae0096ddea871d74e82cb94e79fead329b69540142fabd881099c04424cc49f018201df"}],"id":17}' http://127.0.0.1:8111
-```
-
-* 参数说明
-```
-method : 方法名
-params : 参数列表，[]中的数据为json格式
-         > from  : 交易发起地址，或者为部署合约或者执行合约的地址
-         > to    : (1) 一般交易为系统地址，固定为0x00000000000000000000000000000000766f7465；
-		   (2) 如果是部署合约，to为空或者0x0000000000000000000000000000000000000000；
-		   (3) 如果是执行合约，to为合约的地址。
-         > value : (1) 一般默认为0x0;
-		   (2) 如果是data为空的转账、部署合约时有转账给合约、执行合约时有转账给合约，value为转账BRC的数量。
-         > data  : 交易data的序列化数据
-```
-* 返回结果
-```
-{
-    "id": 17,
-    "jsonrpc": "2.0",
-    "result": {
-        "estimateGasUsed": "0x5f50"
-    }
-}
-```
-
-* 参数说明
-```
-estimateGasUsed : gas的预估支付数量
-```
-
-* 补充说明
-   * 如果是data为空的转账,如下指令
-   ```
-   curl -d '{"jsonrpc":"2.0","method":"brc_estimateGasUsed","params":[{"jsonrpc":"2.0","method":"brc_estimateGasUsed","params":[{"from":"0x695193772208fb21b8cae0096ddea871d74e82cb","to":"0xe79fead329b69540142fabd881099c04424cc49f","value":"0x5f5e100","data":""}],"id":17}],"id":17}' http://127.0.0.1:8111
-   ```
-   * 返回结果
-   ```	
-   {
-	"id": 17,
-	"jsonrpc": "2.0",
-	"result": {
-	    "estimateGasUsed": "0x5208"
-        }
-   }
-   ```
 
 
 
