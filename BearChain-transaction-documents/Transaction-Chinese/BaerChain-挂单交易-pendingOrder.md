@@ -19,6 +19,7 @@
 ### 1. 请求Json文件说明   [返回目录](#mulu)
 * pendingOrder.json文件说明
 ```json
+{
 	"source":[
 	{
 		"from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
@@ -44,6 +45,7 @@
 	"keys":[
 		"0x8kZJMg3BfpkD6yzWh84N2ACPZaqWSZof1G23YQ7PD3u6"
 	]
+}
 ```
 * [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 * params参数说明
