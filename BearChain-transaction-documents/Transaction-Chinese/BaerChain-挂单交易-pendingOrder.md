@@ -21,13 +21,13 @@
 ```json
 	"source":[
 	{
-		"from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
+		"from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
 		"to":"0x00000000000000000000000000000000766f7465",
 		"value":"0",
 		"data":[
 			{
 				"type":3,
-				"m_from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
+				"m_from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
 				"m_type":2,
 				"m_token_type":1,
 				"m_buy_type":0,
@@ -35,14 +35,14 @@
 				"m_price":"0xf4240"
 			}
 		],
-		"chainId":"0x5",
-		"nonce":"0x2",
+		"chainId":"0x1",
+		"nonce":"0x0",
 		"gas":"0x9c40",
 		"gasPrice":"0x5"
 	}
 	],
 	"keys":[
-		"8kZJMg3BfpkD6yzWh84N2ACPZaqWSZof1G23YQ7PD3u6"
+		"0x8kZJMg3BfpkD6yzWh84N2ACPZaqWSZof1G23YQ7PD3u6"
 	]
 ```
 * [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
@@ -131,13 +131,13 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
    * 地址c6f73c3b14456434c7db388bcb4fd47377c0d738以市价买cookie
 ```
 {
-	"from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
+	"from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
 	"to":"0x00000000000000000000000000000000766f7465",
 	"value":"0",
 	"data":[
 	    {
 		"type":3,
-		"m_from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
+		"m_from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
 		"m_type":2,           (2表示买)
 		"m_token_type":1,     (1表示cookie)
 		"m_buy_type":0,       (0表示市价)
@@ -147,7 +147,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 	     }
 	 ],
 	"chainId":"0x1",
-	"nonce":"0x2",
+	"nonce":"0x1",
 	"gas":"0x9c40",
 	"gasPrice":"0x5"
 }
@@ -181,13 +181,13 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
    * 地址c6f73c3b14456434c7db388bcb4fd47377c0d738以限价买cookie
 ```
 {
-    "from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
+    "from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
     "to":"0x00000000000000000000000000000000766f7465",
     "value":"0x0",
     "data":[
 	{
 		"type":3,
-		"m_from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
+		"m_from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
 		"m_type":2,           (2表示买)
 		"m_token_type":1,     (1表示cookie)
 		"m_buy_type":1,       (1表示限价)
@@ -234,13 +234,13 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
    * 地址c6f73c3b14456434c7db388bcb4fd47377c0d738以限价卖cookie
 ```
 {
-	"from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
+	"from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
 	"to":"0x00000000000000000000000000000000766f7465",
 	"value":"0x0",
 	"data":[
 	    {
 		"type":3,
-		"m_from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",
+		"m_from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
 		"m_type":1,           (1表示卖)
 		"m_token_type":1,     (1表示cookie)
 		"m_buy_type":1,       (1表示限价)
@@ -249,7 +249,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 	    }
 	],
 	"chainId":"0x1",
-	"nonce":"0x2",
+	"nonce":"0x3",
 	"gas":"0x13880",
 	"gasPrice":"0x5"
 }
@@ -282,7 +282,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
    * 以市价卖cookie时,如果此时买盘没有对应的买单,则挂单不成功
 ```
 {
-	"from":"cccc7a30bf688c060524dfd759fe2627ed3387bc",
+	"from":"0xcccc7a30bf688c060524dfd759fe2627ed3387bc",
 	"to":"0x00000000000000000000000000000000766f7465",
 	"value":"0",
 	"data":[
@@ -297,7 +297,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 		}
 	],
 	"chainId":"0x1",
-	"nonce":"0x2",
+	"nonce":"0x4",
 	"gas":"0x9c40",
 	"gasPrice":"0x5"
 }
