@@ -23,11 +23,11 @@
 		"to":"0x00000000000000000000000000000000766f7465",
 		"value":"0x0",
 		"data":[
-			{
-				"type":8,
-				"m_receivingType":1,
-				"m_from":"0x042610e447c94ff0824b7aa89fab123930edc805"
-			}
+		{
+			"type":8,
+			"m_receivingType":1,
+			"m_from":"0x042610e447c94ff0824b7aa89fab123930edc805"
+		}
 		],
 		"chainId":"0x1",
 		"nonce":"0x0",
