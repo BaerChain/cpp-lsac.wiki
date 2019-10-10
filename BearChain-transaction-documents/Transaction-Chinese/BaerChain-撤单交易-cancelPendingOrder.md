@@ -15,29 +15,28 @@
 * cancenlOrder.json文件说明
 ```json
 {
-	"source":[
-	{
-		"from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
-		"to":"0x00000000000000000000000000000000766f7465",
-		"value":"0x0",
-		"data":[
-			{
-				"type":4,
-				"cancelType":3,
-		        "m_hash":"0xcc250214abf2dde79907983b860d0dfaa5e54b1a60ce640529eb34471243e2ea"
-			}
-		],
-		"chainId":"0x1",
-		"nonce":"0x3",
-		"gas":"0x13880",
-		"gasPrice":"0x5"
-	}
-	],
-	"keys":[
-		"8kZJMg3BfpkD6yzWh84N2ACPZaqWSZof1G23YQ7PD3u6"
-	]
+    "source":[
+    {
+	    "from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
+	    "to":"0x00000000000000000000000000000000766f7465",
+	    "value":"0x0",
+	    "data":[
+	    {
+	        "type":4,
+	        "cancelType":3,
+	        "m_hash":"0xcc250214abf2dde79907983b860d0dfaa5e54b1a60ce640529eb34471243e2ea"
+	    }
+	    ],
+	    "chainId":"0x1",
+	    "nonce":"0x3",
+	    "gas":"0x13880",
+	    "gasPrice":"0x5"
+        }
+        ],
+    "keys":[
+	"0x8kZJMg3BfpkD6yzWh84N2ACPZaqWSZof1G23YQ7PD3u6"
+    ]
 }
-
 ```
 * [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
 * params参数说明
