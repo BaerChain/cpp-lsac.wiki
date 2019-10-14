@@ -1,7 +1,7 @@
 ## BaerChain地址+nodeID生成流程
 
 ##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
-##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain--baer%E9%93%BE%E7%9A%84%E7%BC%96%E8%AF%91%E5%90%AF%E5%8A%A8%E9%93%BE%E6%8E%A5%E7%9B%B8%E5%85%B3%E8%AF%A6%E7%BB%86%E6%8C%87%E5%8D%97)
+##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain--baer%E9%93%BE%E7%BC%96%E8%AF%91%E6%90%AD%E5%BB%BA%E7%9B%B8%E5%85%B3%E6%8C%87%E5%8D%97)
 
 <h6 id='mulu'> </h6>
 
