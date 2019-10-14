@@ -41,7 +41,7 @@
 	}
 	],
 	"keys":[
-		"0x8kZJMg3BfpkD6yzWh84N2ACPZaqWSZof1G23YQ7PD3u6"
+		"8kZJMg3BfpkD6yzWh84N2ACPZaqWSZof1G23YQ7PD3u6"
 	]
 }
 
@@ -67,7 +67,7 @@
 	}
 	],
 	"keys":[
-		"0x8kZJMg3BfpkD6yzWh84N2ACPZaqWSZof1G23YQ7PD3u6"
+		"8kZJMg3BfpkD6yzWh84N2ACPZaqWSZof1G23YQ7PD3u6"
 	]
 }
 
@@ -108,7 +108,7 @@
 	}
 	],
 	"keys":[
-		"0x8kZJMg3BfpkD6yzWh84N2ACPZaqWSZof1G23YQ7PD3u6"
+		"8kZJMg3BfpkD6yzWh84N2ACPZaqWSZof1G23YQ7PD3u6"
 	]
 }
 ```
