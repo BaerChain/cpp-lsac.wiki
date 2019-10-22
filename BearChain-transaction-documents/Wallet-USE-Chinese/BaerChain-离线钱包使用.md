@@ -1,3 +1,5 @@
+<h6 id='mulu'> </h6>
+
 ## 离线钱包的使用指南
 
 ##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
@@ -5,14 +7,17 @@
 
 <h6 id='mulu'> </h6>
 
-### [目录]()
-#### [1. 生成地址和私钥方法](#mulu1)
-#### [2. 离线钱包的使用](#mulu2)
+## [目录]()
+### [1. 生成地址和私钥方法](#mulu1)
+* [1.2 base58转换私钥格式1(暂只支持测试网)](#mulu2)
+* [1.2 base58转换私钥格式2(暂只支持测试网)](#mulu3)
+### [2. 离线钱包的使用](#mulu4)
 
 
 <h6 id='mulu1'> </h6>
 
-#### 1. 生成地址私钥流程   [返回目录](#mulu)
+### 1. 生成地址和私钥方法   [返回目录](#mulu)
+#### 1.1 生成地址和私钥流程
 * 编译目录下执行 获取cmdWallet 执行文件
 ```
 cd cpp-lsac/build : 进入目录
@@ -40,6 +45,42 @@ public-key : cd4846e7f5ab2d29e85e033f89cb7000a49bd223ca9fd5df5ef7c162740a7cb1336
 
 <h6 id='mulu2'> </h6>
 
+#### 1.2 base58转换私钥格式1 [返回目录](#mulu)
+* 指令
+```
+./cmdWallet --pri-tf wDnHJb3kRV7YnUojQ6sjYnfbe93vK1YVCHHPV71GAcA
+```
+* 返回结果
+```
+address : a49c22485d140e7c725a9d40ce801d19dbb88784
+pri-base58 : wDnHJb3kRV7YnUojQ6sjYnfbe93vK1YVCHHPV71GAcA
+pri-big int : 0de3d09c2ee9e4c34e47a68edea0ebec6386e9477e6b5c389ff5bfbe8dd34a53
+public address : cd4846e7f5ab2d29e85e033f89cb7000a49bd223ca9fd5df5ef7c162740a7cb1336006807d5e2b8d1c6760922e7399e8ffd3261a16f4c33dd81a41a31822600f
+```
+> 从返回结果可知：pri-big int : 0de3d09c2ee9e4c34e47a68edea0ebec6386e9477e6b5c389ff5bfbe8dd34a53为我们需要得到的私钥转换格式
+
+
+<h6 id='mulu3'> </h6>
+
+#### 1.3 base58转换私钥格式2 [返回目录](#mulu)
+
+* 指令
+   * 注意：此时需要加上0x,如：0x0de3d09c2ee9e4c34e47a68edea0ebec6386e9477e6b5c389ff5bfbe8dd34a53
+```
+./cmdWallet --pri-tf 0x0de3d09c2ee9e4c34e47a68edea0ebec6386e9477e6b5c389ff5bfbe8dd34a53
+```
+* 返回结果
+```
+address : a49c22485d140e7c725a9d40ce801d19dbb88784
+pri-base58 : wDnHJb3kRV7YnUojQ6sjYnfbe93vK1YVCHHPV71GAcA
+pri-big int : 0de3d09c2ee9e4c34e47a68edea0ebec6386e9477e6b5c389ff5bfbe8dd34a53
+public address : cd4846e7f5ab2d29e85e033f89cb7000a49bd223ca9fd5df5ef7c162740a7cb1336006807d5e2b8d1c6760922e7399e8ffd3261a16f4c33dd81a41a31822600f
+```
+> 从返回结果可知：pri-base58 : wDnHJb3kRV7YnUojQ6sjYnfbe93vK1YVCHHPV71GAcA为我们需要得到的私钥转换后的格式
+
+
+<h6 id='mulu4'> </h6>
+
 #### 2. 离线钱包的使用   [返回目录](#mulu)
 
 * 投票交易请参照: [BaerChain-投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93-vote)
@@ -47,6 +88,7 @@ public-key : cd4846e7f5ab2d29e85e033f89cb7000a49bd223ca9fd5df5ef7c162740a7cb1336
 * 挂单交易请参照: [BaerChain-挂单交易(pendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93-pendingOrder)
 * 撤单交易请参照: [BaerChain-撤单交易(cancelPendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%92%A4%E5%8D%95%E4%BA%A4%E6%98%93-cancelPendingOrder)
 * 领取收益请参照: [BaerChain-领取收益(get_received)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E9%A2%86%E5%8F%96%E6%94%B6%E7%9B%8A-get_received)
+
 
 
 
