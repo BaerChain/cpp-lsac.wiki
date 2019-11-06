@@ -1,3 +1,4 @@
+```
 pragma solidity ^0.5.0;
 
 import "./RC20.sol";
@@ -50,3 +51,4 @@ contract TestToken is ERC20 {
 
 }
 
+```
