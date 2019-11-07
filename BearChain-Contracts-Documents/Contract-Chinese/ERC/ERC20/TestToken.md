@@ -1,7 +1,7 @@
 ```
 pragma solidity ^0.5.0;
 
-import "./RC20.sol";
+import "./ERC20.sol";
 
 contract TestToken is ERC20 {
     event IncreaseSupply(address indexed addr, uint256 value);
