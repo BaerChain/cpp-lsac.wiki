@@ -2210,20 +2210,34 @@ result : 返回指定块的叔伯数量
 
 * 请求
 ```
-{"jsonrpc":"2.0","method":"brc_call","params":[{"from":"0xe79fead329b69540142fabd881099c04424cc49f","to":"0x6bb313a31fb23dd97d73d02217af51a515db2f41","data":"0x06fdde03"}, "latest"],"id":1}
+{
+    "jsonrpc": "2.0",
+    "method": "brc_call",
+    "params": [
+        {
+            "from": "e79fead329b69540142fabd881099c04424cc49f",
+            "to": "0x6bb313a31fb23dd97d73d02217af51a515db2f41",
+            "data": "0x18160ddd",
+            "chainid":"0x1"
+        },
+        "latest"
+    ],
+    "id": 1
+}
 ```
 * 指令示例
 ```
-curl -d '{"jsonrpc":"2.0","method":"brc_call","params":[{"from":"0xe79fead329b69540142fabd881099c04424cc49f","to":"0x6bb313a31fb23dd97d73d02217af51a515db2f41","data":"0x06fdde03"}, "latest"],"id":1}' http://127.0.0.1:8111
+curl -d '{"jsonrpc":"2.0","method":"brc_call","params":[{"from":"0xe79fead329b69540142fabd881099c04424cc49f","to":"0x6bb313a31fb23dd97d73d02217af51a515db2f41","data":"0x18160ddd", "chainid":"0x1"}, "latest"],"id":1}' http://127.0.0.1:8111
 ```
 
 * 参数说明
 ```
 method : 方法名
 params : 参数列表,32字节，块哈希
-         > from : 调用合约者地址
-         > to   : 合约地址
-         > data : 要查询合约相应功能函数的签名
+         > from    : 调用合约者地址
+         > to      : 合约地址
+         > data    : 要查询合约相应功能函数的签名
+         > chainid : 链的chainId, 如: 测试网值为:0x1, 主网为:0xb
 ```
 * 返回结果
 ```
