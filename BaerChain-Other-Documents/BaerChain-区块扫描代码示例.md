@@ -116,6 +116,17 @@ func main() {
                     } 
 		} else if ownTx["type"] == "0x4" {
                     fmt.Println("撤单")
+		// 现仅测试网支持			
+		} else if ownTx["type"] == "0x9" {
+		    fmt.Println("自动兑换Cookie的转账交易")
+
+		    fmt.Println("发起交易的地址为:", ownTx["from"].(string))
+		    fmt.Println("接受转账的地址:", ownTx["to"].(string))
+		    fmt.Println("转账BRC的数量", ownTx["transferNum"].(string))
+		    fmt.Println("用于兑换cookie的BRC数量:", ownTx["autoExNum"].(string))
+		    // ownTx["autoExType"]为0x1时，表示交易发起地址指定自己用BRC兑换cookie，且交易手续费用由自己支付
+		    //  ownTx["autoExType"]为0x2时，表示交易发起地址指定被转账地址用BRC兑换cookie，且交易手续费用由被转账地址支付
+		    fmt.Println("自动兑换cookie的类型", ownTx["autoExType"].(string))
 		}
 		}
 		} else {

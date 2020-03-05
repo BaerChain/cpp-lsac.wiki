@@ -33,7 +33,7 @@ apt-get install -y cmake git libboost1.65-all-dev libssl-dev libsnappy-dev lible
 #### 3. Jsonrpccpp 下载及安装
 * 说明: Jsonrpccpp需要1.1或者更高版本,可按照一线流程进行编译
 ```
-git clone git://github.com/cinemast/libjson-rpc-cpp.git
+git clone https://github.com/cinemast/libjson-rpc-cpp
 cd libjson-rpc-cpp
 git checkout v1.1.1
 mkdir build
