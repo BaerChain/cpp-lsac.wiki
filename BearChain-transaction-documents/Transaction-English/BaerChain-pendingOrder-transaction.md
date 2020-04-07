@@ -1,98 +1,113 @@
-## pendingOrder Transaction
-##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
-##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%90%84%E7%B1%BB%E4%BA%A4%E6%98%93%E4%BA%A4%E6%98%93%E6%8C%87%E5%8D%97)
+## Pending transaction(pendingOrder)
 
 <h6 id='mulu'> </h6>
 
-### [目录]()
-#### [1. 请求Json文件说明](#mulu1)
-#### [2. 挂单交易(pendingOrder)过程说明](#mulu2)
-   * [2.1 确认余额](#mulu3)
-   * [2.2 市价买cookie](#mulu4)
-   * [2.3 限价买cookie](#mulu5)
-   * [2.4 限价卖cookie](#mulu6)
-   * [2.5 市价卖cookie](#mulu7)
+##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
+##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%90%84%E7%B1%BB%E4%BA%A4%E6%98%93%E4%BA%A4%E6%98%93%E6%8C%87%E5%8D%97)
+
+
+### [Dir]()
+#### [1. Request Json file description](#mulu1)
+#### [2. Pending order process description](#mulu2)
+   * [2.1 Confirm balance](#mulu3)
+   * [2.2 Buy cookies at market price](#mulu4)
+   * [2.3 Buy cookies at limit price](#mulu5)
+   * [2.4 Sell cookies at limit price](#mulu6)
+   * [2.5 Sell cookies at market price](#mulu7)
 
 
 <h6 id='mulu1'> </h6>
 
-### 1. 请求Json文件说明   [返回目录](#mulu)
+### 1. Request Json file description   [Back Dir](#mulu)
+* pendingOrder.json, File description
 ```json
 {
-	"from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
+    "source":[
+    {
+	"from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
 	"to":"0x00000000000000000000000000000000766f7465",
-	"value":"0x0",
+	"value":"0",
 	"data":[
-	    {
-		"type":3,
-		"m_from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
-		"m_type":2,
-		"m_token_type":1,
-		"m_buy_type":0,
-  		"m_num":"0x0",
-		"m_price":"0x5f5e100"
-	     }
-	  ],
+	{
+	    "type":3,
+	    "m_from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
+	    "m_type":2,
+	    "m_token_type":1,
+	    "m_buy_type":0,
+	    "m_num":"0x0",
+	    "m_price":"0xf4240"
+	}
+	],
 	"chainId":"0x1",
 	"nonce":"0x0",
 	"gas":"0x9c40",
 	"gasPrice":"0x5"
+    }
+    ],
+    "keys":[
+	"8kZJMg3BfpkD6yzWh84N2ACPZaqWSZof1G23YQ7PD3u6"
+    ]
 }
 ```
-* [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
-* params参数说明
-   * 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
-```
-from     ：类型为string,挂单交易(pendingOrder)发起地址
-to       ：类型为string,固定地址，不能更改
-value    : 类型为string,默认为"0x0"
-data     : 类型为string,挂单详细数据 
-           > type         : 类型为int,固定为3，表示挂单交易(pendingOrder)
-           > m_from       : 类型为string,挂单交易(pendingOrder)发起地址,与from相同
-           > m_type       : 类型为int (1 : 卖，2 : 买)                           
-           > m_token_type : 类型为int,币种(1 : cookie)
-           > m_buy_type   : 类型为int,价格类型(0 : 市价, 1 : 限价) 
-                            注 : (1)当m_buy_type为1时，m_num和m_price不能为0
-                                 (2)m_type为2,m_buy_type为0，m_num为0，m_pirce不能为0
-				 (3)m_type为1,m_buy_type为0，m_num不能为0，m_pirce为0
-                                 (4)以市价挂单时(即m_buy_type为0时)，交易池中需要有能将其戳和成功的对应的单，否则，校检不能通过，导致不能挂单
-           > m_num        : 类型为string,16进制,买、卖的数量(cookie) (数量为8位精度，即1颗Cookie为100000000;可传入最小值为10000,表示0.0001颗Cookie;此时规定m_num的值转换为10进制时必须以4个0结尾)
-           > m_price      : 类型为string,16进制,当m_buy_type为1时，为买、卖每个cookie的单价（单价为8位精度，即单价1为100000000;可传入最小值为10000,表示单价的0.0001;此时规定m_price的值转换为10进制时必须以4个0结尾）
-                            当m_buy_type为0时，为买、卖cookie的总价（总价为8位精度，发起交易时为100000000为1个cookie, 可传入的最小值为10000,表示0.0001个cookie;
-							此时规定此时规定m_price的值转换为10进制时必须以4个0结尾,注意当挂单地址没有cookie时,挂的单买的cookie成交后不足以支付gas费用,则挂单不成功）
 
-chainId  : 类型为string,16进制,链ID, 必须和链创世chainId相同
-nonce    : 类型为string,16进制,nonce值,每次执行后+1
-gas      : 类型为string,16进制,为交易执行提供的 gas 整数
-gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整数
+* [You can view the code for json assembly](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
+* Parameter Description
+   * Remarks: When to fill in another address, and data is not empty, the default to is the contract address of the call, and transfer the value of the value from (from value if there is a value) to to, generally prohibit this operation
+```
+from     ：string, Pending order originating address
+to       ：string, Fixed address, cannot be changed
+value    : string, default: "0x0"
+data     : string, Pending order details
+           > type         : int, Fixed at 3, indicating pending order
+           > m_from       : string, Pending order initiation address, same as from
+           > m_type       : int, (1 : sell，2 : buy)
+           > m_token_type : int, Currency(1 : cookie)
+           > m_buy_type   : int, Price type (0: market price, 1: limit price)
+                            Note: (1) When m_buy_type is 1, m_num and m_price cannot be 0
+                                  (2) m_type is 2, m_buy_type is 0, m_num is 0, and m_pirce cannot be 0
+				                  (3) m_type is 1, m_buy_type is 0, m_num cannot be 0, m_pirce is 0
+                                  (4) When placing an order at market price (ie, when m_buy_type is 0), there must be a corresponding order in the trading pool that can match it successfully.
+           > m_num        : string, hexadecimal, the number of purchases and sales (cookies) (quantity is 8-bit precision, that is, 1 cookie is 100000000; the minimum value can be 10000, which means 0.0001 cookies; the value conversion of m_num is specified (It must end with 4 zeros in decimal)
+           > m_price      : string, hexadecimal. When m_buy_type is 1, it is the unit price for buying and selling each cookie (unit price is 8-digit precision, that is, unit price 1 is 100000000; the minimum value that can be passed in is 10000, which represents unit price 0.0001; When the value of m_price is converted to decimal, it must end with 4 0s)
+                            When m_buy_type is 0, it is the total price of buying and selling cookies (the total price is 8-digit precision, 100000000 when launching a transaction is 1 cookie, the minimum value that can be passed in is 10000, which means 0.0001 cookies;
+							At this time, it is stipulated that when the value of m_price is converted to decimal, it must end with 4 0s. Note that when the pending order address does not have a cookie, the pending purchase of the cookie is not enough to pay the gas fee after the transaction is completed, the pending order is not successful)
+
+chainId  : string, Hexadecimal, chain ID, must be the same as chain creation chainId
+nonce    : string, Hexadecimal, nonce value, +1 after each execution
+gas      : string, Hexadecimal, the gas integer provided for transaction execution
+gasPrice : string, Hexadecimal, for each gasPrice integer paid for gas
 ```
 
-<h6 id='mulu2'> </h6>   
-   
-### 2. 挂单交易(pendingOrder)过程说明   [返回目录](#mulu)
+* Remarks: When buying a cookie with a limit order, the total amount of BRC spent = the number of cookies bought * the unit price bought with BRC> = 0xe8d4a51000(Change to decimal, and 8-digit precision, that is 10000 BRC) to place a pending order, that is BRC = m_num * m_price> = 0xe8d4a51000
+* Remarks: When selling a cookie with a limit order, the total cost of the cookie = the number of cookies sold * The unit price sold with BRC> = 0xe8d4a51000(Change to decimal, and 8-digit precision, that is 10000 BRC) to place a pending order, ie cookie = m_num * m_price> = 0xe8d4a51000
+
+
+<h6 id='mulu2'> </h6>
+
+### 2. Pending order process description   [Back Dir](#mulu)
 
 <h6 id='mulu3'> </h6>
 
-#### 2.1 确认余额    [返回目录](#mulu)
+#### 2.1 Confirm balance    [Back Dir](#mulu)
 
-* 说明: 查询地址余额,确认余额是否能够进行挂单交易
-    * 地址d0e89b32875f5a1d68ecbfb3995263adc3439bea以市价买cookie
-	
-* 指令
+* Description: Check the address balance to confirm whether the balance can be used for pending order transactions
+    * address: 0xc6f73c3b14456434c7db388bcb4fd47377c0d738 buy cookies at market price
+
+* command
 	```
-	curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b32875f5a1d68ecbfb3995263adc3439bea","latest"]}'  10.0.5.40:8111
+	curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["c6f73c3b14456434c7db388bcb4fd47377c0d738","latest"]}'  127.0.0.1:8111
 	```
-* 返回结果
+* Return result
 	```
 	{
 		"id": 9,
 		"jsonrpc": "2.0",
 		"result": {
-			"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
-			"BRC": "0x2e90edd000",(转为10进制为200000000000,因为为8为精度,所以有2000个BRC)
+			"Address": "c6f73c3b14456434c7db388bcb4fd47377c0d738",
+			"BRC": "0x9184e72a000",(Converted to decimal 10000000000000, because 8 is precision, so there are 100,000 BRC)
 			"FBRC": "0x0",
 			"FBalance": "0x0",
-			"balance": "0x0", (可以看见cookie为0)
+			"balance": "0x0", (You can see that the cookie is 0)
 			"ballot": "0x0",
 			"cookieinsummury": "0x0",
 			"nonce": "0x0",
@@ -101,49 +116,61 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 		}
 	}
 	```
-* 备注: 当前没有cookie的时候,可以用 市价买cookie 的方式挂单买cookie,挂单撮合成功后会自动扣出消耗的gas
+* Remarks: When there is no cookie at present, you can buy a cookie with a market order by buying a cookie. After the matching of the pending order will automatically deduct the gas consumed
 
 
-<h6 id='mulu4'> </h6> 
+<h6 id='mulu4'> </h6>
 
-#### 2.2 市价买cookie  [返回目录](#mulu)
-   * 地址d0e89b32875f5a1d68ecbfb3995263adc3439bea以市价买cookie
+#### 2.2 Buy cookies at market price  [Back Dir](#mulu)
+   * Execution instruction example (the same in 4 ways)
+   ```
+   ../cmdWallet -j ./pendingOrder.json -s 127.0.0.1:8111
+   ```
+   * cmdWallet: Perform file acquisition
+   ```
+   cd cpp-lsac/build : Enter the directory
+   cmake ..          : Execute instruction
+   make              : Execute instruction
+   cd cpp-lsac/build/wallet/cmdWallet : You can find the cmdWallet executable file just compiled in this directory
+   ```
+
+   * 地址c6f73c3b14456434c7db388bcb4fd47377c0d738以市价买cookie
 ```
 {
-	"from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
+	"from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
 	"to":"0x00000000000000000000000000000000766f7465",
 	"value":"0",
 	"data":[
 	    {
 		"type":3,
-		"m_from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
-		"m_type":2,           (2表示买)
-		"m_token_type":1,     (1表示cookie)
-		"m_buy_type":0,       (0表示市价)
-  		"m_num":"0x0",        (此时默认为0)
-		"m_price":"0x5f5e100" (此时m_price表示用于买cookie的BRC总数,转为10进制为100000000,
-                                        因8位精度,可得当前用1个BRC市价去买cookie)
+		"m_from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
+		"m_type":2,           (2 means buy)
+		"m_token_type":1,     (1 means cookie)
+		"m_buy_type":0,       (0 means market price)
+  		"m_num":"0x0",        (At this time, the default is 0)
+		"m_price":"0x2540be400" (At this time, m_price represents the total number of BRCs used to buy cookies, which is converted to 10000000000 in decimal,
+                                 because of 8-bit precision, you can get 100 BRC market prices to buy cookies)
 	     }
 	 ],
 	"chainId":"0x1",
-	"nonce":"0x2",
+	"nonce":"0x1",
 	"gas":"0x9c40",
 	"gasPrice":"0x5"
 }
 ```
-* 查询当前地址余额情况得
+* Check the current address balance
 ```
 {
     "id": 9,
     "jsonrpc": "2.0",
     "result": {
-	"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
-	"BRC": "0x2e8af7ef00",  (转为10进制为199900000000,因为为8为精度,所以为1999个BRC,因为上面用了1个BRC去买cookie)
+	"Address": "c6f73c3b14456434c7db388bcb4fd47377c0d738",
+	"BRC": "0x915fa66bc00",  (Converted to decimal 9990000000000, because it is 8 for precision, so it is 99900 BRCs, because 100 BRCs are used to buy cookies)
 	"FBRC": "0x0",
 	"FBalance": "0x0",
-	"balance": "0x5f29450", (表示cookie的数量,转为10进制为99783760,因为为8为精度,所以扣除gas费用后,
-                                 此时得到0.9978376个cookie,当然由于市价的不同,得到的cookie数量会不同,
-                                 具体以实际为准,本次用于测试,以帮助大家了解)
+	"balance": "0x253bd0e0c", (Represents the number of cookies, converted to decimal 1099983433420, because it is 8 for precision, so after deducting the gas fee,
+                                 At this time, 99.9483342 cookies are obtained. Of course, due to different market prices, the number of cookies obtained will be different.
+                                    The specific is based on the actual situation, this time it is used for testing to help everyone understand)
 	"ballot": "0x0",
  	"cookieinsummury": "0x0",
 	"nonce": "0x1",
@@ -152,32 +179,32 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
      }
 }
 ```
-* 此时,我们有足够的BRC和cookie了,那么再测试限价买cookie
+* At this point, we have enough BRC and cookies, then test the limit price to buy cookies
 
 <h6 id='mulu5'> </h6> 
 
-#### 2.3 限价买cookie  [返回目录](#mulu)
-   * 地址d0e89b32875f5a1d68ecbfb3995263adc3439bea以限价买cookie
+#### 2.3 Buy cookies at limit price  [Back dir](#mulu)
+   * address: c6f73c3b14456434c7db388bcb4fd47377c0d738 buy cookies at a limit price
 ```
 {
-    "from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
+    "from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
     "to":"0x00000000000000000000000000000000766f7465",
     "value":"0x0",
     "data":[
 	{
 		"type":3,
-		"m_from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
-		"m_type":2,           (2表示买)
-		"m_token_type":1,     (1表示cookie)
-		"m_buy_type":1,       (1表示限价)
-		"m_num":"0x5f5e100",  (转换为10进制得100000000,8位精度为1,即表示买1个cookie)
-		"m_price":"0x5f5e100" (转换为10进制得100000000,8位精度为1,此时表示买cookie的单价是1个BRC)
-                                    > (1)可知此时是限价用BRC去买cookie,买cookie的个数是1个,单价是1个BRC,那么数量乘以单价
-                                         即1 * 1 = 1,说明此时我想花费1个BRC去买1个cookie
-                                    > (2)如果我想买100个cookie单价仍然是1个BRC,那么数量乘以单价,
-                                         即100 * 1 = 100,说明此时我想花费100个BRC去买100个cookie
-                                    > (3)如果卖盘有对应的单,则会撮合交易成功,我得到我想要的cookie,别人得到需要的BRC,
-                                         当然,具体以实际需求为主,本测试便于于帮助大家理解  
+		"m_from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
+		"m_type":2,           (2 means buy)
+		"m_token_type":1,     (1 means cookie)
+		"m_buy_type":1,       (1 means limit price)
+		"m_num":"0xe8d4a51000",  (Convert to decimal to get 1000000000000, 8-bit precision is 1, which means buying 10000 cookies)
+		"m_price":"0x5f5e100" (Converted to decimal to get 100000000, 8-bit precision is 1, at this time the unit price of buying cookies is 1 BRC)
+                                    > (1) It can be seen that at this time, the price is limited to buy cookies with BRC. The number of cookies is 10,000 and the unit price is 1 BRC, then the quantity is multiplied by the unit price.
+                                         That is 10000 * 1 = 10000, indicating that at this time I want to spend 10000 BRC to buy 10000 cookies
+                                    > (2) If I want to buy 1000000 cookies, the unit price is still 1 BRC, then the quantity is multiplied by the unit price.
+                                          That is 1000000 * 1 = 1000000, indicating that at this time I want to spend 1000000 BRC to buy 1000000 cookies
+                                    > (3)If there is a corresponding order in the sell order, the transaction will be matched successfully, I get the cookie I want, and others get the BRC needed.
+                                          Of course, the specific needs are mainly based on actual needs, this test is convenient to help everyone understand
  	}
 	],
     "chainId":"0x1",
@@ -186,18 +213,18 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
     "gasPrice":"0x5"
 }
 ```
-* 查询余额(brc_getBalance)
+* Query balances(brc_getBalance)
 ```
 {
 	"id": 9,
 	"jsonrpc": "2.0",
 	"result": {
-		"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
-		"BRC": "0x2e85020e00", (转换为10进制为199800000000,因8位精度,可知现在有1998个BRC)
+		"Address": "c6f73c3b14456434c7db388bcb4fd47377c0d738",
+		"BRC": "0x82d25c1ac00", (Converted to decimal 8990000000000, because of 8-bit precision, it can be seen that there are now 89900 BRC)
 		"FBRC": "0x0",
 		"FBalance": "0x0",
-		"balance": "0xbe52490",(转换为10进制为199566480,因8位精度,可知现在有1.99566480个cookie,
-                                        表明刚才限价买了1个cookie)
+		"balance": "0xeb0a922a48",(Converted to decimal as 1009494665800, because of 8-bit precision, it can be seen that there are now 10094.946658 cookies,
+                                        indicate that you have just bought 10,000 cookies)
 		"ballot": "0x0",
 		"cookieinsummury": "0x0",
 		"nonce": "0x2",
@@ -209,43 +236,41 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 
 <h6 id='mulu6'> </h6> 
 
-#### 2.4 限价卖cookie    [返回目录](#mulu)
-   * 地址d0e89b32875f5a1d68ecbfb3995263adc3439bea以限价卖cookie
+#### 2.4 Sell cookies at limit price    [Back dir](#mulu)
+   * address: c6f73c3b14456434c7db388bcb4fd47377c0d738 sell cookies at a limit price
 ```
 {
-	"from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
+	"from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
 	"to":"0x00000000000000000000000000000000766f7465",
 	"value":"0x0",
 	"data":[
 	    {
 		"type":3,
-		"m_from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
-		"m_type":1,           (1表示卖)
-		"m_token_type":1,     (1表示cookie)
-		"m_buy_type":1,       (1表示限价)
-		"m_num":"0x5f5e100",  (转换为10进制得100000000,8位精度为1,此时表示卖掉1个cookie)
-		"m_price":"0x5f5e100" (转换为10进制得100000000,8位精度为1,此时表示卖掉1个cookie的单价为1个BRC)
+		"m_from":"0xc6f73c3b14456434c7db388bcb4fd47377c0d738",
+		"m_type":1,           (1 means sell)
+		"m_token_type":1,     (1 means cookie)
+		"m_buy_type":1,       (1 means limit price)
+		"m_num":"0xe8d4a51000",  (Convert to decimal to get 100000000, 8-bit precision is 1, at this time it means selling 10000 cookies)
+		"m_price":"0x5f5e100" (Converted to decimal to get 100000000, 8-bit precision is 1, at this time the unit price of selling 1 cookie is 1 BRC)
 	    }
 	],
 	"chainId":"0x1",
-	"nonce":"0x2",
+	"nonce":"0x3",
 	"gas":"0x13880",
 	"gasPrice":"0x5"
 }
 ```
-* 查询余额得
+* Query your balance
 ```
 {
 	"id": 9,
 	"jsonrpc": "2.0",
 	"result": {
-		"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
-		"BRC": "0x2e85020e00", (转换为10进制为199800000000,因8位精度,可知现在有1998个BRC)
+		"Address": "c6f73c3b14456434c7db388bcb4fd47377c0d738",
+		"BRC": "0x82d25c1ac00", (Converted to decimal 8990000000000, because of 8-bit precision, it can be seen that there are now 89900 BRC)
 		"FBRC": "0x0",
-		"FBalance": "0x5f5e100",(转换为10进制得100000000,8位精度为1,FBalance表示此时冻结了1个cookie,因为刚才测试
-                                         挂单限价去卖了1个cookie,但并没有被交易,还在卖盘上,所以这个cookie被冻结直到交易成功
-                                         或者自己撤单)
-		"balance": "0x5ecb620",(转换为10进制得99399200,8位精度为0.993992个cookie,因为刚才有1个cookie拿去卖了,由上述可知)
+		"FBalance": "0xe8d4a51000",(Converted to decimal to 1000000000000, 8-bit precision is 1, FBalance said that 10,000 cookies were frozen at this time, because the test of the pending order limit price just sold 10,000 cookies, but it has not been traded, and it is still on the selling order, so This cookie is frozen until the transaction is successful or the order is cancel)
+		"balance": "0x235ea8b84",(Converted to decimal to 9494498180, 8-bit precision is 94.9449818 cookies, because just 10000 cookies were sold, as can be seen from the above)
 		"ballot": "0x0",
  		"cookieinsummury": "0x0",
 		"nonce": "0x3",
@@ -257,31 +282,31 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 
 <h6 id='mulu7'> </h6> 
 
-#### 2.5 市价卖cookie    [返回目录](#mulu)
-   * 以市价卖cookie时,如果此时买盘没有对应的买单,则挂单不成功
+#### 2.5 Sell cookies at market price    [Back dir](#mulu)
+   * When selling cookies at market price, if there is no corresponding purchase order at this time, the order will not be registered successfully
 ```
 {
-	"from":"cccc7a30bf688c060524dfd759fe2627ed3387bc",
+	"from":"0xcccc7a30bf688c060524dfd759fe2627ed3387bc",
 	"to":"0x00000000000000000000000000000000766f7465",
 	"value":"0",
 	"data":[
 		{
 			"type":3,
 			"m_from":"cccc7a30bf688c060524dfd759fe2627ed3387bc",
-			"m_type":1,          (1表示卖)
-			"m_token_type":1,    (1表示cookie)
-			"m_buy_type":0,      (0表示市价)
-			"m_num":"0x5f5e100", (转换为10进制得100000000,8位精度为1,此时表示卖掉1个cookie)
+			"m_type":1,          (1 means sell)
+			"m_token_type":1,    (1 means cookie)
+			"m_buy_type":0,      (0 means market price)
+			"m_num":"0x3b9aca00", (Convert to decimal to get 100000000, 8-bit precision is 1, at this time it means selling 1 cookie)
 			"m_price":"0"
 		}
 	],
 	"chainId":"0x1",
-	"nonce":"0x2",
+	"nonce":"0x4",
 	"gas":"0x9c40",
 	"gasPrice":"0x5"
 }
 ```
-> 备注: 如果此时以市价卖cookie时,如果此时买盘没有对应的买单,则会显示校检不过,没有对应的单,如下:
+> Remarks: If the cookie is sold at the market price at this time, if there is no corresponding purchase order at this time, the check will be displayed.
 ```
 {
 	"error": {
@@ -294,7 +319,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 }
 ```
 
-#### 更多撮合挂单交易(pendingOrder)查询接口请查看[BaerChain撮合系统RPC接口](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain%E6%92%AE%E5%90%88%E7%B3%BB%E7%BB%9FRPC%E6%8E%A5%E5%8F%A3)
+#### For more query interface of matching pending orders, please check[BaerChain撮合系统RPC接口](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-RPC%E6%8E%A5%E5%8F%A3%E6%96%87%E6%A1%A3)
 
 
 
