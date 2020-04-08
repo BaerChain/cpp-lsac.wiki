@@ -1,8 +1,8 @@
-## BaerChain RPC接口文档
+
 
 <h6 id='mulu'> </h6>
 
-##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
+##### [Back to home page directory](https://github.com/BaerChain/cpp-lsac/wiki/table-of-Contents)
 
 
 Vote|Match|BlockInfo
@@ -161,7 +161,7 @@ obtain_vote : Total votes for this address
 ```
 {"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}
 ```
-* 指令示例
+* Example instruction
 ```
 curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}' http://127.0.0.1:8111
 ```
@@ -277,7 +277,7 @@ token_amount     : The number of unsold (8-digit precision, such as: the number 
 curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getPendingOrderPoolForAddr","params":["0xe523e7c59a0725afd08bc9751c89eed6f8e16dec", "10", "latest"],"id":1}' http://127.0.0.1:8111
 ```
 
-* 参数说明
+* Description of parameters
 ```
 method : [Required], method name, such as ：brc_getPendingOrderPoolForAddr
 params : [Required], parameter list, array structure
@@ -548,7 +548,7 @@ curl -d '{"jsonrpc":"2.0","id":22,"method":"brc_getBalance","params":["0xffe917d
 method : Method name, such as：brc_getBalance
 params : Array structure, parameter list
          > Array subscript 0: account address, such as: 0xffe917db507e44e0a050227708f6af7ecf21790c
-         > 数组下标1 : 区块高度（可传入值为:latest,earliest,pending),默认传latest,表示最新区块
+         > Array subscript 1: Block height (available values are: latest, earliest, pending), default is latest, indicating the latest block
 ```
 * Return result 1
 ```
@@ -979,7 +979,7 @@ transactions     : Block contains transactions
 transactionsRoot : Block transaction total hash
 uncles           : Uncle Block
 ```
-* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
+
 
 <h6 id='rpc20'> </h6>
 
@@ -1034,7 +1034,7 @@ params :The parameter, that is, the serialized data that needs to be parsed, mus
 	}]
 }
 ```
-* 如果是挂单"If it is a pending order "pendingOrder" transaction"交易
+* If it is a pending order "pendingOrder" transaction
 ```
 {
 	"id": 1,
@@ -1095,7 +1095,7 @@ params :The parameter, that is, the serialized data that needs to be parsed, mus
 <h6 id='rpc21'> </h6>
 
 ### brc_inspectTransaction : Parsing transaction data		[Back Dir](#mulu)
-* 请求
+* Request
 ```
 '{"jsonrpc":"2.0","method":"brc_inspectTransaction","params":["0xf8968005831388009400000000000000000000000000000000766f746580b6f5b4f30294cccc7a30bf688c060524dfd759fe2627ed3387bc94695193772208fb21b8cae0096ddea871d74e82cb018609184e72a00026a025558263644754242d8488873590512926b53039c8f10676a5454cf38558c783a0772d6e9d8bc0084bf40d022adca0cde6adf4e3b6ee0c2d3667c59659ea187cea"],"id":17}'
 ```
@@ -1262,10 +1262,7 @@ transactionsRoot : Block transaction total hash
 uncles           : Uncle Block
 ```
 
-* 备注1: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
-
-* Note 2: The data types parsed by txdata are   [Back Dir](#mulu)
-   * 1. 转账 请参考[转账交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation)
+* Note 1: The transfer input in transfer method 2 is empty, ie: "input": "" , 由[Transfer method 2](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-vote-transaction)
    ```
     "txdata": [{
         "from": "0xe79fead329b69540142fabd881099c04424cc49f",   => The address from which the transfer was initiated
