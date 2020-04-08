@@ -2,7 +2,7 @@
 
 <h6 id='mulu'> </h6>
 
-##### [Back to home page directory](https://github.com/BaerChain/cpp-lsac/wiki/table-of-Contents)
+##### [Back to home page directory](https://github.com/BaerChain/cpp-lsac/wiki)
 ##### [Return to parent directory](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-VariousTransactionGuides)
 
 
