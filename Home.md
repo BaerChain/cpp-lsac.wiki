@@ -1,6 +1,6 @@
 ### Welcome to the cpp-lsac wiki!
 
-#### [table of Contents for English](https://github.com/BaerChain/cpp-lsac/wiki/table-of-Contents)
+#### [进入英文版目录](https://github.com/BaerChain/cpp-lsac/wiki/table-of-Contents)
 
 ## cpp-lsac文档目录
 
