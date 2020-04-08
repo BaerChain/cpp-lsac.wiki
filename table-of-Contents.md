@@ -11,3 +11,4 @@
 * [BaerChain Various Transaction Guides](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-VariousTransactionGuides)
 * [BaerChain RPC Interface Document](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-RPCInterfaceDocument)
 * [BaerChain Wallet Usage Guide](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-WalletUsageGuide)
+* [BaerChain Contract Guide](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-Contract-deployment-process)
