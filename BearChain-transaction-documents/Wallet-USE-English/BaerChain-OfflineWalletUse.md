@@ -1,9 +1,9 @@
 <h6 id='mulu'> </h6>
 
-## 离线钱包的使用指南
+## Guide to using an offline wallet
 
-##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
-##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E9%92%B1%E5%8C%85%E7%9A%84%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
+##### [Back to home page directory](https://github.com/BaerChain/cpp-lsac/wiki/table-of-Contents)
+##### [Return to parent directory](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-WalletUsageGuide)
 
 <h6 id='mulu'> </h6>
 

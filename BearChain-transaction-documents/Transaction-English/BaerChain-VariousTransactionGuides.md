@@ -1,6 +1,6 @@
 ### BaerChain-Various transaction guides
 
-#### [Back to home page directory](https://github.com/BaerChain/cpp-lsac/wiki)
+#### [Back to home page directory](https://github.com/BaerChain/cpp-lsac/wiki/table-of-Contents)
 
 * [BaerChain vote Transaction](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-vote-transaction)
 * [BaerChain transfer Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BRC-Transcation)
