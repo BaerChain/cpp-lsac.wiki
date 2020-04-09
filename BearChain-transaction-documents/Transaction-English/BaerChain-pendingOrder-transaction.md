@@ -320,7 +320,7 @@ gasPrice : string, Hexadecimal, for each gasPrice integer paid for gas
 }
 ```
 
-#### For more query interface of matching pending orders, please check[BaerChain撮合系统RPC接口](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-RPC%E6%8E%A5%E5%8F%A3%E6%96%87%E6%A1%A3)
+#### For more query interface of matching pending orders, please check[RPC Interface Document](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-RPCInterfaceDocument)
 
 
 

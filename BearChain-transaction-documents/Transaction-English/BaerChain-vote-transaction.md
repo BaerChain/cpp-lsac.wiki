@@ -175,19 +175,19 @@ gasPrice : string, Hexadecimal, for each gasPrice integer paid for gas
 >   * search result
 >   ```
 >   {
->   	"id": 22,
->   	"jsonrpc": "2.0",
+>       "id": 22,
+>       "jsonrpc": "2.0",
 >   	"result": {
 >   	    "Address": "0x6e8c3d142894db1e06a026497f6b506c49069908",
->	    "BRC": "0x997a1b0ac38df",
-> 	    "FBRC": "0x0",
->	    "FBalance": "0x0",
-> 	    "balance": "0xa4d88ddcdc3ec",
-> 	    "ballot": "0x9",             (Indicate the number of votes you own, at this time 9 votes, indicating that 1 vote was sold)
-> 	    "cookieinsummury": "0x0",
-> 	    "nonce": "0x3",
-> 	    "poll": "0x0",               ("0x0" means 0 votes)
-> 	    "vote": null
+>	         "BRC": "0x997a1b0ac38df",
+> 	         "FBRC": "0x0",
+>	         "FBalance": "0x0",
+> 	         "balance": "0xa4d88ddcdc3ec",
+> 	         "ballot": "0x9",             (Indicate the number of votes you own, at this time 9 votes, indicating that 1 vote was sold)
+> 	         "cookieinsummury": "0x0",
+> 	         "nonce": "0x3",
+> 	         "poll": "0x0",               ("0x0" means 0 votes)
+> 	         "vote": null
 >	}
 >
 > ```
@@ -207,7 +207,7 @@ gasPrice : string, Hexadecimal, for each gasPrice integer paid for gas
 > 		"result": {
 > 		    "Address": "0x6e8c3d142894db1e06a026497f6b506c49069908",
 > 		    "BRC": "0x997a1b0ac38df",
-> 	  	"FBRC": "0x0",
+>           "FBRC": "0x0",
 > 		    "FBalance": "0x0",
 > 		    "balance": "0xa4d88ddcb885c",
 > 		    "ballot": "0x6",   (Represents the number of votes you own, at this time 6 votes, indicating that 3 votes were cast)

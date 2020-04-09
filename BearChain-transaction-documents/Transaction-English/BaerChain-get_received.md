@@ -15,8 +15,8 @@
 
 #### 1. Request json file   [Back Dir](#mulu)
 * get_received.json File description
-   * 备注: 查询能获取的出块收益请点击[brc_getQueryBlockReward](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-RPC%E6%8E%A5%E5%8F%A3%E6%96%87%E6%A1%A3#rpc9)
-   * 备注: 查询能获取的撮合系统收益请点击[brc_getQueryExchangeReward](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-RPC%E6%8E%A5%E5%8F%A3%E6%96%87%E6%A1%A3#rpc10)
+   * Remarks: For enquiries on the block income that can be obtained, please click [brc_getQueryBlockReward](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-RPCInterfaceDocument#rpc9)
+   * Remarks: For enquiries about the benefits of the matching system, please click [brc_getQueryExchangeReward](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-RPCInterfaceDocument#rpc10)
 ```json
 {
 	"source":[
