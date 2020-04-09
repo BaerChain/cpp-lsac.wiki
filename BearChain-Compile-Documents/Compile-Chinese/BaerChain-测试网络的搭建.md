@@ -220,7 +220,7 @@ peer_host   : 链接的节点
 
 * 参数说明
 ```
---private     : 固定为tese1
+--private     : 固定为test1
 --config      : 此字段表示读取创世文件, ./genesis.json 为创世文件的路径和创世文件
 --accountJson : 此字段表示读取配置文件, ./config.json 为配置文件的路径和配置文件
 -d            : 后面的路径为链信息的保存位置
