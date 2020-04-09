@@ -52,20 +52,3 @@ cmake ..
 make brcd
 ```
    * 备注: 编译好的可执行程序在cpp-lsac/build/brcd目录下
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
