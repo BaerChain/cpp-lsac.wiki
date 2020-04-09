@@ -1,4 +1,8 @@
-### 增加提案和表决说明
+### Add proposal and voting instructions
+
+##### [Back to home page directory](https://github.com/BaerChain/cpp-lsac/wiki/table-of-Contents)
+##### [Return to parent directory](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-Contract)
+
 
 #### torage structure
 *	The proposal structure

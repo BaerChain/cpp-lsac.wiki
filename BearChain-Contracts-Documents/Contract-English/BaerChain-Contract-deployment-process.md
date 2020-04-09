@@ -1,3 +1,10 @@
+
+##### [Back to home page directory](https://github.com/BaerChain/cpp-lsac/wiki/table-of-Contents)
+[Return to parent directory](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-Contract)
+
+
+
+
 ### Prepare before deploying the contract
 #### Follow the example below,the Json file that completes the deployment and executes the contract
 * Parameters explain
