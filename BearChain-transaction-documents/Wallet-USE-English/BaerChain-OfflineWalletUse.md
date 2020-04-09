@@ -90,7 +90,7 @@ public address : cd4846e7f5ab2d29e85e033f89cb7000a49bd223ca9fd5df5ef7c162740a7cb
 : [Transfer Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BRC-Transcation)
 * Please refer to the pending order: [PendingOrder Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-pendingOrder-transaction)
 * Please refer to the cancel pending transaction: [CancelPendingOrder Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-cancelPendingOrder-transaction)
-* Please refer to the receive income: [Receive Income Transcation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-get_received)
+* Please refer to the receive income: [Receive Income Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-get_received)
 
 
 
