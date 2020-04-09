@@ -13,7 +13,7 @@
 
 #### [2. 执行合约](#mulu4)
 
-#### [3. brc_call调用](#mulu6)
+#### [3. brc_call调用](#mulu5)
 
 
 <h6 id='mulu1'> </h6>
