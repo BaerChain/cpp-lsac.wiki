@@ -7,6 +7,13 @@
 **Q2**：How to calculate the transaction gas？
 
 **A**：According to the type of transaction, the fee is one in ten thousandth to one in ten thousandth of a cookie.
+* Such as:
+   * The gas consumption of the transfer transaction is     : 21000 + gas byte consumption
+   * The gas consumption of the vote transaction is         : 26000 + gas byte consumption
+   * The gas consumption of the pendingOrder transaction is : 31000 + gas byte consumption
+   * The gas consumption of the cancelOrder transaction is  : 23000 + gas byte consumption
+   * The gas consumption of the deContract transaction is   : 53000 + gas byte consumption
+   * The gas consumption of the exContract transaction is   : 21000 + gas byte consumption
 
 **Q3**：What are the current versions of BRCSDK？
 
