@@ -13,6 +13,7 @@
 
 #### [2. 执行合约](#mulu4)
 
+#### [3. brc_call调用](#mulu6)
 
 
 <h6 id='mulu1'> </h6>
@@ -190,4 +191,51 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","para
 > 由返回结果可以看到执行转账transfer成功的logs
 
 
+<h6 id='mulu5'> </h6>
 
+#### 3 brc_call : 合约相关数据查询		[返回目录](#mulu)
+
+* 请求
+```
+{
+    "jsonrpc": "2.0",
+    "method": "brc_call",
+    "params": [
+        {
+            "from": "e79fead329b69540142fabd881099c04424cc49f",
+            "to": "0x6bb313a31fb23dd97d73d02217af51a515db2f41",
+            "data": "0x18160ddd",
+            "chainid":"0x1"
+        },
+        "latest"
+    ],
+    "id": 1
+}
+```
+* 指令示例
+```
+curl -d '{"jsonrpc":"2.0","method":"brc_call","params":[{"from":"0xe79fead329b69540142fabd881099c04424cc49f","to":"0x6bb313a31fb23dd97d73d02217af51a515db2f41","data":"0x18160ddd", "chainid":"0x1"}, "latest"],"id":1}' http://127.0.0.1:8111
+```
+
+* 参数说明
+```
+method : 方法名
+params : 参数列表,32字节，块哈希
+         > from    : 调用合约者地址
+         > to      : 合约地址
+         > data    : 要查询合约相应功能函数的签名
+         > chainid : 链的chainId, 如: 测试网值为:0x1, 主网为:0xb
+```
+* 返回结果
+```
+{
+	"id": 1,
+	"jsonrpc": "2.0",
+	"result": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000974657374546f6b656e0000000000000000000000000000000000000000000000"
+}
+```
+
+* 参数说明
+```
+result : 合约查询返回结果
+```

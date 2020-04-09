@@ -15,7 +15,6 @@
 
 #### [2. Execute contract](#mulu4)
 
-#### [3. brc_call调用](#mulu6)
 ---
 
 
