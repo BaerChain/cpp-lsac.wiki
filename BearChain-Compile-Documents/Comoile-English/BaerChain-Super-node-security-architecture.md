@@ -1,5 +1,8 @@
 # BaerChain Super node security architecture
 
+##### [Back to home page directory](https://github.com/BaerChain/cpp-lsac/wiki/table-of-Contents)
+#### [Return to parent directory](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-SuperNodeSecurityAndGuide)
+
 
 ### Super Node Hardware Configuration Requirements
 *	In order to ensure the normal operation of the super node, Will use the following three servers.
