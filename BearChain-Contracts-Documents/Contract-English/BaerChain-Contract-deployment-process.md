@@ -1,188 +1,199 @@
+<h6 id='mulu'> </h6>
 
+## ERC20 token contract deployment and execution
 
 ##### [Back to home page directory](https://github.com/BaerChain/cpp-lsac/wiki/table-of-Contents)
 
 ##### [Return to parent directory](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-Contract)
 
 
+### [Dir]()
+#### [1 ERC20 token contract deployment](#mulu1)
+* [1.1 ERC20 token contract preparation](#mulu1)
+* [1.2 Get contract binaries and ABI interface](#mulu2)
+* [1.3 Deployment contract](#mulu3)
+
+#### [2. Execute contract](#mulu4)
+---
 
 
-### Prepare before deploying the contract
-#### Follow the example below,the Json file that completes the deployment and executes the contract
-* Parameters explain
+
+<h6 id='mulu1'> </h6>
+
+#### 1. ERC20 contract deployment  [Back Dir](#mulu)
+
+* 1.1 ERC20 contract preparation
+   * Remarks: This contract is mainly used for reference guidance, the actual issuance of ERC20 token contract, please refer to the actual data
+  
+> 1). Please refer to the security library contract[SafeMath.sol](https://github.com/BaerChain/cpp-lsac/wiki/SafeMath)
+
+> 2). Please refer to ERC20 contract[ERC20.sol](https://github.com/BaerChain/cpp-lsac/wiki/ERC20)
+
+> 3). Please refer to the test for issuing token contracts[TestToken.sol](https://github.com/BaerChain/cpp-lsac/wiki/TestToken)
+
+<h6 id='mulu2'> </h6>
+
+* 1.2 Get contract binaries and ABI interface   [Back Dir](#mulu)
+   * Due to the visibility and debuggability of the online editor, the method is introduced here
+   * Available in online editor[remix](http://remix.ethereum.org), Compile the binary code of ABI interface and contract
+   * Note: When compiling TestToken, you need to pass in when deploying the contract. Your token name, symbol, precision, and the number of issued tokens. For details, please see the functions and descriptions of the above contracts ERC20.sol and TestToken.sol , The input of this test currency is:
+   ```
+   _name        : TestERC20Token
+   _symbol      : TET
+   _decimals    : 8
+   _titalSupply : 20000
+   ```
+   * Compiled and deployed[ABI](https://github.com/BaerChain/cpp-lsac/wiki/ABI),binary file[Bytecode](https://github.com/BaerChain/cpp-lsac/wiki/Bytecode)
+
+<h6 id='mulu3'> </h6>
+
+* 1.3 Deployment contract   [Back Dir](#mulu)
+   * Deployment contract TestToken.sol, The json file is[deContract.json](https://github.com/BaerChain/cpp-lsac/wiki/deContract)
+   * The "contract": "" field of the contract binary file obtained above, as shown in the deContract.json file
+   * deContract.json  parameter description
+     ```
+     from     : [40 bytes] The address of the contract deployer when the contract is deployed, and the address of the caller when the contract is executed
+     to       : [40 bytes] Fill in 0 or empty when deploying the contract, and the contract address when executing the contract
+     value    : Value, default is 0
+     data     : Array structure
+                > type     : A value of 5 means deploying a contract, a value of 6 means calling a contract
+                > contract : The hash value of the method signature and encoding parameters, that is, the content of the input when deploying the contract and executing the contract
+     chainId  : Chain ID, which must be the same as the creation chainId
+     nonce    : Required after each deployment and execution of the contract +1
+     gas      : Integer gas for transaction execution
+     gasPrice : The gasPrice integer used for each gas payment
+     keys     : The private key of the transaction signature, that is, the private key of the contractor when deploying the contract, and the private key of the contractor when calling the contract
+     ```
+   * Execute in the compilation directory, obtain the "cmdWallet" execution file
+   ```
+   cd cpp-lsac/build : Enter the directory
+   cmake ..          : Execute instruction
+   make              : Execute instruction
+   cd cpp-lsac/build/wallet/cmdWallet : You can find the cmdWallet executable file just compiled in this directory
+   ```
+   * Execute instructions, deploy contracts   [Back Dir](#mulu)
+   ```
+   ./cmdWallet -j deContract.json -s 127.0.0.1:8081
+   ```
+   * Return result
+   ```
+   {
+	"id": 1,
+	"jsonrpc": "2.0",
+	"result": "0x4b1ea38a5ec21fde14cbf61fd92a7febf50589a8acdf6b455ecae75166962d66"
+   }
+   ```
+   * According to the returned hash, query the contract address
+   ```
+   curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x4b1ea38a5ec21fde14cbf61fd92a7febf50589a8acdf6b455ecae75166962d66"],"id":1}' http://127.0.0.1:8081
+   ```
+   * Return result   [Back Dir](#mulu)
 ```
-from     : [40 bytes]  The contract deployer address, or the address of the caller when the contract is executed
-to       : [40 bytes] The deployment contract is filled with zero or null, or the contract address  when the contract is executed
-value    : Number, default 0
-data     : array structure
-           > type: a value of 5 indicates the deployment contract, and 6 indicates the invocation contract
-           > contract: the hash value of the method signature and encoding parameters, which is the 'input' content when the contract is deployed and executed
-chainId  : chain's Id, consistent with genesis chainId
-nonce    : +1 is required after each deployment and contract execution
-gas      : gas integer for transaction execution
-gasPrice : the gasPrice integer used for each gas payment
-keys     : the private key of the transaction signature, that is, the private key of the deployer when the contract is deployed and the private key of the caller when the contract is invoked
-```
-* Deployment of contract Json file de_data.json：
-```json
-{
-  "source": [
-    {
-      "from": "e523e7c59a0725afd08bc9751c89eed6f8e16dec", 
-      "to": "0x0000000000000000000000000000000000000000",
-      "value": "0",
-      "data": [
-        {
-          "type": 5, 
-          "contract":"0x608060405234801561001057600080fd5b50336000806101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff160217905550600a6001819055506103e860028190555061019b806100716000396000f300608060405260043610610057576000357c0100000000000000000000000000000000000000000000000000000000900463ffffffff1680638da5cb5b1461005c578063ae28f1ed146100b3578063efcfe81a146100de575b600080fd5b34801561006857600080fd5b506100716100f5565b604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200191505060405180910390f35b3480156100bf57600080fd5b506100c861011a565b6040518082815260200191505060405180910390f35b3480156100ea57600080fd5b506100f3610124565b005b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b6000600254905090565b600160008154600101919050819055507f8fdf6ae92aea1ef806935daa8763c1fdeeb79e0e82fb9c903dde9b215c99180f6001546040518082815260200191505060405180910390a15600a165627a7a72305820e45e4b8d517ad481f830732b42d85a6398c77129957a3a476ff8c5a74061a0e30029"
-        }
-      ],
-      "chainId":"1",
-      "nonce": "0x00",
-      "gas": "0x138800",
-      "gasPrice": "0x1388"
+ {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "blockHash": "0xe74f729f1b70243bc5c690d80bd79804f6c4ff7f6a48180ba68e391f3822c1ee",
+        "blockNumber": 5211561,
+        "contractAddress": "0x709fb7a8e70b09bff61f7b0688f33de718ef6a10",
+        "cumulativeGasUsed": "0x190eba",
+        "from": "0x84db59804e311bdb6806cce6f82c4038b60456a1",
+        "gasUsed": "0x190eba",
+        "logs": [],
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "status": "1",
+        "to": "0x0000000000000000000000000000000000000000",
+        "transactionHash": "0x4b1ea38a5ec21fde14cbf61fd92a7febf50589a8acdf6b455ecae75166962d66",
+        "transactionIndex": 0
     }
-  ],
-  "keys": [
-    "8RioSGhgNUKFZopC2rR3HRDD78Sc48gci4pkVhsduZve"
-  ]
 }
 ```
-* Call the contract Json file ex_data.json
-```json
+   * "contractAddress": "0x709fb7a8e70b09bff61f7b0688f33de718ef6a10"，可得到合约地址。
 
-    {
-      "from": "e523e7c59a0725afd0812345679eed6f8e16ded",
-      "to": "0x2a2f859f2b7d9615e8d72430726310d88a7a07d4",
-      "value": "0",
-      "data": [
-        {
-          "type": 6,
-          "contract":"0xefcfe81a"
-        }
-      ],
-      "chainId":"1",
-      "nonce": "0x1",
-      "gas": "0x138800",
-      "gasPrice": "0x13880"
+
+<h6 id='mulu4'> </h6>
+
+#### 2. Execute contract   [Back Dir](#mulu)
+* The contract execution json file is[exContract.json](https://github.com/BaerChain/cpp-lsac/wiki/exContract)
+   * Put the contract address obtained above into the to field of the exContract.json file
+   * exContract.json: parameter description
+     ```
+     from     : [40 bytes] The address of the contract deployer when the contract is deployed, and the address of the caller when the contract is executed
+     to       : [40 bytes] Fill in 0 or empty when deploying the contract, and the contract address when executing the contract
+     value    : Value, default is 0
+     data     : Array structure
+                > type     : A value of 5 means deploying a contract, a value of 6 means calling a contract
+                > contract : The hash value of the method signature and encoding parameters, that is, the content of the input when deploying the contract and executing the contract
+     chainId  : Chain ID, which must be the same as the creation chainId
+     nonce    : +1 after each deployment and execution of the contract
+     gas      : Integer gas for transaction execution
+     gasPrice : The gasPrice integer used for each gas payment
+     ```
+*  Execute in the compilation directory, get cmdWallet execution file
+```
+cd cpp-lsac/build : Enter the directory
+cmake ..          : Execute instruction
+make              : Execute instruction
+cd cpp-lsac/build/wallet/cmdWallet : You can find the cmdWallet executable file just compiled in this directory
+```
+* Execute contract
+   * This test transfer function (the minimum unit of transfer is 1000 to the address 0xe523e7c59a0725afd08bc9751c89eed6f8e16dec)
+```
+./cmdWallet -j exContract.json -s 127.0.0.1:8081
+```
+* Return result
+```
+{
+   "id": 1,
+   "jsonrpc": "2.0",
+   "result": "0xdf4307f0fc67ba8f04c6c0153a4610c2c636e1f472359e8931a6994043a4306c"
+}
+```
+* According to the returned hash, query the contract address   [Back Dir](#mulu)
+```
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xdf4307f0fc67ba8f04c6c0153a4610c2c636e1f472359e8931a6994043a4306c"],"id":1}' http://127.0.0.1:8081
+```
+
+* Return result
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "blockHash": "0x9b9a0387e912bf1b56250473be2c22544f872f7b722d7a92daae599214d1c79a",
+        "blockNumber": 5211838,
+        "contractAddress": "0xf74444fd4868b6334ec5341cdc4ed8a1a247e6e3",
+        "cumulativeGasUsed": "0xc8af",
+        "from": "0x84db59804e311bdb6806cce6f82c4038b60456a1",
+        "gasUsed": "0xc8af",
+        "logs": [
+            {
+                "address": "0x709fb7a8e70b09bff61f7b0688f33de718ef6a10",
+                "blockHash": "0x9b9a0387e912bf1b56250473be2c22544f872f7b722d7a92daae599214d1c79a",
+                "blockNumber": 5211838,
+                "data": "0x00000000000000000000000000000000000000000000000000000000000003e8",
+                "logIndex": 0,
+                "polarity": false,
+                "topics": [
+                    "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+                    "0x000000000000000000000000e79fead329b69540142fabd881099c04424cc49f",
+                    "0x000000000000000000000000e523e7c59a0725afd08bc9751c89eed6f8e16dec"
+                ],
+                "transactionHash": "0xdf4307f0fc67ba8f04c6c0153a4610c2c636e1f472359e8931a6994043a4306c",
+                "transactionIndex": 0,
+                "type": "mined"
+            }
+        ],
+        "logsBloom": "0x00000000000000000000000001800000000000000000000000000000000000000200000200000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000008200000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000102000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "status": "1",
+        "to": "0x709fb7a8e70b09bff61f7b0688f33de718ef6a10",
+        "transactionHash": "0xdf4307f0fc67ba8f04c6c0153a4610c2c636e1f472359e8931a6994043a4306c",
+        "transactionIndex": 0
     }
-
-```
-
-### Deploy the contract and execute the contract method
-#### Deployment of contract
-* [remix](http://remix.ethereum.org), the ABI interface and contract binaries are compiled for the web page
-* Deploy the compiled contract, copy the input and replace the contract in the 'de_data.json' file above
-* Compile the wallet command
-```
-cd cpp-lsac/build
-make cmdWallwt
-```
-#### Execute the wallet
-* cd build/wallet/cmdWallet ('de_data.json' above and 'ex_data.json' below need to be in this directory or choose your own directory)
-* Sample input instructions (address and port as actually entered)
-```
-./cmdWallet -j ./de_data.json -s 10.0.6.122:33050
-```
-* result
-```
-{"id":1,"jsonrpc":"2.0","result":"0xb634ab1697c3f9b8dbc37a56cfc11c4b8dd45452cd2a6b734bd6e5b9f448ad99"}
-```
-#### Query the deployment contract result
-* Query the result for the transaction hash obtained above
-* command
-```
-curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xb634ab1697c3f9b8dbc37a56cfc11c4b8dd45452cd2a6b734bd6e5b9f448ad99"],"id":17}' http://10.0.6.122:33050
-```
-* result
-```
-{
-	"id": 1,
-	"jsonrpc": "2.0",
-	"result": {
-		"blockHash": "0xd1722db723bb279c03f473044d4ed0e32244ded6dc352d7aa9b43ac7a9ef5c9d",
-		"blockNumber": 768,
-		"contractAddress": "0xe28c6fea67e1e378509704b9842f809e8f2b3af6",
-		"cumulativeGasUsed": "0x533d9",
-		"from": "0xcccc7a30bf688c060524dfd759fe2627ed3387bc",
-		"gasUsed": "0x533d9",
-		"logs": [],
-		"logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-		"status": "1",
-		"to": "0x0000000000000000000000000000000000000000",
-		"transactionHash": "0xb634ab1697c3f9b8dbc37a56cfc11c4b8dd45452cd2a6b734bd6e5b9f448ad99",
-		"transactionIndex": 0
-	}
 }
 ```
-#### To execute the contract
-* To get the contract address "contractAddress" : "0xe28c6fea67e1e378509704b9842f809e8f2b3af6", used to set the contract execution ex_data. Json to field
-* The method of executing contract function can execute the same function on the online editor and get the content of input: 0x45653a6d ("contract": "0x45653a6d")
-* command
-```
-./cmdWallet -j ./exec_data.json -s 10.0.6.122:33050
-```
-* reslult
-```
-{
-    "id":1,
-    "jsonrpc":"2.0",
-    "result":"0x64ac6113595819824bd2a1ac0c97da24d998b6c6338a30e877f7ab460b390790"
-}
-```
-#### Query execution contract function result (emit event function query command)
-```
-curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x64ac6113595819824bd2a1ac0c97da24d998b6c6338a30e877f7ab460b390790"],"id":17}' http://10.0.6.122:33050
-```
-* result
-```
-{
-	"id": 1,
-	"jsonrpc": "2.0",
-	"result": {
-		"blockHash": "0xfd2ea19c305ee6c882fbb3f63122ea487e8edce5049f5543198e9f09572bbbe3",
-		"blockNumber": 778,
-		"contractAddress": "0xdb92c4305cbb536233ba72df3d822f7f5ab611c2",
-		"cumulativeGasUsed": "0x5f0b",
-		"from": "0xcccc7a30bf688c060524dfd759fe2627ed3387bc",
-		"gasUsed": "0x5f0b",
-		"logs": [{
-			"address": "0xe28c6fea67e1e378509704b9842f809e8f2b3af6",
-			"blockHash": "0xfd2ea19c305ee6c882fbb3f63122ea487e8edce5049f5543198e9f09572bbbe3",
-			"blockNumber": 778,
-			"data": "0x000000000000000000000000cccc7a30bf688c060524dfd759fe2627ed3387bc0000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000c48656c6c6f20576f726c64210000000000000000000000000000000000000000",
-			"logIndex": 0,
-			"polarity": false,
-			"topics": ["0x0df29a50b04a74cb4f41000f60d3d0f03a368c07e08d1ed2989948c1fc7ae508"],
-			"transactionHash": "0x64ac6113595819824bd2a1ac0c97da24d998b6c6338a30e877f7ab460b390790",
-			"transactionIndex": 0,
-			"type": "mined"
-		}],
-		"logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-		"status": "1",
-		"to": "0xe28c6fea67e1e378509704b9842f809e8f2b3af6",
-		"transactionHash": "0x64ac6113595819824bd2a1ac0c97da24d998b6c6338a30e877f7ab460b390790",
-		"transactionIndex": 0
-	}
-}
-```
-* Query execution contract function result (normal function query command)
+> From the returned results, you can see the logs of the successful transfer
 
-```
-curl -X POST --data '{"jsonrpc":"2.0","method":"brc_call","params":[{"from":"cccc7a30bf688c060524dfd759fe2627ed3387bc","to":"0xe28c6fea67e1e378509704b9842f809e8f2b3af6","data":"0xc15bae84"}, "latest"],"id":1}' http://10.0.5.40:8111
-```
-* result
-```
-{
-	"id": 1,
-	"jsonrpc": "2.0",
-	"result": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000c48656c6c6f20576f726c64210000000000000000000000000000000000000000"
-}
-```
 
-### ABI coding rules
-* As the example in the official document:
-
-[ABI coding rules](https://solidity.readthedocs.io/en/develop/abi-spec.html)
-
+<h6 id='mulu5'> </h6>
 
