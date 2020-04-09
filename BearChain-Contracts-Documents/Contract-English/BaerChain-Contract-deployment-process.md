@@ -1,6 +1,8 @@
 
+
 ##### [Back to home page directory](https://github.com/BaerChain/cpp-lsac/wiki/table-of-Contents)
-[Return to parent directory](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-Contract)
+
+##### [Return to parent directory](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-Contract)
 
 
 
