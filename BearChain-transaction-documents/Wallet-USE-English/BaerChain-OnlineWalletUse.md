@@ -115,8 +115,8 @@ Remarks: Note that you need to add '' to the outermost {} curly bracket, please 
 
 The request is in jsonrpc standard format, in which:
 * method            Interface name sign_transaction
-* params            Transaction json data, used here is: [Transfer transaction(brcTranscation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation))Detailed data description can be viewed,
-					If you want to execute other transactions, you can use other: [投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93(vote)),[挂单交易(pendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93(pendingOrder))
+* params            Transaction json data, used here is: [Transfer transaction(Transfer Transcation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BRC-Transcation)Detailed data description can be viewed,
+					If you want to execute other transactions, you can use other: [Vote Transaction](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-vote-transaction),[PendingOrder Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-cancelPendingOrder-transaction)
 
 
 <h6 id='mulu6'> </h6>
@@ -223,7 +223,7 @@ Remarks: Note that you need to add '' to the outermost {} curly bracket, please 
 * 3.3 Request parameter description  [Back Dir](#mulu)
    * The request is in jsonrpc standard format, in which:
    * method            Interface name sign_transaction_send
-   * params            Transaction json This use: [Transfer transaction(brcTranscation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation))You can view the detailed data description, if you want to execute other transactions, you can use other: [Voting transaction](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93(vote)),[挂单交易(pendingOrder)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93(pendingOrder))
+   * params            Transaction json This use: [Transfer transaction(Transfer Transcation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BRC-Transcation)You can view the detailed data description, if you want to execute other transactions, you can use other: [Vote Transaction](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-vote-transaction),[PendingOrder Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-pendingOrder-transaction)
 
 <h6 id='mulu11'> </h6>
 
