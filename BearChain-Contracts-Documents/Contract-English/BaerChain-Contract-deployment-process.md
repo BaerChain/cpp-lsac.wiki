@@ -15,6 +15,7 @@
 
 #### [2. Execute contract](#mulu4)
 
+#### [3. brc_call Call example](#mulu5)
 ---
 
 
@@ -198,10 +199,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","para
 
 <h6 id='mulu5'> </h6>
 
+### brc_call : Contract related data query		[Back Dir](#mulu)
 
-### 3 brc_call : 合约相关数据查询		[返回目录](#mulu)
-
-* 请求
+* request
 ```
 {
     "jsonrpc": "2.0",
@@ -218,21 +218,21 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","para
     "id": 1
 }
 ```
-* 指令示例
+* Instruction example
 ```
 curl -d '{"jsonrpc":"2.0","method":"brc_call","params":[{"from":"0xe79fead329b69540142fabd881099c04424cc49f","to":"0x6bb313a31fb23dd97d73d02217af51a515db2f41","data":"0x18160ddd", "chainid":"0x1"}, "latest"],"id":1}' http://127.0.0.1:8111
 ```
 
-* 参数说明
+* Instruction example
 ```
-method : 方法名
-params : 参数列表,32字节，块哈希
-         > from    : 调用合约者地址
-         > to      : 合约地址
-         > data    : 要查询合约相应功能函数的签名
-         > chainid : 链的chainId, 如: 测试网值为:0x1, 主网为:0xb
+method : Method name
+params : Parameter list, 32 bytes, block hash
+         > from    : Call contract address
+         > to      : Contract address
+         > data    : To query the signature of the corresponding function function of the contract
+         > chainid : The chainId of the chain, for example: the test net value is: 0x1, the main net value is: 0xb
 ```
-* 返回结果
+* Return result
 ```
 {
 	"id": 1,
@@ -241,7 +241,7 @@ params : 参数列表,32字节，块哈希
 }
 ```
 
-* 参数说明
+* Parameter Description
 ```
-result : 合约查询返回结果
+result : Contract query returns
 ```
