@@ -1262,7 +1262,7 @@ transactionsRoot : Block transaction total hash
 uncles           : Uncle Block
 ```
 
-* Note 1: The transfer input in transfer method 2 is empty, ie: "input": "" , 由[Transfer method 2](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-vote-transaction)
+* Note 1: The transfer input in transfer method 2 is empty, ie: "input": "" , please check [Transfer method 2](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BRC-Transcation#mulu2)
    ```
     "txdata": [{
         "from": "0xe79fead329b69540142fabd881099c04424cc49f",   => The address from which the transfer was initiated
@@ -1272,7 +1272,7 @@ uncles           : Uncle Block
         "type": "0x2"                                           => Transaction identification number, fixed at 0x2, indicating "brcTranscation" transfer transaction
     }]
    ```
-   * 2. 挂单 请参考[挂单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93-pendingOrder)
+   * 2. pendingOrder, please check [Pending order transaction](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-pendingOrder-transaction)
    ```
     "txdata": [{
         "buy_type": "0x0",                                     => Price type, 0 means market price, 1 means limit price
@@ -1284,7 +1284,7 @@ uncles           : Uncle Block
         "type": "0x3"                                          => Transaction identification number, fixed at 3, indicating pending order (pendingOrder)
     }]
    ```
-   * 3. 撤单 请参考[撤单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%92%A4%E5%8D%95%E4%BA%A4%E6%98%93-cancelPendingOrder#mulu)
+   * 3. cancelPendingOrder, please check [cancel Pending Order](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-cancelPendingOrder-transaction)
    ```
     "txdata": [{
         "cancelType": "0x3",				                                => Default value, fixed at 3
@@ -1292,7 +1292,7 @@ uncles           : Uncle Block
         "type":"0x4"   									=> Transaction identification number, fixed at 4, indicating cancellation of transaction
    }]
    ```
-   * 4. vote投票  请参考[vote投票交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93-vote)
+   * 4. vote, please check [Vote Transaction](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-vote-transaction)
    ```
    "txdata": [{
         "type":"0x1",                                              => Transaction identification number, the type is fixed at 1, indicating "vote" transaction
@@ -1418,10 +1418,10 @@ transactionsRoot : Block transaction root hash
 uncles           : Uncle Block
 ```
 
-* Note 1: The transfer input in transfer method 2 is empty, that is: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
+* Note 1: The transfer input in transfer method 2 is empty, that is: "input":"" , [Transfer method 2](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BRC-Transcation#mulu2)
 
 *Note 2: The data types parsed by txdata are    [Back Dir](#mulu)
-   * 1. 转账 请参考[转账交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation)
+   * 1. transfer, please check [Transfer Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BRC-Transcation)
    ```
     "txdata": [{
         "from": "0xe79fead329b69540142fabd881099c04424cc49f",   => The address from which the transfer was initiated
@@ -1431,7 +1431,7 @@ uncles           : Uncle Block
         "type": "0x2"                                           => Transaction identification number, fixed at 0x2, indicating "brcTranscation" transfer transaction
     }]
    ```
-   * 2. 挂单 请参考[挂单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93-pendingOrder)
+   * 2. pending order,  please check [PendingOrder Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-pendingOrder-transaction)
    ```
     "txdata": [{
         "buy_type": "0x0",                                     => Price type, 0 means market price, 1 means limit price
@@ -1444,7 +1444,7 @@ uncles           : Uncle Block
         "type": "0x3"                                          => Transaction identification number, fixed at 3, indicating pending order (pendingOrder)
     }]
    ```
-   * 3. 撤单 请参考[撤单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%92%A4%E5%8D%95%E4%BA%A4%E6%98%93-cancelPendingOrder#mulu)
+   * 3. cancel pending order, please check [CancelPendingOrder Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-cancelPendingOrder-transaction)
    ```
     "txdata": [{
         "cancelType": "0x3",				                                => Default value, fixed at 3
@@ -1452,7 +1452,7 @@ uncles           : Uncle Block
         "type":"0x4"   									=> Transaction identification number, fixed at 4, indicating cancellation of transaction
    }]
    ```
-   * 4. vote投票  请参考[vote投票交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93-vote)
+   * 4. vote, please check [Vote Transaction](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-vote-transaction)
    ```
    "txdata": [{
         "type":"0x1",                                              => Transaction identification number, the type is fixed at 1, indicating vote transaction
@@ -1531,10 +1531,10 @@ transactionIndex : Transaction number in the block
 txdata           : The input data of the transaction is parsed, and the contract is not parsed.In this case, the analysis can be known as a transfer transaction. The specific parsed data is subject to the actual return.For details, please see Note 2
 value            : Numerical value
 ```
-* 备注1: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
+* Note 1: The transfer input in transfer method 2 is empty, that is: "input":"", please check [Transfer method 2 ](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BRC-Transcation#mulu2)
 
-* 备注2: txdata解析的数据类型有    [返回目录](#mulu)
-   * 1. 转账 请参考[转账交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation)
+* Note 2: The data type parsed by txdata   [Back Dir](#mulu)
+   * 1. transafer, please check[Transfer Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BRC-Transcation)
    ```
     "txdata": [{
         "from": "0xe79fead329b69540142fabd881099c04424cc49f",   => The address from which the transfer was initiated
@@ -1544,7 +1544,7 @@ value            : Numerical value
         "type": "0x2"                                           => Transaction identification number, fixed at 0x2, indicating "brcTranscation" transfer transaction
     }]
    ```
-   * 2. 挂单 请参考[挂单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93-pendingOrder)
+   * 2. pending order transcation, please check[PendingOrder Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-pendingOrder-transaction)
    ```
     "txdata": [{
         "buy_type": "0x0",                                     => Price type, 0 means market price, 1 means limit price
@@ -1556,7 +1556,7 @@ value            : Numerical value
         "type": "0x3"                                          => Transaction identification number, fixed at 3, indicating pending order (pendingOrder)
     }]
    ```
-   * 3. 撤单 请参考[撤单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%92%A4%E5%8D%95%E4%BA%A4%E6%98%93-cancelPendingOrder#mulu)
+   * 3. cancel pending order, please check [CancelPendingOrder Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-cancelPendingOrder-transaction)
    ```
     "txdata": [{
         "cancelType": "0x3",				                                => Default value, fixed at 3
@@ -1564,7 +1564,7 @@ value            : Numerical value
         "type":"0x4"   									=> Transaction identification number, fixed at 4, indicating cancellation of transaction
    }]
    ```
-   * 4. vote投票  请参考[vote投票交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93-vote)
+   * 4. vote, please check[Vote Transaction](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-vote-transaction)
    ```
    "txdata": [{
         "type":"0x1",                                              => Transaction identification number, the type is fixed at 1, indicating vote transaction
@@ -1642,10 +1642,10 @@ transactionIndex : Transaction number in the block
 txdata           : The input data of the transaction is parsed, and the contract is not parsed.In this case, the analysis can be known as a transfer transaction. The specific parsed data is subject to the actual return.For details, please see Note 2
 value            : Numerical value
 ```
-* 备注1: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
+* Note 1: The transfer input in transfer method 2 is empty, that is: "input":"", please chceck [Transfer method 2](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BRC-Transcation#mulu2)
 
-* 备注2: txdata解析的数据类型有    [返回目录](#mulu)
-   * 1. 转账 请参考[转账交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation)
+* Note 2: The data type parsed by txdata    [Back Dir](#mulu)
+   * 1. transfer  please check[Transfer Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BRC-Transcation)
    ```
     "txdata": [{
         "from": "0xe79fead329b69540142fabd881099c04424cc49f",   => The address from which the transfer was initiated
@@ -1655,7 +1655,7 @@ value            : Numerical value
         "type": "0x2"                                           => Transaction identification number, fixed at 0x2, indicating "brcTranscation" transfer transaction
     }]
    ```
-   * 2. 挂单 请参考[挂单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93-pendingOrder)
+   * 2. pending order  please check[PendingOrder Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-pendingOrder-transaction)
    ```
     "txdata": [{
         "buy_type": "0x0",                                     => Price type, 0 means market price, 1 means limit price
@@ -1667,7 +1667,7 @@ value            : Numerical value
         "type": "0x3"                                          => Transaction identification number, fixed at 3, indicating pending order (pendingOrder)
     }]
    ```
-   * 3. 撤单 请参考[撤单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%92%A4%E5%8D%95%E4%BA%A4%E6%98%93-cancelPendingOrder#mulu)
+   * 3. cancel pending order, please check[CancelPendingOrder Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-cancelPendingOrder-transaction)
    ```
     "txdata": [{
         "cancelType": "0x3",				                                => Default value, fixed at 3
@@ -1675,7 +1675,7 @@ value            : Numerical value
         "type":"0x4"   									=> Transaction identification number, fixed at 4, indicating cancellation of transaction
    }]
    ```
-   * 4. vote投票  请参考[vote投票交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93-vote)
+   * 4. vote, please check[Vote Transaction](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-vote-transaction)
    ```
    "txdata": [{
         "type":"0x1",                                              => Transaction identification number, the type is fixed at 1, indicating vote transaction
@@ -1754,10 +1754,10 @@ txdata           : The input data of the transaction is parsed, and the contract
 value            : Numerical value
 ```
 
-* 备注1: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
+* Note 1: The transfer input in transfer method 2 is empty, that is : "input":"", please chceck [Transfer method 2]( https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BRC-Transcation)
 
-* 备注2: txdata解析的数据类型有    [返回目录](#mulu)
-   * 1. 转账 请参考[转账交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation)
+* Note 2: The data type parsed by txdata    [Back Dir](#mulu)
+   * 1. transfer, please check[Transfer Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BRC-Transcation)
    ```
     "txdata": [{
         "from": "0xe79fead329b69540142fabd881099c04424cc49f",   => The address from which the transfer was initiated
@@ -1767,7 +1767,7 @@ value            : Numerical value
         "type": "0x2"                                           => Transaction identification number, fixed at 0x2, indicating brcTranscation transfer transaction
     }]
    ```
-   * 2. 挂单 请参考[挂单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93-pendingOrder)
+   * 2. pending order, please check[PendingOrder Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-pendingOrder-transaction)
    ```
     "txdata": [{
         "buy_type": "0x0",                                     => Price type, 0 means market price, 1 means limit price
@@ -1779,7 +1779,7 @@ value            : Numerical value
         "type": "0x3"                                          => Transaction identification number, fixed at 3, indicating pending order (pendingOrder)
     }]
    ```
-   * 3. 撤单 请参考[撤单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%92%A4%E5%8D%95%E4%BA%A4%E6%98%93-cancelPendingOrder#mulu)
+   * 3. cancel pending order, please check[CancelPendingOrder Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-cancelPendingOrder-transaction)
    ```
     "txdata": [{
         "cancelType": "0x3",				                                => Default value, fixed at 3
@@ -1787,7 +1787,7 @@ value            : Numerical value
         "type":"0x4"   									=> Transaction identification number, fixed at 4, indicating cancellation of transaction
    }]
    ```
-   * 4. vote投票  请参考[vote投票交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93-vote)
+   * 4. vote, please check[Vote Transaction](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-vote-transaction)
    ```
    "txdata": [{
         "type":"0x1",                                              => Transaction identification number, the type is fixed at 1, indicating vote transaction
@@ -1906,7 +1906,7 @@ transactions     : Block contains transactions
 transactionsRoot : Block transaction total hash
 uncles           : Uncle Block
 ```
-* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
+* Remarks: The transfer input by transfer method 2 is empty, that is : "input":"", please chceck [Transfer method 2]( https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BRC-Transcation)
 
 
 <h6 id='rpc28'> </h6>
@@ -2005,7 +2005,7 @@ transactionIndex : Transaction number in the block
 value            : Numerical value
 ```
 
-* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
+* Remarks: The transfer input by transfer method 2 is empty, that is: "input":"", please chceck [Transfer method 2]( https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BRC-Transcation)
 
 
 <h6 id='rpc30'> </h6>
@@ -2067,7 +2067,7 @@ to               : Fixed address
 transactionIndex : Transaction number in the block
 value		     : Numerical value
 ```
-* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
+* Remarks: The transfer input by transfer method 2 is empty, that is : "input":"" , please chceck [Transfer method 2]( https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BRC-Transcation)
 
 
 <h6 id='rpc31'> </h6>
@@ -2130,12 +2130,12 @@ to               : Fixed address
 transactionIndex : Transaction number in the block
 value		     : Numerical value
 ```
-* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
+* Remarks: The transfer input by transfer method 2 is empty, that is : "input":"", please chceck [Transfer method 2]( https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BRC-Transcation)
 
 
 <h6 id='rpc32'> </h6>
 
-### brc_getTransactionCount : Returns the number of transactions at the specified address		[返回目录](#mulu)
+### brc_getTransactionCount : Returns the number of transactions at the specified address		[Back Dir](#mulu)
 
 * Request
 ```
@@ -2149,7 +2149,7 @@ curl -d '{"jsonrpc":"2.0","method":"brc_getTransactionCount","params":["cccc7a30
 * Parameter Description
 ```
 method : Method name
-params : 参数列表,数组结构
+params : Parameter list, array structure
          > Array Table 0: Address to be queried
          > Array Table 1: Real block height, default latest
 ```
@@ -2225,7 +2225,7 @@ result : Returns the number of uncles in the specified block
     "id": 1
 }
 ```
-* 指令示例
+* Instruction example
 ```
 curl -d '{"jsonrpc":"2.0","method":"brc_call","params":[{"from":"0xe79fead329b69540142fabd881099c04424cc49f","to":"0x6bb313a31fb23dd97d73d02217af51a515db2f41","data":"0x18160ddd", "chainid":"0x1"}, "latest"],"id":1}' http://127.0.0.1:8111
 ```
@@ -2302,7 +2302,7 @@ estimateGasUsed : Estimated payment amount of gas
 * Supplementary explanation
 > If the transfer is empty, the following instruction
 ```
- curl -d '{"jsonrpc":"2.0","method":"brc_estimateGasUsed","params":[{"from":"0x695193772208fb21b8cae0096ddea871d74e82cb","to":"0xe79fead329b69540142fabd881099c04424cc49f","value":"0x5f5e100","data":""}],"id":17}' http://127.0.0.1:8111 
+ curl -d '{"jsonrpc":"2.0","method":"brc_estimateGasUsed","params":[{"from":"0x695193772208fb21b8cae0096ddea871d74e82cb","to":"0xe79fead329b69540142fabd881099c04424cc49f","value":"0x5f5e100","data":""}],"id":17}' http://127.0.0.1:8111
 ```
 
 * Return result
