@@ -10,4 +10,4 @@
 * [BaerChain RPC Interface Document](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-RPCInterfaceDocument)
 * [BaerChain Contract](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-Contract)
 * [BaerChain Wallet Usage Guide](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-WalletUsageGuide)
-* [BaerChain-Common Question](https://github.com/BaerChain/cpp-lsac/wiki/BearChain-QuestionAndAnswer)
+* [BaerChain Common Question](https://github.com/BaerChain/cpp-lsac/wiki/BearChain-QuestionAndAnswer)
