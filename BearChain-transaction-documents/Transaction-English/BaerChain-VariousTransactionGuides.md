@@ -7,4 +7,5 @@
 * [BaerChain PendingOrder Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-pendingOrder-transaction)
 * [BaerChain CancelPendingOrder Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-cancelPendingOrder-transaction)
 * [BaerChain Receive Income Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-get_received)
+* [BaerChain Automated Cookie Transfer Transcation](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-autoTransaction)
 
