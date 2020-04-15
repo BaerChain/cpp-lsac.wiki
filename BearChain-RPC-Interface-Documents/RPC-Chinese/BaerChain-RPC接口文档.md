@@ -21,6 +21,7 @@
 [brc_getTransactionCount](#rpc32)|[brc_getTransactionDetialByHash](#rpc26)|[brc_getUncleCountByBlockHash](#rpc33)
 | |[brc_call](#rpc36)|
 | |[brc_estimateGasUsed](#rpc37)|
+| |[brc_getGasPrice](#rpc38)|
 
 
 <h6 id='rpc1'> </h6>
@@ -2318,5 +2319,41 @@ estimateGasUsed : gas的预估支付数量
 ```
 
 
+<h6 id='rpc38'> </h6>
 
+### brc_getGasPrice : 查询当前区块高度的gasprice限制
 
+* 请求
+```
+{"jsonrpc":"2.0","method":"brc_getGasPrice","params":["latest"],"id":17}
+```
+* 指令示例
+```
+ curl -d '{"jsonrpc":"2.0","method":"brc_getGasPrice","params":["latest"],"id":17}' http://127.0.0.1:8111
+```
+
+* 参数说明
+```
+method : 方法名
+params : 参数列表，区块高度，填当前最新高度latest
+```
+
+* 返回结果
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "fastGasPrice": "0xf",
+        "minimumGasPrice": "0xa",
+        "recommendGasPrice": "0xc"
+    }
+}
+```
+
+* 参数说明
+```
+minimumGasPrice   ： 当前高度需求的gas最低单价
+recommendGasPrice ： 当前高度推荐使用的gas单价
+fastGasPrice      ： 当前高度最快打包使用的gas单价
+```

@@ -21,6 +21,7 @@ AccountTx|TxQueryAndAnalyse|BlockInfo
 [brc_getTransactionCount](#rpc32)|[brc_getTransactionDetialByHash](#rpc26)|[brc_getUncleCountByBlockHash](#rpc33)
 | |[brc_call](#rpc36)|
 | |[brc_estimateGasUsed](#rpc37)|
+| |[brc_getGasPrice](#rpc38)|
 
 
 <h6 id='rpc1'> </h6>
@@ -2317,5 +2318,42 @@ estimateGasUsed : Estimated payment amount of gas
 ```
 
 
+<h6 id='rpc37'> </h6>
 
+### brc_getGasPrice : Query the gasprice limit of the current block height
 
+* Request
+```
+{"jsonrpc":"2.0","method":"brc_getGasPrice","params":["latest"],"id":17}
+```
+
+* Instruction example
+```
+ curl -d '{"jsonrpc":"2.0","method":"brc_getGasPrice","params":["latest"],"id":17}' http://127.0.0.1:8111
+```
+
+* Parameter Description
+```
+method : Method name
+params : Parameter list, block height, fill in the latest height
+```
+
+* Return result
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "fastGasPrice": "0xf",
+        "minimumGasPrice": "0xa",
+        "recommendGasPrice": "0xc"
+    }
+}
+```
+
+* Parameter Description
+```
+minimumGasPrice   : The lowest unit price of gas currently in high demand
+recommendGasPrice : The currently highly recommended unit price of gas
+fastGasPrice      : The unit price of gas that is currently the fastest packed
+```
