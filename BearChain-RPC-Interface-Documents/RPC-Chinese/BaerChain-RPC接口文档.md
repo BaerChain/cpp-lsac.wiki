@@ -2321,7 +2321,7 @@ estimateGasUsed : gas的预估支付数量
 
 <h6 id='rpc38'> </h6>
 
-### brc_getGasPrice : 查询当前区块高度的gasprice限制
+### brc_getGasPrice : 查询当前区块高度的gasprice限制 [返回目录](#mulu)
 
 * 请求
 ```

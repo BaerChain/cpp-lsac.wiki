@@ -2320,7 +2320,7 @@ estimateGasUsed : Estimated payment amount of gas
 
 <h6 id='rpc37'> </h6>
 
-### brc_getGasPrice : Query the gasprice limit of the current block height
+### brc_getGasPrice : Query the gasprice limit of the current block height  [Back Dir](#mulu)
 
 * Request
 ```
