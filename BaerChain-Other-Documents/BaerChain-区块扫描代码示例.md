@@ -1,4 +1,4 @@
-## 扫描区块示例扫描区块示例
+## 扫描区块示例
 
 ##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
 
@@ -13,17 +13,6 @@
 
 #### 1. 扫块代码示例   [返回目录](#mulu)
 ```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"io/ioutil"
-	"net/http"
-	"time"
-)
-
 func postMsg(msg string, ip string) []byte {
 	cli := &http.Client{
 		Timeout: 200 * time.Second,
@@ -48,13 +37,11 @@ func postMsg(msg string, ip string) []byte {
 	return rcv
 }
 
-
-
 func main() {
 	// curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["0xc", true],"id":1}' http://127.0.0.1:8111
 	var msg string = `{"jsonrpc":"2.0","method":"brc_getBlockByNumber","params":["0x51", true],"id":1}`
 	// ip为rpc的接口的地址
-    ip := "http://127.0.0.1:8111"
+	ip := "http://127.0.0.1:8111"
 	recv := postMsg(msg, ip)
 	fmt.Println(string(recv))
 
@@ -70,13 +57,13 @@ func main() {
 	txCount := len(jsonTx)
 	for i := 0; i < txCount; i++ {
 		tx := jsonTx[i].(map[string]interface{})
-        
-        // to为空表示创建合约
+
+		// to为空表示创建合约
 		if tx["to"] == nil {
 			fmt.Println("创建合约")
 		} else if tx["to"] == "0x00000000000000000000000000000000766f7465" { // data中为交易
 			fmt.Println("data交易")
-            // 暂时调用rpc接口来解析input内容
+			// 暂时调用rpc接口来解析input内容
 			// curl -d '{"jsonrpc":"2.0","method":"brc_getAnalysisData","params":["0xf864b1f00294e79fead329b69540142fabd881099c04424cc49f94042610e447c94ff0824b7aa89fab123930edc8050183010000b1f00294e79fead329b69540142fabd881099c04424cc49f94eee227766ba28fa6abc9ec8fea0c56188bbd54c50183010000"],"id":1}' http://127.0.0.1:8111
 			var getAnalysisData string = `{"jsonrpc":"2.0","method":"brc_getAnalysisData","params":["` +
 				tx["input"].(string) + `"],"id":1}`
@@ -97,42 +84,65 @@ func main() {
 					fmt.Println("第", i, "个批量转账转出账户为：", ownTx["from"].(string))
 					fmt.Println("第", i, "个批量转账转入账户为：", ownTx["to"].(string))
 					fmt.Println("第", i, "个批量转账交易金额为：", ownTx["transcation_numbers"].(string))
+
 				} else if ownTx["type"] == "0x1" {
-                    fmt.Println("投票")
+					fmt.Println("投票")
+
 				} else if ownTx["type"] == "0x3" {
-                    fmt.Println("挂单")
-                    if ownTx["pendingorder_type"] == "0x1" {
-                        fmt.Println("卖")
-                    } else if ownTx["pendingorder_type"] == "0x2" {
-                        fmt.Println("买")
-                    }
-		    if ownTx["token_type"] == "0x1" {
-			fmt.Println("cookie")
-		    }
-                    if ownTx["buy_type"] == "0x0" {
-                        fmt.Println("市价")
-                    } else if ownTx["buy_type"] == "0x1" {
-                        fmt.Println("限价")
-                    } 
-		} else if ownTx["type"] == "0x4" {
-                    fmt.Println("撤单")		
-		}
-		}
+					fmt.Println("挂单")
+					if ownTx["pendingorder_type"] == "0x1" {
+						fmt.Println("卖")
+					} else if ownTx["pendingorder_type"] == "0x2" {
+						fmt.Println("买")
+					}
+					if ownTx["token_type"] == "0x1" {
+						fmt.Println("cookie")
+					}
+					if ownTx["buy_type"] == "0x0" {
+						fmt.Println("市价")
+					} else if ownTx["buy_type"] == "0x1" {
+						fmt.Println("限价")
+					}
+
+				} else if ownTx["type"] == "0x4" {
+					fmt.Println("撤单")
+
+				} else if ownTx["type"] == "0x8" {
+					fmt.Println("领取收益")
+					if ownTx["m_receivingType"] == 1 {
+						fmt.Println("表示领取出块收益")
+					} else if ownTx["m_receivingType"] == 2 {
+						fmt.Println("表示领取撮合系统的收益")
+					}
+
+				} else if ownTx["type"] == "0x9" {
+					fmt.Println("自动兑换cookie的转账")
+					if ownTx["m_autoExType"] == 1 {
+						fmt.Println("表示交易发起地址指定自己用BRC兑换cookie，且交易手续费用由自己支付")
+					} else if ownTx["m_autoExType"] == 2 {
+						fmt.Println("表示交易发起地址指定被转账地址用BRC兑换cookie，且交易手续费用由被转账地址支付")
+					}
+
+					fmt.Println("用于兑换cookie的BRC数量为:", ownTx["autoExNum"].(string))
+					fmt.Println("表示转账BRC的数量为:", ownTx["transferNum"].(string))
+					fmt.Println("发起转账交易的地址为:", ownTx["from"].(string))
+					fmt.Println("接受转账的地址为:", ownTx["to"].(string))
+				}
+			}
 		} else {
-            // value为0时，就为调用合约
-    		if tx["value"] == "0x0" {
-    			fmt.Println("调用合约")
-    		} else { // value不为0时，就是转账交易
-    			fmt.Println("转出账户为：", tx["from"].(string))
-    			fmt.Println("转入账户为：", tx["to"].(string))
-    			fmt.Println("交易金额为：", tx["value"].(string))
-    		}
+			// input不为""时，就为调用合约
+			if tx["input"] != "" {
+				fmt.Println("调用合约")
+			} else if tx["input"] == "" { // input为""时，就是转账交易
+				fmt.Println("转出账户为：", tx["from"].(string))
+				fmt.Println("转入账户为：", tx["to"].(string))
+				fmt.Println("交易金额为：", tx["value"].(string))
+			}
 		}
-        fmt.Println()
+		fmt.Println()
 	}
-	
-	
 }
+
 ```
 
 <h6 id='mulu2'> <h6>
@@ -283,10 +293,10 @@ func main() {
 			}
 		}
 	} else {
-        // value为0时，就为调用合约
-    	if iptResultMap["value"] == "0x0" {
+        // input不为""时，就为调用合约
+    	if iptResultMap["input"] != "" {
     		fmt.Println("调用合约")
-    	} else { // value不为0时，就是原来的转账交易
+    	} else { // input为""时，就是原来的转账交易
     		fmt.Println("转出账户为：", iptResultMap["from"].(string))
     		fmt.Println("转入账户为：", iptResultMap["to"].(string))
     		fmt.Println("交易金额为：", iptResultMap["value"].(string))
