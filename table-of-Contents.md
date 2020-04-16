@@ -10,4 +10,5 @@
 * [BaerChain RPC Interface Document](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-RPCInterfaceDocument)
 * [BaerChain Contract](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-Contract)
 * [BaerChain Wallet Usage Guide](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-WalletUsageGuide)
+* [Scan block code example](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-Block-Scan-Code-Example)
 * [BaerChain Common Question](https://github.com/BaerChain/cpp-lsac/wiki/BearChain-QuestionAndAnswer)
