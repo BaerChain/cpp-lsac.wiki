@@ -2355,5 +2355,5 @@ params : 参数列表，区块高度，填当前最新高度latest
 ```
 minimumGasPrice   ： 当前高度需求的gas最低单价
 recommendGasPrice ： 当前高度推荐使用的gas单价
-fastGasPrice      ： 当前高度最快打包使用的gas单价
+fastGasPrice      ： 当前高度快速打包使用的gas单价
 ```

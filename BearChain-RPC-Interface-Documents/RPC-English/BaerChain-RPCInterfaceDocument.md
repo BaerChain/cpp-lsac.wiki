@@ -2355,5 +2355,5 @@ params : Parameter list, block height, fill in the latest height
 ```
 minimumGasPrice   : The lowest unit price of gas currently in high demand
 recommendGasPrice : The currently highly recommended unit price of gas
-fastGasPrice      : The unit price of gas that is currently the fastest packed
+fastGasPrice      : The current unit price of gas used for high-speed packaging
 ```
