@@ -11,6 +11,7 @@ Vote|Match|BlockInfo
 [brc_getElector](#rpc2)|[brc_getPendingOrderPoolForAddr](#rpc6)|[brc_chainId](#rpc15)
 [brc_getObtainVote](#rpc3)|[brc_getSuccessPendingOrder](#rpc7)|[brc_protocolVersion](#rpc16)
 [brc_getVoted](#rpc4)|[brc_getSuccessPendingOrderForAddr](#rpc8)|[brc_gasPrice](#rpc17)
+[brc_getPreviousRoundVoted](#rpc39)||
 AccountTx|TxQueryAndAnalyse|BlockInfo
 [brc_getQueryBlockReward](#rpc9)|[brc_getAnalysisData](#rpc20)|[brc_coinbase](#rpc18)
 [brc_getQueryExchangeReward](#rpc10)|[brc_inspectTransaction](#rpc21)|[brc_getBlockByHash](#rpc19)
@@ -197,6 +198,63 @@ vote            : Voting array, showing which addresses to vote for
                   > address   : Voted address
                   > voted_num : Number of votes cast by other addresses
 ```
+
+
+<h6 id='rpc39'> </h6>
+
+### brc_getPreviousRoundVoted Get the voting information of the last round of the specified account [Back Dir](#mulu)
+
+* Require
+```json
+{"jsonrpc":"2.0","id":1,"method":"brc_getPreviousRoundVoted","params":["e79fead329b69540142fabd881099c04424cc49f","latest"]}
+```
+* Instruction example
+```json
+curl -d '{"jsonrpc":"2.0","id":1,"method":"brc_getPreviousRoundVoted","params":["e79fead329b69540142fabd881099c04424cc49f","latest"]}' http://127.0.0.1:8081
+```
+
+* Parameter Description
+```
+method : Method name
+params : Parameter list, array structure, the data in [] is string, this method only needs two parameters：
+         > Array subscript 0: string, specify account address
+         > Array subscript 1: string, specify block height
+```
+
+* Return result
+```json
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "total_voted_num": "0xeb4",
+        "vote": [
+            {
+                "address": "0x042610e447c94ff0824b7aa89fab123930edc805",
+                "voted_num": "0x442"
+            },
+            {
+                "address": "0x13983060375a38574b0d06d4d84c705db178b631",
+                "voted_num": "0x4b"
+            },
+            {
+                "address": "0x482e491c48d6f6138b181318faa191f71054d0b5",
+                "voted_num": "0x3e8"
+            },
+            {
+                "address": "0x6e8c3d142894db1e06a026497f6b506c49069908",
+                "voted_num": "0x2bc"
+            },
+            {
+                "address": "0xe5f126586d74007dadecb8321123b4c66b90611d",
+                "voted_num": "0x383"
+            }
+        ]
+    }
+}
+```
+
+
 
 
 <h6 id='rpc5'> </h6>

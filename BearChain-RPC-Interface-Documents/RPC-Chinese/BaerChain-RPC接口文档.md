@@ -216,9 +216,9 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"brc_getPreviousRoundVoted","params":[
 * 参数说明
 ```
 method : 方法名
-params : 参数列表，[]中的数据为string , 本方法只需要两个参数：
-				第一个：string 指定账户地址
-				第二个：string 指定高度
+params : 参数列表，数组结构，[]中的数据为string, 本方法只需要两个参数：
+         > 数组下标0：string 指定账户地址
+         > 数组下标1：string 指定高度
 ```
 
 * 返回结果
