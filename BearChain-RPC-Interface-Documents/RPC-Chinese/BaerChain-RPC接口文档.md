@@ -158,7 +158,7 @@ obtain_vote : 该地址总得票数
 
 <h6 id='rpc4'> </h6>
 
-### brc_getVoted : 查询当前轮的投票情况		[返回目录](#mulu)
+### brc_getVoted : 查询指定账户当前轮的投票信息		[返回目录](#mulu)
 * 请求
 ```
 {"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}
@@ -197,6 +197,61 @@ total_voted_num : 总投出票数
 vote            : 投票数组，显示给哪些地址投票信息
                   > address   : 被投票的地址 
                   > voted_num : 被投票的数量
+```
+
+<h6 id='rpc39'> </h6>
+
+
+### brc_getPreviousRoundVoted 获取指定账户上轮投票信息 [返回目录](#mulu)
+
+* 请求
+```json
+{"jsonrpc":"2.0","id":1,"method":"brc_getPreviousRoundVoted","params":["e79fead329b69540142fabd881099c04424cc49f","latest"]}
+```
+* 指令示例
+```json
+curl -d '{"jsonrpc":"2.0","id":1,"method":"brc_getPreviousRoundVoted","params":["e79fead329b69540142fabd881099c04424cc49f","latest"]}' http://127.0.0.1:8081
+```
+
+* 参数说明
+```
+method : 方法名
+params : 参数列表，[]中的数据为string , 本方法只需要两个参数：
+				第一个：string 指定账户地址
+				第二个：string 指定高度
+```
+
+* 返回结果
+```json
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "total_voted_num": "0xeb4",
+        "vote": [
+            {
+                "address": "0x042610e447c94ff0824b7aa89fab123930edc805",
+                "voted_num": "0x442"
+            },
+            {
+                "address": "0x13983060375a38574b0d06d4d84c705db178b631",
+                "voted_num": "0x4b"
+            },
+            {
+                "address": "0x482e491c48d6f6138b181318faa191f71054d0b5",
+                "voted_num": "0x3e8"
+            },
+            {
+                "address": "0x6e8c3d142894db1e06a026497f6b506c49069908",
+                "voted_num": "0x2bc"
+            },
+            {
+                "address": "0xe5f126586d74007dadecb8321123b4c66b90611d",
+                "voted_num": "0x383"
+            }
+        ]
+    }
+}
 ```
 
 
@@ -264,58 +319,6 @@ source_amount    : 总共挂出数量（8位精度，如：卖2个Cookie，则�
 token_amount     : 未成交的数量（8位精度，如：未成交数量为1.8个，则是180000000）
 ```
 
-
-<h6 id='rpc39'> </h6>
-
-
-### brc_getPreviousRoundVoted 获取指定账户上轮投票信息 [返回目录](#mulu)
-
-* 请求
-```json
-{"jsonrpc":"2.0","id":1,"method":"brc_getPreviousRoundVoted","params":["e79fead329b69540142fabd881099c04424cc49f","latest"]}
-```
-* 指令示例
-```json
-curl -d '{"jsonrpc":"2.0","id":1,"method":"brc_getPreviousRoundVoted","params":["e79fead329b69540142fabd881099c04424cc49f","latest"]}' http://127.0.0.1:8081
-```
-* 参数说明
-method : 方法名
-params : 参数列表，[]中的数据为string , 本方法只需要两个参数：
-				第一个：string 指定账户地址
-				第二个：string 指定高度
-
-* 返回结果
-```json
-{
-    "id": 1,
-    "jsonrpc": "2.0",
-    "result": {
-        "total_voted_num": "0xeb4",
-        "vote": [
-            {
-                "address": "0x042610e447c94ff0824b7aa89fab123930edc805",
-                "voted_num": "0x442"
-            },
-            {
-                "address": "0x13983060375a38574b0d06d4d84c705db178b631",
-                "voted_num": "0x4b"
-            },
-            {
-                "address": "0x482e491c48d6f6138b181318faa191f71054d0b5",
-                "voted_num": "0x3e8"
-            },
-            {
-                "address": "0x6e8c3d142894db1e06a026497f6b506c49069908",
-                "voted_num": "0x2bc"
-            },
-            {
-                "address": "0xe5f126586d74007dadecb8321123b4c66b90611d",
-                "voted_num": "0x383"
-            }
-        ]
-    }
-}
-```
 
 
 <h6 id='rpc6'> </h6>
