@@ -11,6 +11,7 @@
 [brc_getElector](#rpc2)|[brc_getPendingOrderPoolForAddr](#rpc6)|[brc_chainId](#rpc15)
 [brc_getObtainVote](#rpc3)|[brc_getSuccessPendingOrder](#rpc7)|[brc_protocolVersion](#rpc16)
 [brc_getVoted](#rpc4)|[brc_getSuccessPendingOrderForAddr](#rpc8)|[brc_gasPrice](#rpc17)
+[brc_getPreviousRoundVoted](#rpc39)||
 账户交易|交易数据查询解析|区块信息 
 [brc_getQueryBlockReward](#rpc9)|[brc_getAnalysisData](#rpc20)|[brc_coinbase](#rpc18)
 [brc_getQueryExchangeReward](#rpc10)|[brc_inspectTransaction](#rpc21)|[brc_getBlockByHash](#rpc19)
@@ -157,7 +158,7 @@ obtain_vote : 该地址总得票数
 
 <h6 id='rpc4'> </h6>
 
-### brc_getVoted : 查询指定账号的投票情况		[返回目录](#mulu)
+### brc_getVoted : 查询当前轮的投票情况		[返回目录](#mulu)
 * 请求
 ```
 {"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}
@@ -261,6 +262,59 @@ order_type       : 买卖类型，buy表示买，sell表示卖
 price            : 单价 (8位精度，如：单价为2，那么则输入200000000)
 source_amount    : 总共挂出数量（8位精度，如：卖2个Cookie，则是200000000）
 token_amount     : 未成交的数量（8位精度，如：未成交数量为1.8个，则是180000000）
+```
+
+
+<h6 id='rpc39'> </h6>
+
+
+### brc_getPreviousRoundVoted 获取指定账户上轮投票信息 [返回目录](#mulu)
+
+* 请求
+```json
+{"jsonrpc":"2.0","id":1,"method":"brc_getPreviousRoundVoted","params":["e79fead329b69540142fabd881099c04424cc49f","latest"]}
+```
+* 指令示例
+```json
+curl -d '{"jsonrpc":"2.0","id":1,"method":"brc_getPreviousRoundVoted","params":["e79fead329b69540142fabd881099c04424cc49f","latest"]}' http://127.0.0.1:8081
+```
+* 参数说明
+method : 方法名
+params : 参数列表，[]中的数据为string , 本方法只需要两个参数：
+				第一个：string 指定账户地址
+				第二个：string 指定高度
+
+* 返回结果
+```json
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "total_voted_num": "0xeb4",
+        "vote": [
+            {
+                "address": "0x042610e447c94ff0824b7aa89fab123930edc805",
+                "voted_num": "0x442"
+            },
+            {
+                "address": "0x13983060375a38574b0d06d4d84c705db178b631",
+                "voted_num": "0x4b"
+            },
+            {
+                "address": "0x482e491c48d6f6138b181318faa191f71054d0b5",
+                "voted_num": "0x3e8"
+            },
+            {
+                "address": "0x6e8c3d142894db1e06a026497f6b506c49069908",
+                "voted_num": "0x2bc"
+            },
+            {
+                "address": "0xe5f126586d74007dadecb8321123b4c66b90611d",
+                "voted_num": "0x383"
+            }
+        ]
+    }
+}
 ```
 
 
