@@ -296,7 +296,7 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"sign_transaction_send","params":{ "pa
 
 * 4.1 指令示例 [返回目录](#mulu)
 ```
-curl -d '{"jsonrpc":"2.0","method":"new_address","params":["2"],"id":1}' http://127.0.0.1:8111
+curl -d '{"jsonrpc":"2.0","method":"new_address","params":["2"],"id":1}' http://127.0.0.1:8081
 ```
 * 参数说明
 ```
