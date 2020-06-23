@@ -544,8 +544,7 @@ params : parameter list,
 ```
 * Parameter Description
 ```
-BRC     : The number of BRC rewards obtained by the block producer, 8-digit precision, hexadecimal
-Cookies : Number of cookies rewarded by block producers, 8-digit precision, hexadecimal
+CookieFeeIncome: the number of cookies obtained by the block producer
 ```
 
 

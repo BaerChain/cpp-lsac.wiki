@@ -543,7 +543,7 @@ params : 参数列表,
 ```
 * 参数说明
 ```
-CookieFeeIncome: the number of cookies obtained by the block producer
+CookieFeeIncome ： 出出块人得到的cookie数量
 ```
 
 
