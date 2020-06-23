@@ -46,8 +46,8 @@ private-key: wDnHJb3kRV7YnUojQ6sjYnfbe93vK1YVCHHPV71GAcA
 address    : a49c22485d140e7c725a9d40ce801d19dbb88784
 public-key : cd4846e7f5ab2d29e85e033f89cb7000a49bd223ca9fd5df5ef7c162740a7cb1336006807d5e2b8d1c6760922e7399e8ffd3261a16f4c33dd81a41a31822600f
 ```
-* 备注: API 调用 KeyPair::create()接口,然后通过调用 std::random_device 获取随机数,生成公私钥对,前只允许Linux使用; 在特定平台特定版本下,std::random_device 获取的随机数熵值不足,私钥有被预测的危险.
-
+* 备注: 生成地址方法，会调用std::random_device 获取随机数，该方法只允许在Linux使用;在特定平台特定版本下,std::random_device 获取的随机数熵值不足,私钥有被预测的危险
+* 
 * 以上流程生成地址与私钥方法仅供参考，可以自己另行生成，请务必保证私钥不外泄
 
 * [另行生成私钥方法](https://baike.baidu.com/item/%E6%A4%AD%E5%9C%86%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95/10305582?fr=aladdin)
