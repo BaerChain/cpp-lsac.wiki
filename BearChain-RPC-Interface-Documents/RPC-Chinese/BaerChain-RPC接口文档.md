@@ -543,8 +543,7 @@ params : 参数列表,
 ```
 * 参数说明
 ```
-BRC     : 出块人得到的BRC奖励数量,8位精度,16进制
-Cookies : 出块人得到的Cookies奖励数量,8位精度,16进制
+CookieFeeIncome: the number of cookies obtained by the block producer
 ```
 
 
