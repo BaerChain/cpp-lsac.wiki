@@ -13,6 +13,12 @@
 * [1.2 base58转换私钥格式1(暂只支持测试网)](#mulu2)
 * [1.3 base58转换私钥格式2(暂只支持测试网)](#mulu3)
 ### [2. 离线钱包的使用](#mulu4)
+### [3. 新地址原理](#mulu5)
+* [3.1 BearChain新地址生成原理](#mulu5)
+* [3.2 新地址生成示例](#mulu6)
+* [3.3 新地址转旧地址+校验示例](#mulu7)
+
+---
 
 
 <h6 id='mulu1'> </h6>
@@ -82,7 +88,7 @@ public address : cd4846e7f5ab2d29e85e033f89cb7000a49bd223ca9fd5df5ef7c162740a7cb
 
 <h6 id='mulu4'> </h6>
 
-#### 2. 离线钱包的使用   [返回目录](#mulu)
+### 2. 离线钱包的使用   [返回目录](#mulu)
 
 * 投票交易请参照: [BaerChain-投票交易(vote)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93-vote)
 * 转账交易请参照: [BaerChain-转账交易(brcTranscation)](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation)
@@ -92,9 +98,57 @@ public address : cd4846e7f5ab2d29e85e033f89cb7000a49bd223ca9fd5df5ef7c162740a7cb
 
 
 
+<h6 id='mulu5'> </h6>
 
+### 3. 新地址原理   [返回目录](#mulu)
+#### 3.1 BearChain新地址生成原理
 
+* 3.1.1 新地址是根据BearChain老地址通过hash base58编码生成
+```
+公式：newAddress =brc+base58(sha3(sha3(oldAddress))[0,4) + oldAddress)
+```
 
+* 3.1.2 说明：
+```
+(1). 先将 oldAddress 哈希两次，取hash值前４位得到 ret_hash: sha3(sha3(oldAddress))[0,4)
+(2). 再将 ret_hash 与oldAddress 拼接，然后将其base58 得到 ret_base58 = base58( ret_hash+ oldAddress)
+(3). 最后与brc 拼接得到新地址　newAddress = brc + ret_base58
+```
+
+<h6 id='mulu6'> </h6>
+
+#### 3.2 新地址生成 示例
+* 旧地址: oldAddress = 0xefee5b4be9ba66b2f371d305cd4e0788fa2c7661
+```
+(1). 旧地址 hash 2次：ret_hash2 = sha3(sha3(oldAddress))
+	ret_hash2 = 0x8ea9e0ad5c06c04aedf99ba8a964b02ab4692acf5acce21ccd76b4fcbba48e4c
+(2). 旧地址2次hash 前4位:  hash_2_4  = ret_hash2[0,4)
+	 hash_2_4 = 0x8ea9e0ad
+(3). 旧地址2次hash 与旧地址拼接: hash_oldAddress = hash_2_4 + oldAddress
+	hash_oldAddress = 0x8ea9e0adefee5b4be9ba66b2f371d305cd4e0788fa2c7661
+(4). 新地址: newAddress , 将字符串“brc”与拼接后的地址(hash_oldAddress)的bese58编码字符串(hash_oldAddress_base58) 拼接得到新地址
+	newAddress = “brc”+base58(hash_oldAddress)
+	newAddress = "brcE1LTYgazkmryZPpiDErSQBnBgcTpdJL2t"
+```
+
+<h6 id='mulu7'> </h6>
+
+#### 3.3 新地址转旧地址+校验 示例
+* 新地址: newAddress = "brcE1LTYgazkmryZPpiDErSQBnBgcTpdJL2t"
+```
+(1). 拆分“brc”与base58编码得到: 旧地址和旧地址hash_2后字符串base58编码
+	hash_oldAddress_base58 = "E1LTYgazkmryZPpiDErSQBnBgcTpdJL2t"
+(2). base58反编码得到: 旧地址hash两次值的前4位和旧地址的字符串拼接：hash_oldAddress = from_base58(hash_oldAddress_base58)
+	hash_oldAddress = 0x8ea9e0adefee5b4be9ba66b2f371d305cd4e0788fa2c7661
+(３). 拆分 hash_oldAddress 得到: 旧地址hash两次值的前4位和旧地址
+	hash_2_4 = 0x8ea9e0ad
+	oldAddress = 0xefee5b4be9ba66b2f371d305cd4e0788fa2c7661
+(4). 校验地址正确性：将得到的oldAddress hash两次 : check_hash = sha3(sha3(将得到的oldAddress))
+	check_hash = 0x8ea9e0ad5c06c04aedf99ba8a964b02ab4692acf5acce21ccd76b4fcbba48e4c
+	取check_hash前４为与hash_2_4比较
+	check_hash == hash_2_4
+	新地址合法,　得到旧地址 oldAddress=0xefee5b4be9ba66b2f371d305cd4e0788fa2c7661
+```
 
 
 
