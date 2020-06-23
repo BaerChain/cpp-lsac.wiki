@@ -20,8 +20,8 @@ AccountTx|TxQueryAndAnalyse|BlockInfo
 [brc_getTransactionReceipt](#rpc13)|[brc_getTransactionDetialByBlockHashAndIndex](#rpc24)|[brc_getTransactionByBlockHashAndIndex](#rpc29)
 [brc_getTransactionByHash](#rpc31)|[brc_getTransactionDetialByBlockNumberAndIndex](#rpc25)|[brc_getTransactionByBlockNumberAndIndex](#rpc30)
 [brc_getTransactionCount](#rpc32)|[brc_getTransactionDetialByHash](#rpc26)|[brc_getUncleCountByBlockHash](#rpc33)
-| |[brc_call](#rpc36)|
-| |[brc_estimateGasUsed](#rpc37)|
+[brc_toNewAddress](#rpc40)| |[brc_call](#rpc36)|
+[brc_checkAddress](#rpc41)| |[brc_estimateGasUsed](#rpc37)|
 | |[brc_getGasPrice](#rpc38)|
 
 
@@ -2414,4 +2414,85 @@ params : Parameter list, block height, fill in the latest height
 minimumGasPrice   : The lowest unit price of gas currently in high demand
 recommendGasPrice : The currently highly recommended unit price of gas
 fastGasPrice      : The current unit price of gas used for high-speed packaging
+```
+
+
+
+<h6 id='rpc40'> </h6>
+
+### brc_toNewAddress Generate new address
+* Description: This interface is converted to a new address based on the old address passed in, and the url request path is: /v2
+
+* Request
+```
+{"jsonrpc":"2.0","id":9,"method":"brc_toNewAddress","params":["0x1698d3ee6879c6f1d7f316daaf3c889f83c8694a"]}
+```
+
+* Command
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_toNewAddress","params":["0x1698d3ee6879c6f1d7f316daaf3c889f83c8694a"]}' http://127.0.0.1:8111/v2
+```
+
+* Parameter Description
+```
+method : Method name
+params : Parameter list, the data in [] is string, this method only needs one parameter: the old address to be converted
+```
+
+* Result
+```
+{
+   "id": 9,
+   "jsonrpc": "2.0",
+   "result": "brc3xE7nKbb9XwiNMDBB4AzfKpMQ5ev6SYwT"
+}
+```
+* Supplementary explanation: wrong address return in parameters
+```
+{
+   "error": "has invalidAddress in method params",
+   "id": 9,
+   "jsonrpc": "2.0"
+}
+```
+
+
+<h6 id='rpc41'> </h6>
+
+### brc_checkAddress  Verify new address
+* Description: This interface verifies whether the incoming new address is legal
+
+* Request
+```
+{"jsonrpc":"2.0","id":9,"method":"brc_checkAddress","params":["brcGGT4Pqsi5ShkPz2V2nbu3Xtivh5CAHLyv"]}
+```
+* Command
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_checkAddress","params":["brcGGT4Pqsi5ShkPz2V2nbu3Xtivh5CAHLyv"]}' http://127.0.0.1:8111/v2
+```
+* Parameter Description
+```
+method : Method name
+params : Parameter list, the data in [] is string, this method only needs one parameter: the new address to be verified
+```
+
+* Return result
+   * The address is legal:
+```
+{
+   "id": 9,
+   "jsonrpc": "2.0",
+   "result": “0xd677a73cef853a5a16c1e6a7a6d198e23f0d2481”
+}
+```
+
+* Description: "result" in the returned result means: the old address ("0xd677a73cef853a5a16c1e6a7a6d198e23f0d2481") corresponding to the new address ("brcGGT4Pqsi5ShkPz2V2nbu3Xtivh5CAHLyv")
+
+* Illegal address:
+```
+{
+   "error" : "invalid address",
+   "id" : 9,
+   "jsonrpc" : "2.0"
+}
 ```

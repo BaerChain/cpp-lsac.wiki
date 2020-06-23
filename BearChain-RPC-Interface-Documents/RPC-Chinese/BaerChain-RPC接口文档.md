@@ -20,8 +20,8 @@
 [brc_getTransactionReceipt](#rpc13)|[brc_getTransactionDetialByBlockHashAndIndex](#rpc24)|[brc_getTransactionByBlockHashAndIndex](#rpc29)
 [brc_getTransactionByHash](#rpc31)|[brc_getTransactionDetialByBlockNumberAndIndex](#rpc25)|[brc_getTransactionByBlockNumberAndIndex](#rpc30)
 [brc_getTransactionCount](#rpc32)|[brc_getTransactionDetialByHash](#rpc26)|[brc_getUncleCountByBlockHash](#rpc33)
-| |[brc_call](#rpc36)|
-| |[brc_estimateGasUsed](#rpc37)|
+[brc_toNewAddress](#rpc40)| |[brc_call](#rpc36)|
+[brc_checkAddress](#rpc41)| |[brc_estimateGasUsed](#rpc37)|
 | |[brc_getGasPrice](#rpc38)|
 
 
@@ -2413,4 +2413,76 @@ params : 参数列表，区块高度，填当前最新高度latest
 minimumGasPrice   ： 当前高度需求的gas最低单价
 recommendGasPrice ： 当前高度推荐使用的gas单价
 fastGasPrice      ： 当前高度快速打包使用的gas单价
+```
+
+
+<h6 id='rpc40'> </h6>
+
+### brc_toNewAddress 生成新地址
+* 说明　本接口根据传入的老地址转换为新地址　url请求路径为: /v2
+* 请求
+```
+{"jsonrpc":"2.0","id":9,"method":"brc_toNewAddress","params":["0x1698d3ee6879c6f1d7f316daaf3c889f83c8694a"]}
+```
+* 指令示例
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_toNewAddress","params":["0x1698d3ee6879c6f1d7f316daaf3c889f83c8694a"]}' http://127.0.0.1:8111/v2
+```
+* 参数说明
+```
+method : 方法名
+params : 参数列表，[]中的数据为string ,本方法只需要一个参数：需要转换的老地址
+```
+* 返回结果
+```
+{
+   "id": 9,
+   "jsonrpc": "2.0",
+   "result": "brc3xE7nKbb9XwiNMDBB4AzfKpMQ5ev6SYwT"
+}
+```
+* 补充说明 : 参数中地址错误返回
+```
+{
+   "error": "has invalidAddress in method params",
+   "id": 9,
+   "jsonrpc": "2.0"
+}
+```
+
+<h6 id='rpc41'> </h6>
+
+#### brc_checkAddress  验证新地址
+* 说明　本接口验证传入的新地址是否合法
+* 请求
+```
+{"jsonrpc":"2.0","id":9,"method":"brc_checkAddress","params":["brcGGT4Pqsi5ShkPz2V2nbu3Xtivh5CAHLyv"]}
+```
+* 指令示例
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_checkAddress","params":["brcGGT4Pqsi5ShkPz2V2nbu3Xtivh5CAHLyv"]}' http://127.0.0.1:8111/v2
+```
+* 参数说明
+```
+method : 方法名
+params : 参数列表，[]中的数据为string ,本方法只需要一个参数：需要验证的新地址
+```
+* 返回结果
+地址合法：
+```
+{
+   "id": 9,
+   "jsonrpc": "2.0",
+   "result": “0xd677a73cef853a5a16c1e6a7a6d198e23f0d2481”
+}
+```
+*说明
+返回结果中 “result” 表示: 新地址("brcGGT4Pqsi5ShkPz2V2nbu3Xtivh5CAHLyv")对应的旧地址("0xd677a73cef853a5a16c1e6a7a6d198e23f0d2481")
+地址不合法：
+```
+{
+   "error" : "invalid address",
+   "id" : 9,
+   "jsonrpc" : "2.0"
+}
 ```
