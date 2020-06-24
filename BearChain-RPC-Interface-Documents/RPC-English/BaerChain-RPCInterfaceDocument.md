@@ -143,7 +143,7 @@ params : Parameter list, default is "latest"
     "id": 9,
     "jsonrpc": "2.0",
     "result": {
-	"addrsss": "0x6e8c3d142894db1e06a026497f6b506c49069908",
+	"address": "0x6e8c3d142894db1e06a026497f6b506c49069908",
 	"obtain_vote": "0x2"
     }
 }
@@ -151,7 +151,7 @@ params : Parameter list, default is "latest"
 
 * Parameter Description
 ```
-addrsss     : look for the address
+address     : look for the address
 obtain_vote : Total votes for this address
 ```
 
