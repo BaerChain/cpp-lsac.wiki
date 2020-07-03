@@ -348,26 +348,34 @@ pub-key        : 公钥
 
 * 5.1.1 新地址是根据BearChain老地址通过hash base58编码生成
 ```
-公式：newAddress =brc+base58(sha3(sha3(oldAddress))[0,4) + oldAddress)
+公式：newAddress =brc+base58(sha3(sha3(oldAddress))[0,4] + oldAddress)
 ```
 
 * 5.1.2 说明：
 ```
-(1). 先将 oldAddress 哈希两次，取hash值前４位得到 ret_hash: sha3(sha3(oldAddress))[0,4)
+(1). 先将 oldAddress 哈希两次，取hash值前4字节得到 ret_hash: sha3(sha3(oldAddress))[0,4]
 (2). 再将 ret_hash 与oldAddress 拼接，然后将其base58 得到 ret_base58 = base58( ret_hash+ oldAddress)
 (3). 最后与brc 拼接得到新地址　newAddress = brc + ret_base58
+```
+
+* 注意:
+```
+a.所有0x开头字符串，都是字节流转为16进制显示,不区分大小写。
+b.在进行sha3之前，都需要先将0x开头字符串转为字节流。
+c.在进行bas58编码前，需要将0x开头字符串转为字节流。
+d.生成新地址格式，区分大小写。
 ```
 
 <h6 id='mulu17'> </h6>
 
 #### 5.2 新地址生成 示例
-* 旧地址: oldAddress = 0xefee5b4be9ba66b2f371d305cd4e0788fa2c7661
+* 旧地址示例: oldAddress = 0xefee5b4be9ba66b2f371d305cd4e0788fa2c7661
 ```
 (1). 旧地址 hash 2次：ret_hash2 = sha3(sha3(oldAddress))
-	ret_hash2 = 0x8ea9e0ad5c06c04aedf99ba8a964b02ab4692acf5acce21ccd76b4fcbba48e4c
-(2). 旧地址2次hash 前4位:  hash_2_4  = ret_hash2[0,4)
-	 hash_2_4 = 0x8ea9e0ad
-(3). 旧地址2次hash 与旧地址拼接: hash_oldAddress = hash_2_4 + oldAddress
+    ret_hash2 转为16进制字符串为: 0x8ea9e0ad5c06c04aedf99ba8a964b02ab4692acf5acce21ccd76b4fcbba48e4c
+(2). 截取ret_hash2的前4字节:
+	hashPrefix = 0x8ea9e0ad
+(3). 旧地址2次hash 与旧地址拼接: hash_oldAddress = hashPrefix + oldAddress
 	hash_oldAddress = 0x8ea9e0adefee5b4be9ba66b2f371d305cd4e0788fa2c7661
 (4). 新地址: newAddress , 将字符串“brc”与拼接后的地址(hash_oldAddress)的bese58编码字符串(hash_oldAddress_base58) 拼接得到新地址
 	newAddress = “brc”+base58(hash_oldAddress)
@@ -379,16 +387,18 @@ pub-key        : 公钥
 #### 5.3 新地址转旧地址+校验 示例   [返回目录](#mulu)
 * 新地址: newAddress = "brcE1LTYgazkmryZPpiDErSQBnBgcTpdJL2t"
 ```
-(1). 拆分“brc”与base58编码得到: 旧地址和旧地址hash_2后字符串base58编码
+(1). 拆分“brc”与base58编码得到:
+	prefix="brc"
 	hash_oldAddress_base58 = "E1LTYgazkmryZPpiDErSQBnBgcTpdJL2t"
-(2). base58反编码得到: 旧地址hash两次值的前4位和旧地址的字符串拼接：hash_oldAddress = from_base58(hash_oldAddress_base58)
+(2). base58反编码得到: hash_oldAddress = from_base58(hash_oldAddress_base58)
 	hash_oldAddress = 0x8ea9e0adefee5b4be9ba66b2f371d305cd4e0788fa2c7661
-(３). 拆分 hash_oldAddress 得到: 旧地址hash两次值的前4位和旧地址
-	hash_2_4 = 0x8ea9e0ad
+(３). 拆分 hash_oldAddress 得到: 旧地址hash两次值的前4字节和旧地址
+	hash28= 0x8ea9e0ad
 	oldAddress = 0xefee5b4be9ba66b2f371d305cd4e0788fa2c7661
-(4). 校验地址正确性：将得到的oldAddress hash两次 : check_hash = sha3(sha3(将得到的oldAddress))
-	check_hash = 0x8ea9e0ad5c06c04aedf99ba8a964b02ab4692acf5acce21ccd76b4fcbba48e4c
-	取check_hash前４为与hash_2_4比较
-	check_hash == hash_2_4
-	新地址合法,　得到旧地址 oldAddress=0xefee5b4be9ba66b2f371d305cd4e0788fa2c7661
+(4). 校验地址正确性：
+        将得到的oldAddress hash两次 : check_hash = sha3(sha3(oldAddress))
+		check_hash = 0x8ea9e0ad5c06c04aedf99ba8a964b02ab4692acf5acce21ccd76b4fcbba48e4c
+		取check_hash前4字节与第二部得到的hash28比较
+		check_hash == hash28
+		新地址合法,　得到旧地址 oldAddress=0xefee5b4be9ba66b2f371d305cd4e0788fa2c7661
 ```
