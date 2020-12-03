@@ -8,3 +8,4 @@
 * [BaerChain-测试网络的搭建](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%B5%8B%E8%AF%95%E7%BD%91%E7%BB%9C%E7%9A%84%E6%90%AD%E5%BB%BA)
 * [BaerChain-主网的搭建](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E4%B8%BB%E7%BD%91%E7%9A%84%E6%90%AD%E5%BB%BA)
 * [BaerChain-地址+NodeID生成流程](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%9C%B0%E5%9D%80-nodeID%E7%94%9F%E6%88%90%E6%B5%81%E7%A8%8B)
+* [BaerChain-数据快照使用指南](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-\346\225\260\346\215\256\345\277\253\347\205\247\344\275\277\347\224\250\346\214\207\345\215\227)
