@@ -8,3 +8,4 @@
 * [BaerChain Build Test Network](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-BuildTestNetwork)
 * [BaerChain Mainnet Construction](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-Main-Network-Construction)
 * [BaerChain Address and NodeID Generation Process](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-address-and-nodeID-generation-process)
+* [BaerChain Guide to using data snapshot](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-Guide-to-using-data-snapshot)
